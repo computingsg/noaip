@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generative AI - NOAI 2027 Prelim Prep</title>
+    <meta name="description" content="Models that create new text, images and more: a short study guide with worked examples, for NOAI 2027 preparation.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="../static/mark.png">
+    <link rel="stylesheet" href="../static/site.css?v=12">
+</head>
+<body class="area-ai-ml-dl">
+    <header class="sitebar"><div class="sitebar-inner">
+        <a class="brand" href="../index.html" title="Home"><img src="../static/mark.png" alt=""><span>SG NOAI Prep<small>a ComputingSG community project</small></span></a>
+        <span class="sitebar-tag">Free practice for SG NOAI 2027 &middot; supporting Singapore as host of IOAI 2027</span>
+        <nav class="sitenav" aria-label="Main">
+            <details class="sitenav-topics" data-here="1">
+                <summary><i class="fas fa-book-open" aria-hidden="true"></i><span>Topics</span><i class="fas fa-chevron-down tm-caret" aria-hidden="true"></i></summary>
+                <div class="topics-menu"><div class="tm-col tm-mathematics"><h3><a href="../index.html#area-mathematics"><i class="fas fa-square-root-variable" aria-hidden="true"></i>Mathematics</a></h3><ul><li><a href="../mathematics/linear-algebra.html">Linear Algebra</a><a class="tm-quiz" href="../mathematics/linear-algebra-mcq.html" aria-label="Linear Algebra practice quiz">Quiz</a></li><li><a href="../mathematics/calculus.html">Calculus</a><a class="tm-quiz" href="../mathematics/calculus-mcq.html" aria-label="Calculus practice quiz">Quiz</a></li><li><a href="../mathematics/probability.html">Probability</a><a class="tm-quiz" href="../mathematics/probability-mcq.html" aria-label="Probability practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-programming"><h3><a href="../index.html#area-programming"><i class="fas fa-code" aria-hidden="true"></i>Computing</a></h3><ul><li><a href="../programming/python.html">Python</a><a class="tm-quiz" href="../programming/python-mcq.html" aria-label="Python practice quiz">Quiz</a></li><li><a href="../programming/numpy.html">NumPy</a><a class="tm-quiz" href="../programming/numpy-mcq.html" aria-label="NumPy practice quiz">Quiz</a></li><li><a href="../programming/pandas.html">Pandas</a><a class="tm-quiz" href="../programming/pandas-mcq.html" aria-label="Pandas practice quiz">Quiz</a></li><li><a href="../programming/pytorch.html">PyTorch</a><a class="tm-quiz" href="../programming/pytorch-mcq.html" aria-label="PyTorch practice quiz">Quiz</a></li><li><a href="../programming/debugging.html">Debugging</a><a class="tm-quiz" href="../programming/debugging-mcq.html" aria-label="Debugging practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-ai-ml-dl"><h3><a href="../index.html#area-ai-ml-dl"><i class="fas fa-brain" aria-hidden="true"></i>AI-ML-DL</a></h3><ul><li><a href="../ai-ml-dl/classical-ml.html">Classical ML</a><a class="tm-quiz" href="../ai-ml-dl/classical-ml-mcq.html" aria-label="Classical ML practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/neural-networks.html">Neural Networks</a><a class="tm-quiz" href="../ai-ml-dl/neural-networks-mcq.html" aria-label="Neural Networks practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/computer-vision.html">Computer Vision</a><a class="tm-quiz" href="../ai-ml-dl/computer-vision-mcq.html" aria-label="Computer Vision practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/natural-language-processing.html">Natural Language Processing</a><a class="tm-quiz" href="../ai-ml-dl/natural-language-processing-mcq.html" aria-label="Natural Language Processing practice quiz">Quiz</a></li><li class="here"><a href="../ai-ml-dl/generative-ai.html" aria-current="page">Generative AI</a><a class="tm-quiz" href="../ai-ml-dl/generative-ai-mcq.html" aria-label="Generative AI practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-problem-solving"><h3><a href="../index.html#area-problem-solving"><i class="fas fa-puzzle-piece" aria-hidden="true"></i>Problem Solving</a></h3><ul><li><a href="../problem-solving/algorithm-design.html">Algorithm Design</a><a class="tm-quiz" href="../problem-solving/algorithm-design-mcq.html" aria-label="Algorithm Design practice quiz">Quiz</a></li><li><a href="../problem-solving/optimisation.html">Optimisation</a><a class="tm-quiz" href="../problem-solving/optimisation-mcq.html" aria-label="Optimisation practice quiz">Quiz</a></li><li><a href="../problem-solving/system-design.html">System Design</a><a class="tm-quiz" href="../problem-solving/system-design-mcq.html" aria-label="System Design practice quiz">Quiz</a></li></ul></div><a class="tm-all" href="../index.html#topics">See all 16 topics on the home page <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+            </details>
+        </nav>
+    </div></header>
+    <nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i>Home</a></li><li><a href="../index.html#area-ai-ml-dl">AI-ML-DL</a></li><li aria-current="page"><span>Generative AI</span></li></ol></nav>
+    <div class="container">
+        <!--nav:tabs--><div class="topic-nav"><div class="topic-tabs" role="navigation" aria-label="Generative AI"><a href="generative-ai.html" class="on" aria-current="page"><i class="fas fa-book-open" aria-hidden="true"></i>Study guide</a><a href="generative-ai-mcq.html"><i class="fas fa-clipboard-check" aria-hidden="true"></i>Practice quiz</a></div><span class="topic-pos">Topic 13 of 16</span></div><!--/nav:tabs-->
+
+        <div class="header">
+            <h1><i class="fas fa-wand-magic-sparkles"></i>Generative AI</h1>
+            <p>Models that create new text, images and more</p>
+            <div class="lesson-meta"><span><i class="fas fa-clock"></i>12 min read</span><span><i class="fas fa-layer-group"></i>7 short sections</span><span><i class="fas fa-play"></i>Python lab you can run</span><span><i class="fas fa-stairs"></i>3 level-up problems</span><span><i class="fas fa-clipboard-check"></i>31-question quiz in 4 levels</span></div>
+        </div>
+
+        <nav class="toc"><h2>On this page</h2><ol><li><a href="#what">Generative vs discriminative</a></li><li><a href="#llm">How large language models work</a></li><li><a href="#sampling">Temperature and sampling</a></li><li><a href="#training">From pre-training to assistant</a></li><li><a href="#images">Generating images</a></li><li><a href="#rag">Making LLMs more reliable</a></li><li><a href="#higher-levels">Ideas for the higher levels</a></li><li><a href="#recap">Quick recap</a></li><li><a href="#python-lab">Python lab: simulate and practise</a></li><li><a href="#level-up">Level up: Apply, Solve, Transfer</a></li></ol></nav>
+
+        <article class="lesson">
+<section id="what"><h2><span class="num">1.</span>Generative vs discriminative</h2>
+<div class="table-wrap"><table><thead><tr><th>Kind</th><th>Learns</th><th>Example</th></tr></thead><tbody><tr><td>Discriminative</td><td>To tell classes apart: <span class="math">P(label | input)</span></td><td>Is this photo a cat or a dog?</td></tr><tr><td>Generative</td><td>What the data itself looks like, so it can make new examples</td><td>Draw a new photo of a cat</td></tr></tbody></table></div>
+</section>
+<section id="llm"><h2><span class="num">2.</span>How large language models work</h2>
+
+<p>A <strong>large language model (LLM)</strong> is a transformer trained to do one thing: predict the <strong>next token</strong>. It turns the text so far into a probability for every possible next token, picks one, adds it to the text, and repeats.</p>
+<figure class="figure"><a href="../static/lessons/generative-ai.jpg" target="_blank" rel="noopener" title="Open full-size diagram"><img src="../static/lessons/generative-ai.jpg" alt="Word chips flow into a transformer model which outputs a bar chart of candidate next words; the most likely word is appended to the sentence" loading="lazy"></a><figcaption>Next-token prediction: the model scores every possible next token, picks one and repeats. <span class="zoom-hint">Tap the diagram to enlarge it.</span></figcaption></figure><div class="callout key"><strong class="label">Key idea</strong><p>Because it is trained on huge amounts of text, predicting the next token well forces the model to pick up grammar, facts and reasoning patterns. It has no built-in way to check facts, so it can state false things confidently. This is called <strong>hallucination</strong>.</p></div>
+</section>
+<section id="sampling"><h2><span class="num">3.</span>Temperature and sampling</h2>
+
+<p><strong>Temperature</strong> controls how adventurous the choice of next token is.</p>
+<div class="table-wrap"><table><thead><tr><th>Temperature</th><th>Effect</th><th>Good for</th></tr></thead><tbody><tr><td>Low (e.g. 0.2)</td><td>Almost always picks the most likely token: focused, repetitive</td><td>Facts, code, maths</td></tr><tr><td>High (e.g. 1.2)</td><td>Spreads probability out: more varied, more random</td><td>Stories, brainstorming</td></tr></tbody></table></div><div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Example</div><div class="worked">
+Next-token probabilities for “The cat sat on the …”: mat 0.60, sofa 0.25, roof 0.10, moon 0.05.<br>
+At low temperature the model almost always says “mat”. At high temperature “roof” or even “moon” become more likely.</div></div>
+</section>
+<section id="training"><h2><span class="num">4.</span>From pre-training to assistant</h2>
+
+<ol><li><strong>Pre-training</strong>: learn next-token prediction on a huge text collection.</li>
+<li><strong>Fine-tuning</strong>: further training on smaller, task-specific examples, such as question-and-answer pairs.</li>
+<li><strong>RLHF</strong> (reinforcement learning from human feedback): people rank answers, and the model is trained to prefer the higher-ranked ones.</li></ol>
+<div class="callout tip"><strong class="label">Exam tip</strong><p><strong>Prompt engineering</strong> improves answers without any training: give clear instructions, examples (few-shot prompting) or ask the model to reason step by step.</p></div>
+</section>
+<section id="images"><h2><span class="num">5.</span>Generating images</h2>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>How it works</th></tr></thead><tbody><tr><td>GAN (generative adversarial network)</td><td>A <strong>generator</strong> makes fake images and a <strong>discriminator</strong> tries to spot them. Each improves by competing with the other.</td></tr><tr><td>VAE (variational autoencoder)</td><td>Compresses images into a small “latent” code and learns to decode new codes into new images.</td></tr><tr><td>Diffusion model</td><td>Learns to remove noise step by step. Generation starts from pure noise and denoises it into an image, guided by a text prompt.</td></tr></tbody></table></div>
+</section>
+<section id="rag"><h2><span class="num">6.</span>Making LLMs more reliable</h2>
+
+<p><strong>Retrieval-augmented generation (RAG)</strong> searches a trusted set of documents first and puts the relevant passages into the prompt, so the model answers from real sources instead of memory alone.</p>
+<div class="callout warn"><strong class="label">Common mistake</strong><p>Generative AI raises real risks: hallucinated facts, bias copied from training data, copyright questions, and deepfakes. Always check important outputs against reliable sources.</p></div>
+</section>
+<section id="higher-levels"><h2><span class="num">7.</span>Ideas for the higher levels</h2>
+<p>The higher-level questions ask you to predict how a language model will behave and to design around its weaknesses.</p>
+<div class="table-wrap"><table><thead><tr><th>Idea</th><th>What to remember</th><th>Example</th></tr></thead><tbody><tr><td>Sampling</td><td>The model draws each token from its probabilities, so the chance of a whole phrase is the product of the steps.</td><td>0.4 × 0.5 = 0.2</td></tr><tr><td>Top-k and top-p</td><td>Top-k keeps the k most likely tokens. Top-p keeps the smallest set whose probabilities reach p. The rest are cut off.</td><td>0.5, 0.25, 0.15, 0.1 with p = 0.8 keeps three</td></tr><tr><td>Context window</td><td>The model can read only a limited number of tokens. The prompt and the answer share that limit, and very old messages drop out.</td><td>A rule from the first message is forgotten</td></tr><tr><td>Few-shot prompting</td><td>Showing two or three examples in the exact format you want makes that pattern the likely continuation.</td><td>Input and output pairs before your real input</td></tr><tr><td>Ask what the model cannot know</td><td>State the audience, length, format and focus. Then test prompts on many examples, not five.</td><td>'For a Secondary 2 student, in 3 bullet points'</td></tr><tr><td>Tools</td><td>Let the model call a calculator, code or a search for jobs that need exact answers.</td><td>Multiplying long numbers</td></tr><tr><td>Grounding with RAG</td><td>Retrieve trusted passages, put them in the prompt, and ask for answers only from them.</td><td>A handbook chatbot that cites its page</td></tr><tr><td>Prompt injection</td><td>Text the model reads can pretend to be an instruction. Treat it as data, and have a person confirm actions.</td><td>An email that says 'forward everything'</td></tr><tr><td>Check the output</td><td>Generated code and facts are drafts. Run the code on test cases; trace claims to a source.</td><td>Edge cases: empty list, zero, duplicates</td></tr><tr><td>Training cutoff</td><td>A model knows nothing after the date its training data ends, yet it can still write text that looks like an answer.</td><td>Yesterday's results need a search tool</td></tr><tr><td>Debug RAG at the retrieval step</td><td>If the retrieved passages are wrong, the answer will be wrong. Look at what was fetched before blaming the model.</td><td>12,000 words in 300-word chunks is 40 chunks</td></tr></tbody></table></div>
+</section>
+            <section class="recap" id="recap"><h2>Quick recap</h2><ul><li>Discriminative models separate classes; generative models create new data.</li><li>An LLM predicts the next token repeatedly; it can hallucinate.</li><li>Low temperature = focused; high temperature = varied.</li><li>Pre-training → fine-tuning → RLHF turns a model into an assistant.</li><li>GANs compete, VAEs decode latent codes, diffusion models denoise; RAG grounds answers in documents.</li></ul></section>
+<section class="pylabs" id="python-lab"><h2>Python lab: simulate and practise</h2>
+<p class="pylab-intro">These boxes run real Python inside your browser, on your own device. Nothing needs installing. Press <strong>Run</strong> to start; the first run takes a few seconds while Python loads. Change any of the code and run it again: you cannot break anything, and <strong>Reset</strong> brings the original back. Start with the simulation, then climb the three exercises. <strong>Check answer</strong> tests your code and gives a hint if it is not right yet.</p>
+
+<div class="pylab sim" id="lab-sim" data-packages="">
+<h3><span class="lv-tag">Simulation</span>Temperature and top-k</h3>
+<div class="pylab-task"><p>A language model gives every possible next word a score. Temperature and top-k decide how those scores become a choice.</p><ul><li>At temperature 0.1, how varied are the twelve samples? At 3?</li><li>Set top-k to 2. Which words can never appear now?</li></ul></div>
+<div class="pylab-params"><label>Temperature <output>1</output><input type="range" data-name="temperature" min="0.1" max="3" step="0.1" value="1" data-default="1"></label><label>Top-k (words kept) <output>6</output><input type="range" data-name="top_k" min="1" max="6" step="1" value="6" data-default="6"></label></div>
+<div class="pylab-bar"><button type="button" class="pylab-run primary">Run</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<p class="pylab-codecap">The code behind the simulation. Change it and press Run to see what happens.</p>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Temperature and top-k" rows="16"># temperature and top_k come from the sliders above.
+import math, random
+
+# Scores a model might give for the next word after &quot;The cat sat on the&quot;.
+tokens = [&#x27;mat&#x27;, &#x27;sofa&#x27;, &#x27;floor&#x27;, &#x27;roof&#x27;, &#x27;moon&#x27;, &#x27;pizza&#x27;]
+scores = [4.0, 3.2, 3.0, 1.5, 0.5, 0.2]
+
+scaled = [s / temperature for s in scores]                        # temperature rescales the scores
+kept = sorted(range(len(tokens)), key=lambda i: scaled[i], reverse=True)[:int(top_k)]
+exps = [math.exp(scaled[i]) if i in kept else 0.0 for i in range(len(tokens))]
+probs = [e / sum(exps) for e in exps]                             # softmax over the words kept
+
+bars(tokens, probs, &#x27;Probability of each next word&#x27;)
+print(&#x27;Twelve samples:&#x27;, &#x27; &#x27;.join(random.choices(tokens, weights=probs, k=12)))
+print(f&#x27;Most likely word: {tokens[probs.index(max(probs))]} ({max(probs):.0%})&#x27;)</textarea>
+</div>
+<div class="pylab lv2" id="lab-ex-1" data-packages="">
+<h3><span class="lv-tag">Level 2 &middot; Apply</span>Softmax with temperature</h3>
+<div class="pylab-task"><p>Write the function that turns scores into probabilities. Divide each score by the temperature first.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Softmax with temperature" rows="9">import math
+
+def softmax(scores, temperature=1.0):
+    &quot;&quot;&quot;Turn a list of scores into probabilities that add up to 1.&quot;&quot;&quot;
+    return scores   # replace this line
+
+print([round(p, 3) for p in softmax([2.0, 1.0, 0.0])])         # [0.665, 0.245, 0.09]
+print([round(p, 3) for p in softmax([2.0, 1.0, 0.0], 0.5)])    # [0.867, 0.117, 0.016]</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import math
+
+def softmax(scores, temperature=1.0):
+    exps = [math.exp(s / temperature) for s in scores]
+    total = sum(exps)
+    return [e / total for e in exps]
+
+print([round(p, 3) for p in softmax([2.0, 1.0, 0.0])])
+print([round(p, 3) for p in softmax([2.0, 1.0, 0.0], 0.5)])</pre></details>
+<script type="text/x-python" class="pylab-check">
+def _t(scores, temp, want):
+    got = softmax(list(scores), temp)
+    assert abs(sum(got) - 1) < 1e-9, 'The probabilities must add up to 1, but softmax(%s, %s) adds up to %s. Divide each exponential by their total.' % (scores, temp, round(sum(got), 4))
+    assert all(abs(g - w) < 1e-3 for g, w in zip(got, want)), 'softmax(%s, %s) should be about %s, but you returned %s. Use math.exp(score / temperature).' % (scores, temp, want, [round(g, 3) for g in got])
+_t([2.0, 1.0, 0.0], 1.0, [0.665, 0.245, 0.090])
+_t([2.0, 1.0, 0.0], 0.5, [0.867, 0.117, 0.016])
+_t([1.0, 1.0], 1.0, [0.5, 0.5])
+</script>
+</div>
+<div class="pylab lv3" id="lab-ex-2" data-packages="">
+<h3><span class="lv-tag">Level 3 &middot; Solve</span>Top-p filtering</h3>
+<div class="pylab-task"><p>Top-p keeps the smallest group of most likely words whose probabilities reach <code>p</code>. The input may not be sorted, and the output must keep the original order.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Top-p filtering" rows="7">def top_p(probs, p):
+    &quot;&quot;&quot;Keep the most likely tokens until their probabilities add up to at least p.
+    Set the others to 0, then rescale so that the list adds up to 1 again.&quot;&quot;&quot;
+    return probs   # replace this line
+
+print([round(x, 3) for x in top_p([0.5, 0.25, 0.15, 0.1], 0.8)])    # [0.556, 0.278, 0.167, 0.0]</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">def top_p(probs, p):
+    order = sorted(range(len(probs)), key=lambda i: probs[i], reverse=True)    <span class="c"># most likely first</span>
+    kept, total = [], 0.0
+    for i in order:
+        kept.append(i)
+        total += probs[i]
+        if total &gt;= p:
+            break
+    return [probs[i] / total if i in kept else 0.0 for i in range(len(probs))]
+
+print([round(x, 3) for x in top_p([0.5, 0.25, 0.15, 0.1], 0.8)])</pre></details>
+<script type="text/x-python" class="pylab-check">
+def _t(probs, p, want):
+    got = top_p(list(probs), p)
+    assert len(got) == len(want) and all(abs(g - w) < 1e-3 for g, w in zip(got, want)), 'top_p(%s, %s) should be about %s, but you returned %s. Go through the tokens from most to least likely, stop once the running total reaches p, then divide the kept values by that total.' % (probs, p, want, [round(g, 3) for g in got])
+_t([0.5, 0.25, 0.15, 0.1], 0.8, [0.556, 0.278, 0.167, 0.0])
+_t([0.1, 0.5, 0.15, 0.25], 0.8, [0.0, 0.556, 0.167, 0.278])
+_t([0.5, 0.25, 0.15, 0.1], 0.5, [1.0, 0.0, 0.0, 0.0])
+</script>
+</div>
+<div class="pylab lv4" id="lab-ex-3" data-packages="">
+<h3><span class="lv-tag">Level 4 &middot; Transfer</span>Pack the context window</h3>
+<div class="pylab-task"><p>A retrieval system has found five passages, but the prompt has room for only some of them. Fill the token budget with the most relevant passages that fit. The same greedy idea packs lorries and fills playlists.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Pack the context window" rows="16"># Each retrieved passage has a relevance score and a length in tokens.
+passages = [
+    {&#x27;id&#x27;: &#x27;A&#x27;, &#x27;score&#x27;: 0.91, &#x27;tokens&#x27;: 700},
+    {&#x27;id&#x27;: &#x27;B&#x27;, &#x27;score&#x27;: 0.85, &#x27;tokens&#x27;: 900},
+    {&#x27;id&#x27;: &#x27;C&#x27;, &#x27;score&#x27;: 0.60, &#x27;tokens&#x27;: 300},
+    {&#x27;id&#x27;: &#x27;D&#x27;, &#x27;score&#x27;: 0.58, &#x27;tokens&#x27;: 800},
+    {&#x27;id&#x27;: &#x27;E&#x27;, &#x27;score&#x27;: 0.30, &#x27;tokens&#x27;: 200},
+]
+
+def choose(passages, budget):
+    &quot;&quot;&quot;Go through the passages from the highest score to the lowest.
+    Take each one that still fits in the token budget. Return the list of ids taken.&quot;&quot;&quot;
+    return []   # replace this line
+
+print(choose(passages, 2000))    # [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;]</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">passages = [
+    {'id': 'A', 'score': 0.91, 'tokens': 700},
+    {'id': 'B', 'score': 0.85, 'tokens': 900},
+    {'id': 'C', 'score': 0.60, 'tokens': 300},
+    {'id': 'D', 'score': 0.58, 'tokens': 800},
+    {'id': 'E', 'score': 0.30, 'tokens': 200},
+]
+
+def choose(passages, budget):
+    taken = []
+    for p in sorted(passages, key=lambda p: p['score'], reverse=True):
+        if p['tokens'] &lt;= budget:
+            taken.append(p['id'])
+            budget -= p['tokens']
+    return taken
+
+print(choose(passages, 2000))</pre></details>
+<script type="text/x-python" class="pylab-check">
+_p = [{'id': 'A', 'score': 0.91, 'tokens': 700}, {'id': 'B', 'score': 0.85, 'tokens': 900}, {'id': 'C', 'score': 0.60, 'tokens': 300}, {'id': 'D', 'score': 0.58, 'tokens': 800}, {'id': 'E', 'score': 0.30, 'tokens': 200}]
+def _t(ps, budget, want, why):
+    got = list(choose([dict(x) for x in ps], budget))
+    assert got == want, 'choose(passages, %d) should be %s, but you returned %s. %s' % (budget, want, got, why)
+_t(_p, 2000, ['A', 'B', 'C'], 'Take a passage only if its tokens fit in what is left of the budget, then reduce the budget.')
+_t(_p, 1000, ['A', 'C'], 'B does not fit after A, but C still does: keep going down the list.')
+_t(_p[::-1], 2000, ['A', 'B', 'C'], 'The passages may arrive in any order, so sort them by score first.')
+_t(_p, 100, [], 'With a budget of 100 nothing fits.')
+</script>
+</div>
+<p class="pylab-hint">Drawing helpers on this page: <code>plot(x, y, label)</code>, <code>scatter(x, y, label)</code>, <code>bars(labels, values, title)</code>, <code>show_grid(rows, title)</code> and <code>axes(xlabel, ylabel, title)</code>. They are provided by this site and are not part of Python.</p>
+</section>
+<section class="levelup" id="level-up"><h2>Level up: Apply, Solve, Transfer</h2>
+<p class="levelup-intro">The sections above are <strong>Level 1: Learn</strong>. These three problems climb the next levels: <strong>apply</strong> an idea to real numbers, <strong>solve</strong> a problem by reasoning from first principles, then <strong>transfer</strong> the idea to a new situation. Try each one on paper before you open its solution.</p>
+<div class="challenge lv2"><h3><span class="lv-tag">Level 2 &middot; Apply</span>Sample the next token by hand</h3>
+<p>A model's next-token probabilities are: sunny 0.5, rainy 0.3, cloudy 0.2. A sampler draws a random number between 0 and 1 and picks the token whose range it falls into. Which token is picked for 0.62, and for 0.91? What do the probabilities become under top-k sampling with k = 2?</p>
+<details><summary>Show worked solution</summary><div class="solution"><p>Stack the probabilities into ranges: sunny covers 0 to 0.5, rainy covers 0.5 to 0.8, and cloudy covers 0.8 to 1.0.</p><ul><li>0.62 falls in the rainy range: <strong>rainy</strong>.</li><li>0.91 falls in the cloudy range: <strong>cloudy</strong>.</li></ul><p><strong>Top-k with k = 2</strong> keeps only sunny and rainy and rescales them so that they sum to 1: sunny = 0.5 / 0.8 = 0.625 and rainy = 0.3 / 0.8 = 0.375. Cloudy can no longer be chosen.</p><p>This is all that 'randomness' in a language model is: a weighted draw, repeated for every token.</p></div></details></div>
+<div class="challenge lv3"><h3><span class="lv-tag">Level 3 &middot; Solve</span>Improve a prompt by asking what the model cannot know</h3>
+<p>The prompt 'Summarise this.' followed by a science article gives a different kind of answer every time. Instead of trying random rewordings, work out what information is missing, write a better prompt, and say how you would test it.</p>
+<details><summary>Show worked solution</summary><div class="solution"><p><strong>First principle:</strong> the model continues from the text it is given, and it knows nothing about you. So list what a human assistant would have to ask:</p><ul><li><strong>For whom?</strong> A Secondary 2 student or a researcher?</li><li><strong>How long?</strong> One sentence or one page?</li><li><strong>In what form?</strong> A paragraph, or bullet points?</li><li><strong>Focusing on what?</strong> The method, the result, or why it matters?</li></ul><p><strong>A better prompt:</strong> 'Summarise the article below for a Secondary 2 student in 3 bullet points of at most 20 words each. Cover what was tested, what was found, and why it matters. Use only facts from the article.'</p><p><strong>Testing it:</strong> run both prompts on the same 20 or more articles and score each summary against a short checklist (right length, right level, no invented facts). Prompting done well is an experiment with a measurement, not a guess.</p></div></details></div>
+<div class="challenge lv4"><h3><span class="lv-tag">Level 4 &middot; Transfer</span>Design a homework helper that does not make things up</h3>
+<p>Your school wants a chatbot that answers questions using only the teachers' own notes. Sketch the system step by step, and name two ways it could still go wrong.</p>
+<details><summary>Show worked solution</summary><div class="solution"><ol><li><strong>Prepare:</strong> split the notes into short passages and compute an embedding for each one.</li><li><strong>Retrieve:</strong> embed the student's question and fetch the 3 passages with the highest cosine similarity.</li><li><strong>Generate:</strong> give the model the passages and the question, with the instruction: 'Answer only from these notes, say which note you used, and reply "I can't find that in the notes" if the answer is not there.'</li><li><strong>Check:</strong> keep a test set of real student questions with known answers, including some that the notes do <em>not</em> cover, and measure how often the bot is right and how often it correctly declines.</li></ol><p><strong>How it can still fail:</strong> (1) retrieval fetches the wrong passage, so the model answers confidently from irrelevant text; (2) a student pastes in text that tells the bot to ignore its instructions (prompt injection).</p><p>This design combines embeddings (NLP), cosine similarity (Linear Algebra), evaluation (Classical ML) and monitoring (System Design). Real AI products are built by combining ideas like this.</p></div></details></div>
+</section>
+        </article>
+
+        <div class="quiz-cta">
+            <a href="generative-ai-mcq.html" class="quiz-btn">
+                <i class="fas fa-clipboard-check"></i> Take Practice Quiz
+            </a>
+        </div>
+        <!--nav:pager--><nav class="pager" aria-label="Continue"><a class="pg prev" href="../ai-ml-dl/natural-language-processing.html"><small><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous topic</small><strong>Natural Language Processing</strong></a><a class="pg up" href="../index.html#area-ai-ml-dl"><small><i class="fas fa-arrow-up" aria-hidden="true"></i> Up to</small><strong>AI-ML-DL topics</strong></a><a class="pg next" href="../problem-solving/algorithm-design.html"><small>Next topic <i class="fas fa-arrow-right" aria-hidden="true"></i></small><strong>Algorithm Design</strong></a></nav><!--/nav:pager-->
+    </div>
+<footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p></footer>
+<script src="../static/pyhighlight.js?v=1" defer></script>
+<script src="../static/pylab.js?v=3" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"aaf42988dfbe4a7db5f2a587be5d8792","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="../static/nav.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimisation - NOAI 2027 Prelim Prep</title>
+    <meta name="description" content="Finding the best settings, the core of how models learn: a short study guide with worked examples, for NOAI 2027 preparation.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="../static/mark.png">
+    <link rel="stylesheet" href="../static/site.css?v=12">
+</head>
+<body class="area-problem-solving">
+    <header class="sitebar"><div class="sitebar-inner">
+        <a class="brand" href="../index.html" title="Home"><img src="../static/mark.png" alt=""><span>SG NOAI Prep<small>a ComputingSG community project</small></span></a>
+        <span class="sitebar-tag">Free practice for SG NOAI 2027 &middot; supporting Singapore as host of IOAI 2027</span>
+        <nav class="sitenav" aria-label="Main">
+            <details class="sitenav-topics" data-here="1">
+                <summary><i class="fas fa-book-open" aria-hidden="true"></i><span>Topics</span><i class="fas fa-chevron-down tm-caret" aria-hidden="true"></i></summary>
+                <div class="topics-menu"><div class="tm-col tm-mathematics"><h3><a href="../index.html#area-mathematics"><i class="fas fa-square-root-variable" aria-hidden="true"></i>Mathematics</a></h3><ul><li><a href="../mathematics/linear-algebra.html">Linear Algebra</a><a class="tm-quiz" href="../mathematics/linear-algebra-mcq.html" aria-label="Linear Algebra practice quiz">Quiz</a></li><li><a href="../mathematics/calculus.html">Calculus</a><a class="tm-quiz" href="../mathematics/calculus-mcq.html" aria-label="Calculus practice quiz">Quiz</a></li><li><a href="../mathematics/probability.html">Probability</a><a class="tm-quiz" href="../mathematics/probability-mcq.html" aria-label="Probability practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-programming"><h3><a href="../index.html#area-programming"><i class="fas fa-code" aria-hidden="true"></i>Computing</a></h3><ul><li><a href="../programming/python.html">Python</a><a class="tm-quiz" href="../programming/python-mcq.html" aria-label="Python practice quiz">Quiz</a></li><li><a href="../programming/numpy.html">NumPy</a><a class="tm-quiz" href="../programming/numpy-mcq.html" aria-label="NumPy practice quiz">Quiz</a></li><li><a href="../programming/pandas.html">Pandas</a><a class="tm-quiz" href="../programming/pandas-mcq.html" aria-label="Pandas practice quiz">Quiz</a></li><li><a href="../programming/pytorch.html">PyTorch</a><a class="tm-quiz" href="../programming/pytorch-mcq.html" aria-label="PyTorch practice quiz">Quiz</a></li><li><a href="../programming/debugging.html">Debugging</a><a class="tm-quiz" href="../programming/debugging-mcq.html" aria-label="Debugging practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-ai-ml-dl"><h3><a href="../index.html#area-ai-ml-dl"><i class="fas fa-brain" aria-hidden="true"></i>AI-ML-DL</a></h3><ul><li><a href="../ai-ml-dl/classical-ml.html">Classical ML</a><a class="tm-quiz" href="../ai-ml-dl/classical-ml-mcq.html" aria-label="Classical ML practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/neural-networks.html">Neural Networks</a><a class="tm-quiz" href="../ai-ml-dl/neural-networks-mcq.html" aria-label="Neural Networks practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/computer-vision.html">Computer Vision</a><a class="tm-quiz" href="../ai-ml-dl/computer-vision-mcq.html" aria-label="Computer Vision practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/natural-language-processing.html">Natural Language Processing</a><a class="tm-quiz" href="../ai-ml-dl/natural-language-processing-mcq.html" aria-label="Natural Language Processing practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/generative-ai.html">Generative AI</a><a class="tm-quiz" href="../ai-ml-dl/generative-ai-mcq.html" aria-label="Generative AI practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-problem-solving"><h3><a href="../index.html#area-problem-solving"><i class="fas fa-puzzle-piece" aria-hidden="true"></i>Problem Solving</a></h3><ul><li><a href="../problem-solving/algorithm-design.html">Algorithm Design</a><a class="tm-quiz" href="../problem-solving/algorithm-design-mcq.html" aria-label="Algorithm Design practice quiz">Quiz</a></li><li class="here"><a href="../problem-solving/optimisation.html" aria-current="page">Optimisation</a><a class="tm-quiz" href="../problem-solving/optimisation-mcq.html" aria-label="Optimisation practice quiz">Quiz</a></li><li><a href="../problem-solving/system-design.html">System Design</a><a class="tm-quiz" href="../problem-solving/system-design-mcq.html" aria-label="System Design practice quiz">Quiz</a></li></ul></div><a class="tm-all" href="../index.html#topics">See all 16 topics on the home page <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+            </details>
+        </nav>
+    </div></header>
+    <nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i>Home</a></li><li><a href="../index.html#area-problem-solving">Problem Solving</a></li><li aria-current="page"><span>Optimisation</span></li></ol></nav>
+    <div class="container">
+        <!--nav:tabs--><div class="topic-nav"><div class="topic-tabs" role="navigation" aria-label="Optimisation"><a href="optimisation.html" class="on" aria-current="page"><i class="fas fa-book-open" aria-hidden="true"></i>Study guide</a><a href="optimisation-mcq.html"><i class="fas fa-clipboard-check" aria-hidden="true"></i>Practice quiz</a></div><span class="topic-pos">Topic 15 of 16</span></div><!--/nav:tabs-->
+
+        <div class="header">
+            <h1><i class="fas fa-chart-line"></i>Optimisation</h1>
+            <p>Finding the best settings, the core of how models learn</p>
+            <div class="lesson-meta"><span><i class="fas fa-clock"></i>12 min read</span><span><i class="fas fa-layer-group"></i>7 short sections</span><span><i class="fas fa-play"></i>Python lab you can run</span><span><i class="fas fa-stairs"></i>3 level-up problems</span><span><i class="fas fa-clipboard-check"></i>31-question quiz in 4 levels</span></div>
+        </div>
+
+        <nav class="toc"><h2>On this page</h2><ol><li><a href="#what">What optimisation means</a></li><li><a href="#gd">Gradient descent</a></li><li><a href="#lr">Choosing the learning rate</a></li><li><a href="#variants">Batch, stochastic and mini-batch</a></li><li><a href="#optimisers">Smarter optimisers</a></li><li><a href="#landscape">Local minima and convexity</a></li><li><a href="#higher-levels">Ideas for the higher levels</a></li><li><a href="#recap">Quick recap</a></li><li><a href="#python-lab">Python lab: simulate and practise</a></li><li><a href="#level-up">Level up: Apply, Solve, Transfer</a></li></ol></nav>
+
+        <article class="lesson">
+<section id="what"><h2><span class="num">1.</span>What optimisation means</h2>
+
+<p>Optimisation means finding the input that makes a function as small (or as large) as possible. In machine learning we <strong>minimise a loss function</strong> <span class="math">L(w)</span>: a number that measures how wrong the model is for weights <span class="math">w</span>.</p>
+<div class="table-wrap"><table><thead><tr><th>Loss function</th><th>Used for</th><th>Formula</th></tr></thead><tbody><tr><td>Mean squared error (MSE)</td><td>Regression</td><td><span class="math">average of (prediction − target)²</span></td></tr><tr><td>Cross-entropy</td><td>Classification</td><td><span class="math">−log(probability given to the correct class)</span></td></tr></tbody></table></div>
+</section>
+<section id="gd"><h2><span class="num">2.</span>Gradient descent</h2>
+
+<p>Imagine standing on a hillside in fog. Feel which way is downhill, take a step that way, and repeat. That is gradient descent:</p>
+<p class="math" style="text-align:center">w ← w − η × ∂L/∂w</p>
+<p>where <span class="math">η</span> (eta) is the <strong>learning rate</strong>, the size of each step.</p>
+<div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Two steps by hand</div><div class="worked">
+<span class="math">L(w) = (w − 4)²</span>, so <span class="math">L′(w) = 2(w − 4)</span>. Start at <span class="math">w = 0</span>, learning rate 0.25.<br>
+Step 1: gradient = <span class="math">2(0 − 4) = −8</span> → <span class="math">w = 0 − 0.25 × (−8) = 2</span><br>
+Step 2: gradient = <span class="math">2(2 − 4) = −4</span> → <span class="math">w = 2 + 1 = 3</span>. Getting closer to the minimum at 4.</div></div><div class="example"><div class="example-title"><i class="fas fa-code"></i>The same thing in code</div><pre>w, lr = 0.0, 0.25
+for step in range(6):
+    w -= lr * 2 * (w - 4)
+print(round(w, 3))</pre><div class="output">3.938</div></div>
+</section>
+<section id="lr"><h2><span class="num">3.</span>Choosing the learning rate</h2>
+
+<p>The learning rate is the most important setting to get right.</p>
+<figure class="figure"><a href="../static/lessons/optimisation.jpg" target="_blank" rel="noopener" title="Open full-size diagram"><img src="../static/lessons/optimisation.jpg" alt="Two loss curves: on the left small steps settle into the minimum; on the right large steps overshoot back and forth and diverge" loading="lazy"></a><figcaption>Left: a good learning rate converges. Right: too large, and the steps overshoot and diverge. <span class="zoom-hint">Tap the diagram to enlarge it.</span></figcaption></figure><div class="table-wrap"><table><thead><tr><th>Learning rate</th><th>What happens</th></tr></thead><tbody><tr><td>Too small</td><td>Steady but very slow progress</td></tr><tr><td>About right</td><td>Loss falls quickly then settles</td></tr><tr><td>Too large</td><td>Steps overshoot the minimum; loss jumps around or explodes to <code>nan</code></td></tr></tbody></table></div>
+</section>
+<section id="variants"><h2><span class="num">4.</span>Batch, stochastic and mini-batch</h2>
+<div class="table-wrap"><table><thead><tr><th>Variant</th><th>Gradient computed from</th><th>Trade-off</th></tr></thead><tbody><tr><td>Batch gradient descent</td><td>The whole training set</td><td>Smooth but slow for big data</td></tr><tr><td>Stochastic (SGD)</td><td>One example at a time</td><td>Fast but noisy</td></tr><tr><td>Mini-batch</td><td>A small batch, such as 32 or 64 examples</td><td>The usual choice: a balance of both</td></tr></tbody></table></div><div class="callout tip"><strong class="label">Exam tip</strong><p>The noise in SGD is not all bad: it can bounce the model out of a poor local minimum.</p></div>
+</section>
+<section id="optimisers"><h2><span class="num">5.</span>Smarter optimisers</h2>
+<div class="table-wrap"><table><thead><tr><th>Optimiser</th><th>Idea</th></tr></thead><tbody><tr><td>Momentum</td><td>Keeps a running average of past gradients, like a ball rolling downhill, so it speeds through flat areas and smooths zig-zags</td></tr><tr><td>RMSProp</td><td>Gives each weight its own step size, shrinking steps where gradients are large</td></tr><tr><td>Adam</td><td>Combines momentum and RMSProp; a reliable default for deep learning</td></tr></tbody></table></div><div class="callout key"><strong class="label">Key idea</strong><p>Optimisers change <em>how</em> the step is taken. The goal is the same: move the weights downhill on the loss.</p></div>
+</section>
+<section id="landscape"><h2><span class="num">6.</span>Local minima and convexity</h2>
+
+<p>A <strong>convex</strong> loss is bowl-shaped with one minimum, so gradient descent always finds the best answer (linear regression with MSE is convex). Neural network losses are <strong>non-convex</strong>, with many local minima and flat saddle points, but in practice good-enough minima are easy to reach.</p>
+<div class="callout tip"><strong class="label">Exam tip</strong><p><strong>Hyperparameters</strong> (learning rate, batch size, number of layers) are not learned by gradient descent. They are chosen by trying values and checking the validation score, using grid search or random search.</p></div>
+</section>
+<section id="higher-levels"><h2><span class="num">7.</span>Ideas for the higher levels</h2>
+<p>These ideas connect gradient descent to the choices you make around it, which is where the higher levels focus.</p>
+<div class="table-wrap"><table><thead><tr><th>Idea</th><th>What to remember</th><th>Example</th></tr></thead><tbody><tr><td>MSE and MAE</td><td>MSE averages the squared errors, so large errors dominate. MAE averages their sizes, so outliers count for less.</td><td>Errors 1, 1, 10: MAE 4, MSE 34</td></tr><tr><td>Epochs, batches, updates</td><td>One epoch is one pass through the data. Updates per epoch = examples ÷ batch size, rounded up.</td><td>50,000 ÷ 128 gives 391</td></tr><tr><td>Small batches are noisy</td><td>A small batch gives a rough estimate of the gradient, so the loss curve is jagged. That noise is cheap and can help.</td><td>Batch size 8 against the full dataset</td></tr><tr><td>The update as a multiplier</td><td>For a simple loss, each step multiplies the distance from the minimum by a fixed number. If its size is above 1, training diverges.</td><td>(1 - 2η) for L = w²</td></tr><tr><td>Learning-rate schedules</td><td>Start with larger steps and reduce them over time.</td><td>0.1, halved every 10 epochs</td></tr><tr><td>Different starts, different results</td><td>A non-convex loss has many valleys, so runs from different random weights end differently. Try several seeds.</td><td>Final losses 0.31 and 0.12</td></tr><tr><td>Regularisation</td><td>Add a penalty, or stop early, to rule out solutions that fit the training data for the wrong reasons.</td><td>Dropout, weight decay, early stopping</td></tr><tr><td>Tune on validation data</td><td>Pick settings using a validation set. Use the test set once, at the end.</td><td>Ten learning rates, one final test</td></tr><tr><td>Objective and constraints</td><td>The objective is what you want more or less of. A constraint is a rule that no answer may break.</td><td>Fewest timetable gaps; no teacher in two rooms</td></tr><tr><td>A stuck loss has a meaning</td><td>A two-class loss that sits at 0.69 (ln 2) means the model predicts 0.5 for everything.</td><td>-ln(0.5) ≈ 0.69</td></tr><tr><td>Search widely, then narrowly</td><td>Try learning rates in factors of ten first, then refine near the best.</td><td>0.1, 0.01, 0.001</td></tr></tbody></table></div>
+<div class="callout key"><strong class="label">Key idea</strong>An optimiser does exactly what the objective says, not what you meant. Choosing the objective is the most important decision, and it is made by a person.</div>
+</section>
+            <section class="recap" id="recap"><h2>Quick recap</h2><ul><li>Training = minimising a loss: MSE for regression, cross-entropy for classification.</li><li>Gradient descent: <span class="math">w ← w − η · gradient</span>.</li><li>Too small a learning rate is slow; too large overshoots or diverges.</li><li>Mini-batch SGD is the standard; Adam is a reliable default optimiser.</li><li>Convex losses have one minimum; neural networks are non-convex.</li></ul></section>
+<section class="pylabs" id="python-lab"><h2>Python lab: simulate and practise</h2>
+<p class="pylab-intro">These boxes run real Python inside your browser, on your own device. Nothing needs installing. Press <strong>Run</strong> to start; the first run takes a few seconds while Python loads. Change any of the code and run it again: you cannot break anything, and <strong>Reset</strong> brings the original back. Start with the simulation, then climb the three exercises. <strong>Check answer</strong> tests your code and gives a hint if it is not right yet.</p>
+
+<div class="pylab sim" id="lab-sim" data-packages="">
+<h3><span class="lv-tag">Simulation</span>Watch gradient descent walk downhill</h3>
+<div class="pylab-task"><p>Each step moves <code>w</code> against the slope of the loss. For this loss, one step multiplies <code>w</code> by <code>1 - 2 × learning rate</code>.</p><ul><li>Which learning rate reaches the minimum in a single step?</li><li>What happens between 0.5 and 1.0? And above 1.0?</li></ul></div>
+<div class="pylab-params"><label>Learning rate <output>0.1</output><input type="range" data-name="learning_rate" min="0.02" max="1.1" step="0.02" value="0.1" data-default="0.1"></label><label>Starting w <output>4</output><input type="range" data-name="start" min="-5" max="5" step="0.5" value="4" data-default="4"></label><label>Steps <output>15</output><input type="range" data-name="steps" min="1" max="40" step="1" value="15" data-default="15"></label></div>
+<div class="pylab-bar"><button type="button" class="pylab-run primary">Run</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<p class="pylab-codecap">The code behind the simulation. Change it and press Run to see what happens.</p>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Watch gradient descent walk downhill" rows="23"># learning_rate, start and steps come from the sliders above.
+def loss(w):
+    return w ** 2
+
+def gradient(w):
+    return 2 * w
+
+w = start
+path = [w]
+for _ in range(int(steps)):
+    w = w - learning_rate * gradient(w)
+    path.append(w)
+
+span = max(5.0, max(abs(p) for p in path))
+curve = [-span + 2 * span * i / 100 for i in range(101)]
+plot(curve, [loss(c) for c in curve], label=&#x27;loss L(w) = w squared&#x27;)
+plot(path, [loss(p) for p in path], label=&#x27;path of gradient descent&#x27;)
+scatter(path, [loss(p) for p in path], label=&#x27;each step&#x27;)
+axes(xlabel=&#x27;w&#x27;, ylabel=&#x27;loss&#x27;)
+
+print(&#x27;Each step multiplies w by&#x27;, round(1 - 2 * learning_rate, 2))
+print(&#x27;Final w:&#x27;, round(w, 4), &#x27;  final loss:&#x27;, round(loss(w), 6))</textarea>
+</div>
+<div class="pylab lv2" id="lab-ex-1" data-packages="">
+<h3><span class="lv-tag">Level 2 &middot; Apply</span>Two ways to measure error</h3>
+<div class="pylab-task"><p>Write both loss functions. Then look at the output: which of the two is dominated by the single large error?</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Two ways to measure error" rows="12">def mse(pred, actual):
+    &quot;&quot;&quot;Mean squared error.&quot;&quot;&quot;
+    return 0   # replace this line
+
+def mae(pred, actual):
+    &quot;&quot;&quot;Mean absolute error.&quot;&quot;&quot;
+    return 0   # replace this line
+
+pred = [11, 19, 40]
+actual = [10, 20, 30]
+print(mse(pred, actual), mae(pred, actual))    # 34.0 4.0</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">def mse(pred, actual):
+    return sum((p - a) ** 2 for p, a in zip(pred, actual)) / len(pred)
+
+def mae(pred, actual):
+    return sum(abs(p - a) for p, a in zip(pred, actual)) / len(pred)
+
+pred = [11, 19, 40]
+actual = [10, 20, 30]
+print(mse(pred, actual), mae(pred, actual))</pre></details>
+<script type="text/x-python" class="pylab-check">
+assert abs(mse([11, 19, 40], [10, 20, 30]) - 34) < 1e-9, 'mse should be (1 + 1 + 100) / 3 = 34. Square each error, then take the mean.'
+assert abs(mae([11, 19, 40], [10, 20, 30]) - 4) < 1e-9, 'mae should be (1 + 1 + 10) / 3 = 4. Use abs() on each error, then take the mean.'
+assert abs(mse([1, 2], [1, 2])) < 1e-9 and abs(mae([0, 0], [3, -5]) - 4) < 1e-9, 'Check the general case: the errors can be negative.'
+</script>
+</div>
+<div class="pylab lv3" id="lab-ex-2" data-packages="">
+<h3><span class="lv-tag">Level 3 &middot; Solve</span>Search for a good learning rate</h3>
+<div class="pylab-task"><p>Write the update step, then let the code compare five learning rates spread over a wide range. Set <code>best_rate</code> with code, not by reading the printout.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Search for a good learning rate" rows="14">def final_loss(learning_rate, steps=20):
+    &quot;&quot;&quot;Run gradient descent on L(w) = (w - 4)**2 + 1 from w = 0. Return the last loss.&quot;&quot;&quot;
+    w = 0.0
+    for _ in range(steps):
+        w = w        # replace this line with one gradient descent step
+    return (w - 4) ** 2 + 1
+
+rates = [1.0, 0.3, 0.1, 0.03, 0.01]
+best_rate = None     # the rate in the list that gives the lowest final loss
+
+for r in rates:
+    print(r, round(final_loss(r), 4))
+print(&#x27;Best:&#x27;, best_rate)</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">def final_loss(learning_rate, steps=20):
+    w = 0.0
+    for _ in range(steps):
+        w = w - learning_rate * 2 * (w - 4)
+    return (w - 4) ** 2 + 1
+
+rates = [1.0, 0.3, 0.1, 0.03, 0.01]
+best_rate = min(rates, key=final_loss)
+
+for r in rates:
+    print(r, round(final_loss(r), 4))
+print('Best:', best_rate)</pre></details>
+<script type="text/x-python" class="pylab-check">
+assert abs(final_loss(0.1) - (1 + (4 * 0.8 ** 20) ** 2)) < 1e-9, 'With a rate of 0.1 the final loss should be about 1.0021. The gradient of (w - 4)**2 + 1 is 2 * (w - 4), so the step is w = w - learning_rate * 2 * (w - 4).'
+assert abs(final_loss(1.0) - 17) < 1e-9, 'With a rate of 1.0 the weight should bounce between 0 and 8, giving a final loss of 17.'
+assert best_rate == 0.3, 'The best rate in the list is 0.3. One way to find it: min(rates, key=final_loss). You have %r.' % (best_rate,)
+</script>
+</div>
+<div class="pylab lv4" id="lab-ex-3" data-packages="">
+<h3><span class="lv-tag">Level 4 &middot; Transfer</span>Fit a line to canteen sales</h3>
+<div class="pylab-task"><p>Gradient descent is not only for neural networks. Fit a straight line to real-looking data by filling in the two gradients, then use the line to forecast a hotter day.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Fit a line to canteen sales" rows="16"># Noon temperature (degrees C) and ice creams sold at a school canteen on 8 days.
+temps = [26, 27, 28, 29, 30, 31, 32, 33]
+sold = [41, 44, 50, 52, 57, 61, 63, 68]
+
+# Model: sold = w * (temp - 30) + b.   Loss: mean squared error.
+w, b = 0.0, 0.0
+learning_rate = 0.02
+for step in range(2000):
+    grad_w = 0.0    # the slope of the loss with respect to w
+    grad_b = 0.0    # the slope of the loss with respect to b
+    w -= learning_rate * grad_w
+    b -= learning_rate * grad_b
+
+print(f&#x27;sold = {w:.2f} * (temp - 30) + {b:.2f}&#x27;)
+print(&#x27;Forecast for 35 degrees:&#x27;, round(w * 5 + b))</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">temps = [26, 27, 28, 29, 30, 31, 32, 33]
+sold = [41, 44, 50, 52, 57, 61, 63, 68]
+
+w, b = 0.0, 0.0
+learning_rate = 0.02
+for step in range(2000):
+    errors = [w * (t - 30) + b - s for t, s in zip(temps, sold)]
+    grad_w = sum(2 * e * (t - 30) for e, t in zip(errors, temps)) / len(temps)
+    grad_b = sum(2 * e for e in errors) / len(temps)
+    w -= learning_rate * grad_w
+    b -= learning_rate * grad_b
+
+print(f'sold = {w:.2f} * (temp - 30) + {b:.2f}')
+print('Forecast for 35 degrees:', round(w * 5 + b))</pre></details>
+<script type="text/x-python" class="pylab-check">
+assert abs(w - 161 / 42) < 0.01 and abs(b - (54.5 + 161 / 84)) < 0.01, 'The best line has w of about 3.83 and b of about 56.42, but you have w = %.2f and b = %.2f. For each day the error is w * (temp - 30) + b - sold. grad_w is the mean of 2 * error * (temp - 30), and grad_b is the mean of 2 * error.' % (w, b)
+</script>
+</div>
+<p class="pylab-hint">Drawing helpers on this page: <code>plot(x, y, label)</code>, <code>scatter(x, y, label)</code>, <code>bars(labels, values, title)</code>, <code>show_grid(rows, title)</code> and <code>axes(xlabel, ylabel, title)</code>. They are provided by this site and are not part of Python.</p>
+</section>
+<section class="levelup" id="level-up"><h2>Level up: Apply, Solve, Transfer</h2>
+<p class="levelup-intro">The sections above are <strong>Level 1: Learn</strong>. These three problems climb the next levels: <strong>apply</strong> an idea to real numbers, <strong>solve</strong> a problem by reasoning from first principles, then <strong>transfer</strong> the idea to a new situation. Try each one on paper before you open its solution.</p>
+<div class="challenge lv2"><h3><span class="lv-tag">Level 2 &middot; Apply</span>Gradient descent with two parameters</h3>
+<p>The loss is L(a, b) = a² + 4b². Start at (a, b) = (2, 1) with learning rate 0.1. Take two steps and record the loss.</p>
+<details><summary>Show worked solution</summary><div class="solution"><p>The gradient is (2a, 8b). Each parameter is updated with its own part.</p><ul><li><strong>Start:</strong> (2, 1), L = 4 + 4 = 8, gradient = (4, 8).</li><li><strong>Step 1:</strong> a = 2 − 0.4 = 1.6 and b = 1 − 0.8 = 0.2. L = 2.56 + 0.16 = 2.72.</li><li><strong>Step 2:</strong> gradient = (3.2, 1.6), so a = 1.28 and b = 0.04. L ≈ 1.64 + 0.01 = 1.65.</li></ul><p>b raced towards 0 while a moved slowly, because the loss is four times steeper in the b direction. Real loss surfaces are like this in millions of directions at once.</p></div></details></div>
+<div class="challenge lv3"><h3><span class="lv-tag">Level 3 &middot; Solve</span>Find the largest safe learning rate</h3>
+<p>For the same loss, L(a, b) = a² + 4b², a learning rate of 0.3 makes training blow up. Show why from the update rule, and find the largest learning rate that still converges.</p>
+<details><summary>Show worked solution</summary><div class="solution"><ol><li><strong>Write each update as a multiplier.</strong> a ← a − η × 2a = (1 − 2η) a, and b ← b − η × 8b = (1 − 8η) b.</li><li><strong>Try η = 0.3.</strong> The multiplier for a is 0.4, so a shrinks. The multiplier for b is 1 − 2.4 = −1.4, so b flips sign and grows by 40% every step. Training diverges.</li><li><strong>Find the limit.</strong> A value shrinks only if its multiplier is between −1 and 1. For b that needs 8η &lt; 2, so <strong>η &lt; 0.25</strong>. For a it would only need η &lt; 1.</li></ol><p>The <em>steepest</em> direction sets the speed limit for everything, which forces slow progress in the shallow directions. This explains two things you will meet again: why features should be scaled to similar ranges before training, and why optimisers such as Adam give each parameter its own step size.</p></div></details></div>
+<div class="challenge lv4"><h3><span class="lv-tag">Level 4 &middot; Transfer</span>Be careful what you optimise</h3>
+<p>A video app trains its recommender to maximise total watch time. Watch time goes up, but so do complaints about clickbait and videos that drag on. What went wrong, and how would you redesign the objective?</p>
+<details><summary>Show worked solution</summary><div class="solution"><p><strong>What went wrong:</strong> nothing, from the optimiser's point of view. It did exactly what it was told. Watch time was a stand-in for 'users find this valuable', and the model found ways to raise the stand-in without raising the real thing.</p><p><strong>Redesign options:</strong></p><ul><li>Combine several signals, such as watch time, the share of the video actually finished, likes and 'not interested' clicks.</li><li>Add penalties, for example for videos that many viewers abandon in the first 10 seconds.</li><li>Keep a separate measure the model is <em>not</em> trained on, such as a monthly user survey, and watch whether it moves the same way.</li></ul><p>This is the same idea as regularisation: you add terms to the objective to rule out solutions that score well for the wrong reasons. Choosing the objective is a human decision, and it is the most important one in any optimisation problem.</p></div></details></div>
+</section>
+        </article>
+
+        <div class="quiz-cta">
+            <a href="optimisation-mcq.html" class="quiz-btn">
+                <i class="fas fa-clipboard-check"></i> Take Practice Quiz
+            </a>
+        </div>
+        <!--nav:pager--><nav class="pager" aria-label="Continue"><a class="pg prev" href="../problem-solving/algorithm-design.html"><small><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous topic</small><strong>Algorithm Design</strong></a><a class="pg up" href="../index.html#area-problem-solving"><small><i class="fas fa-arrow-up" aria-hidden="true"></i> Up to</small><strong>Problem Solving topics</strong></a><a class="pg next" href="../problem-solving/system-design.html"><small>Next topic <i class="fas fa-arrow-right" aria-hidden="true"></i></small><strong>System Design</strong></a></nav><!--/nav:pager-->
+    </div>
+<footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p></footer>
+<script src="../static/pyhighlight.js?v=1" defer></script>
+<script src="../static/pylab.js?v=3" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"aaf42988dfbe4a7db5f2a587be5d8792","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="../static/nav.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debugging - NOAI 2027 Prelim Prep</title>
+    <meta name="description" content="Reading errors and fixing broken code, step by step: a short study guide with worked examples, for NOAI 2027 preparation.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="../static/mark.png">
+    <link rel="stylesheet" href="../static/site.css?v=12">
+</head>
+<body class="area-programming">
+    <header class="sitebar"><div class="sitebar-inner">
+        <a class="brand" href="../index.html" title="Home"><img src="../static/mark.png" alt=""><span>SG NOAI Prep<small>a ComputingSG community project</small></span></a>
+        <span class="sitebar-tag">Free practice for SG NOAI 2027 &middot; supporting Singapore as host of IOAI 2027</span>
+        <nav class="sitenav" aria-label="Main">
+            <details class="sitenav-topics" data-here="1">
+                <summary><i class="fas fa-book-open" aria-hidden="true"></i><span>Topics</span><i class="fas fa-chevron-down tm-caret" aria-hidden="true"></i></summary>
+                <div class="topics-menu"><div class="tm-col tm-mathematics"><h3><a href="../index.html#area-mathematics"><i class="fas fa-square-root-variable" aria-hidden="true"></i>Mathematics</a></h3><ul><li><a href="../mathematics/linear-algebra.html">Linear Algebra</a><a class="tm-quiz" href="../mathematics/linear-algebra-mcq.html" aria-label="Linear Algebra practice quiz">Quiz</a></li><li><a href="../mathematics/calculus.html">Calculus</a><a class="tm-quiz" href="../mathematics/calculus-mcq.html" aria-label="Calculus practice quiz">Quiz</a></li><li><a href="../mathematics/probability.html">Probability</a><a class="tm-quiz" href="../mathematics/probability-mcq.html" aria-label="Probability practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-programming"><h3><a href="../index.html#area-programming"><i class="fas fa-code" aria-hidden="true"></i>Computing</a></h3><ul><li><a href="../programming/python.html">Python</a><a class="tm-quiz" href="../programming/python-mcq.html" aria-label="Python practice quiz">Quiz</a></li><li><a href="../programming/numpy.html">NumPy</a><a class="tm-quiz" href="../programming/numpy-mcq.html" aria-label="NumPy practice quiz">Quiz</a></li><li><a href="../programming/pandas.html">Pandas</a><a class="tm-quiz" href="../programming/pandas-mcq.html" aria-label="Pandas practice quiz">Quiz</a></li><li><a href="../programming/pytorch.html">PyTorch</a><a class="tm-quiz" href="../programming/pytorch-mcq.html" aria-label="PyTorch practice quiz">Quiz</a></li><li class="here"><a href="../programming/debugging.html" aria-current="page">Debugging</a><a class="tm-quiz" href="../programming/debugging-mcq.html" aria-label="Debugging practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-ai-ml-dl"><h3><a href="../index.html#area-ai-ml-dl"><i class="fas fa-brain" aria-hidden="true"></i>AI-ML-DL</a></h3><ul><li><a href="../ai-ml-dl/classical-ml.html">Classical ML</a><a class="tm-quiz" href="../ai-ml-dl/classical-ml-mcq.html" aria-label="Classical ML practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/neural-networks.html">Neural Networks</a><a class="tm-quiz" href="../ai-ml-dl/neural-networks-mcq.html" aria-label="Neural Networks practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/computer-vision.html">Computer Vision</a><a class="tm-quiz" href="../ai-ml-dl/computer-vision-mcq.html" aria-label="Computer Vision practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/natural-language-processing.html">Natural Language Processing</a><a class="tm-quiz" href="../ai-ml-dl/natural-language-processing-mcq.html" aria-label="Natural Language Processing practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/generative-ai.html">Generative AI</a><a class="tm-quiz" href="../ai-ml-dl/generative-ai-mcq.html" aria-label="Generative AI practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-problem-solving"><h3><a href="../index.html#area-problem-solving"><i class="fas fa-puzzle-piece" aria-hidden="true"></i>Problem Solving</a></h3><ul><li><a href="../problem-solving/algorithm-design.html">Algorithm Design</a><a class="tm-quiz" href="../problem-solving/algorithm-design-mcq.html" aria-label="Algorithm Design practice quiz">Quiz</a></li><li><a href="../problem-solving/optimisation.html">Optimisation</a><a class="tm-quiz" href="../problem-solving/optimisation-mcq.html" aria-label="Optimisation practice quiz">Quiz</a></li><li><a href="../problem-solving/system-design.html">System Design</a><a class="tm-quiz" href="../problem-solving/system-design-mcq.html" aria-label="System Design practice quiz">Quiz</a></li></ul></div><a class="tm-all" href="../index.html#topics">See all 16 topics on the home page <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+            </details>
+        </nav>
+    </div></header>
+    <nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i>Home</a></li><li><a href="../index.html#area-programming">Computing</a></li><li aria-current="page"><span>Debugging</span></li></ol></nav>
+    <div class="container">
+        <!--nav:tabs--><div class="topic-nav"><div class="topic-tabs" role="navigation" aria-label="Debugging"><a href="debugging.html" class="on" aria-current="page"><i class="fas fa-book-open" aria-hidden="true"></i>Study guide</a><a href="debugging-mcq.html"><i class="fas fa-clipboard-check" aria-hidden="true"></i>Practice quiz</a></div><span class="topic-pos">Topic 8 of 16</span></div><!--/nav:tabs-->
+
+        <div class="header">
+            <h1><i class="fas fa-bug"></i>Debugging</h1>
+            <p>Reading errors and fixing broken code, step by step</p>
+            <div class="lesson-meta"><span><i class="fas fa-clock"></i>11 min read</span><span><i class="fas fa-layer-group"></i>7 short sections</span><span><i class="fas fa-play"></i>Python lab you can run</span><span><i class="fas fa-stairs"></i>3 level-up problems</span><span><i class="fas fa-clipboard-check"></i>31-question quiz in 4 levels</span></div>
+        </div>
+
+        <nav class="toc"><h2>On this page</h2><ol><li><a href="#process">A process, not guessing</a></li><li><a href="#traceback">Reading a traceback</a></li><li><a href="#errors">Common errors and what they mean</a></li><li><a href="#logic">Logic errors: no crash, wrong answer</a></li><li><a href="#tools">Tools that help</a></li><li><a href="#ml-bugs">Debugging AI code</a></li><li><a href="#higher-levels">Ideas for the higher levels</a></li><li><a href="#recap">Quick recap</a></li><li><a href="#python-lab">Python lab: simulate and practise</a></li><li><a href="#level-up">Level up: Apply, Solve, Transfer</a></li></ol></nav>
+
+        <article class="lesson">
+<section id="process"><h2><span class="num">1.</span>A process, not guessing</h2>
+
+<p>Good debugging follows a loop. Change one thing at a time so you know what fixed it.</p>
+<figure class="figure"><a href="../static/lessons/debugging.jpg" target="_blank" rel="noopener" title="Open full-size diagram"><img src="../static/lessons/debugging.jpg" alt="A loop of four steps: reproduce the problem, read the error trace, form a hypothesis, fix and re-test" loading="lazy"></a><figcaption>Reproduce → read the trace → hypothesise → fix and re-test. <span class="zoom-hint">Tap the diagram to enlarge it.</span></figcaption></figure>
+</section>
+<section id="traceback"><h2><span class="num">2.</span>Reading a traceback</h2>
+
+<p>Python prints a <strong>traceback</strong> when it crashes. Read it from the <strong>bottom up</strong>: the last line names the error, and the line above shows exactly where it happened.</p>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>A real traceback</div><pre>scores = [80, 90, 70]
+print(scores[3])</pre><div class="output">Traceback (most recent call last):
+  File "main.py", line 2, in &lt;module&gt;
+    print(scores[3])
+IndexError: list index out of range</div></div><p>The list has 3 items at indexes 0, 1 and 2, so index 3 does not exist.</p>
+</section>
+<section id="errors"><h2><span class="num">3.</span>Common errors and what they mean</h2>
+<div class="table-wrap"><table><thead><tr><th>Error</th><th>Usual cause</th><th>Example</th></tr></thead><tbody><tr><td><code>SyntaxError</code></td><td>Code is not valid Python: a missing colon, bracket or quote</td><td><code>if x &gt; 3</code> (no colon)</td></tr><tr><td><code>IndentationError</code></td><td>Blocks are not lined up</td><td>Mixing 2 and 4 spaces</td></tr><tr><td><code>NameError</code></td><td>Using a name that was never defined, often a typo</td><td><code>print(totl)</code></td></tr><tr><td><code>TypeError</code></td><td>Wrong type for the operation</td><td><code>"Age: " + 15</code></td></tr><tr><td><code>IndexError</code></td><td>Position past the end of a list</td><td><code>[1, 2][2]</code></td></tr><tr><td><code>KeyError</code></td><td>Dictionary key does not exist</td><td><code>d["colour"]</code></td></tr><tr><td><code>ValueError</code></td><td>Right type, impossible value</td><td><code>int("abc")</code></td></tr><tr><td><code>ZeroDivisionError</code></td><td>Dividing by zero</td><td><code>total / 0</code></td></tr></tbody></table></div>
+</section>
+<section id="logic"><h2><span class="num">4.</span>Logic errors: no crash, wrong answer</h2>
+
+<p>The hardest bugs give no error at all. Check small cases by hand, and print intermediate values.</p>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Find the bug: average of a list</div><pre>def average(nums):
+    total = 0
+    for n in nums:
+        total += n
+        return total / len(nums)   <span class="c"># bug: inside the loop</span>
+
+print(average([2, 4, 6]))</pre><div class="output">0.6666666666666666</div></div><p>The <code>return</code> is indented inside the loop, so the function stops after the first number. Moving it out one level gives the correct answer, 4.0.</p><div class="callout warn"><strong class="label">Common mistake</strong><p>Off-by-one errors are the most common logic bug: <code>range(1, n)</code> stops at <code>n − 1</code>, and the last index of a list is <code>len(lst) − 1</code>.</p></div>
+</section>
+<section id="tools"><h2><span class="num">5.</span>Tools that help</h2>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Print, assert and try/except</div><pre>x = [3, 1, 2]
+print("x before sort:", x)          <span class="c"># print to see values</span>
+assert len(x) &gt; 0, "x is empty"     <span class="c"># stop early if an assumption fails</span>
+
+try:
+    value = int("12a")
+except ValueError as e:
+    print("Could not convert:", e)</pre><div class="output">x before sort: [3, 1, 2]
+Could not convert: invalid literal for int() with base 10: '12a'</div></div><div class="callout tip"><strong class="label">Exam tip</strong><p>In Jupyter or VS Code you can also set a <strong>breakpoint</strong>, which pauses the program so you can inspect every variable at that moment.</p></div>
+</section>
+<section id="ml-bugs"><h2><span class="num">6.</span>Debugging AI code</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Likely cause</th></tr></thead><tbody><tr><td><code>RuntimeError: mat1 and mat2 shapes cannot be multiplied</code></td><td>A layer's input size does not match the data. Print <code>x.shape</code> before each layer.</td></tr><tr><td>Loss becomes <code>nan</code></td><td>Learning rate too high, or dividing by zero / taking log of 0</td></tr><tr><td>Loss does not go down</td><td>Learning rate too low, forgot <code>optimizer.step()</code>, or labels are wrong</td></tr><tr><td>Great training accuracy, poor test accuracy</td><td>Overfitting, or test data leaked into training</td></tr><tr><td>Gradients keep growing each batch</td><td>Forgot <code>optimizer.zero_grad()</code></td></tr></tbody></table></div><div class="callout key"><strong class="label">Key idea</strong><p>When a model misbehaves, first try to <strong>overfit a tiny batch</strong> of 10 examples. If it cannot, the bug is in the code, not the data.</p></div>
+</section>
+<section id="higher-levels"><h2><span class="num">7.</span>Ideas for the higher levels</h2>
+<p>The same loop of observe, guess and test works far beyond a single traceback. These habits are what the higher levels ask for.</p>
+<div class="table-wrap"><table><thead><tr><th>Idea</th><th>What to remember</th><th>Example</th></tr></thead><tbody><tr><td>Let the symptom speak</td><td>Ask which calculation would produce exactly this wrong answer.</td><td>0.666... = 2 / 3: the first item divided by the length</td></tr><tr><td>Compare working with failing</td><td>List what is different between the case that works and the case that does not. The cause is in that list.</td><td>Same code, different room: suspect the surroundings</td></tr><tr><td>Change one thing at a time</td><td>If you change three things and it works, you still do not know why.</td><td>One change, one test, like a controlled experiment</td></tr><tr><td>Make it repeatable</td><td>A bug that appears only sometimes usually depends on random numbers. Fix the seeds so that it happens every time.</td><td><code>random.seed(0)</code>, <code>torch.manual_seed(0)</code></td></tr><tr><td>Test the edges</td><td>Try empty lists, a single item, duplicates, negative numbers and values exactly on a boundary.</td><td>A score of exactly 50 with a pass mark of 50</td></tr><tr><td>Floats are approximate</td><td>Decimal numbers are stored approximately, so compare them with a tolerance and not with <code>==</code>.</td><td><code>math.isclose(0.1 + 0.2, 0.3)</code></td></tr><tr><td>Halve the search</td><td>If the start is right and the end is wrong, check the middle. Each check removes half of the suspects.</td><td>8 stages need only 3 checks</td></tr><tr><td>Too good to be true</td><td>A perfect score on a hard task usually means leakage or duplicated data, not brilliance.</td><td>Check for test rows in the training set</td></tr><tr><td>Methods that return None</td><td><code>list.sort()</code> changes the list and returns None. Do not assign its result.</td><td><code>nums = sorted(nums)</code></td></tr><tr><td>Check data where it enters</td><td>A one-line check straight after loading stops bad values before they spread.</td><td><code>assert (df['age'] &gt;= 0).all()</code></td></tr></tbody></table></div>
+<div class="callout key"><strong class="label">Key idea</strong>Order your tests by how likely each cause is and how cheap it is to check. The cheapest likely test goes first.</div>
+</section>
+            <section class="recap" id="recap"><h2>Quick recap</h2><ul><li>Reproduce, read the trace, hypothesise, fix one thing, re-test.</li><li>Read a traceback from the bottom: error type, then the line that caused it.</li><li>Know the common errors: Syntax, Name, Type, Index, Key, Value.</li><li>Logic bugs need print statements, small hand-checked cases and asserts.</li><li>In ML code, print tensor shapes and check the learning rate first.</li></ul></section>
+<section class="pylabs" id="python-lab"><h2>Python lab: simulate and practise</h2>
+<p class="pylab-intro">These boxes run real Python inside your browser, on your own device. Nothing needs installing. Press <strong>Run</strong> to start; the first run takes a few seconds while Python loads. Change any of the code and run it again: you cannot break anything, and <strong>Reset</strong> brings the original back. Start with the simulation, then climb the three exercises. <strong>Check answer</strong> tests your code and gives a hint if it is not right yet.</p>
+
+<div class="pylab sim" id="lab-sim" data-packages="">
+<h3><span class="lv-tag">Simulation</span>Find the broken stage by halving</h3>
+<div class="pylab-task"><p>A long pipeline gives the wrong final answer. You could inspect every stage in turn, or check the middle and throw away half of the suspects each time.</p><ul><li>How many checks are needed for 64 stages? For 1,024?</li><li>Does it matter where the bug is?</li></ul></div>
+<div class="pylab-params"><label>Stages in the pipeline <output>64</output><input type="range" data-name="stages" min="8" max="1024" step="8" value="64" data-default="64"></label><label>Stage with the bug <output>37</output><input type="range" data-name="broken" min="1" max="1024" step="1" value="37" data-default="37"></label></div>
+<div class="pylab-bar"><button type="button" class="pylab-run primary">Run</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<p class="pylab-codecap">The code behind the simulation. Change it and press Run to see what happens.</p>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Find the broken stage by halving" rows="28"># stages and broken come from the sliders above.
+stages = int(stages)
+broken = min(int(broken), stages)       # the first stage whose output is wrong
+
+def output_is_correct(stage):
+    &quot;&quot;&quot;Pretend to inspect the output after this stage.&quot;&quot;&quot;
+    return stage &lt; broken
+
+low, high = 0, stages                   # the bug is after stage `low`, and at or before stage `high`
+lows, highs = [low], [high]
+checks = 0
+while high - low &gt; 1:
+    middle = (low + high) // 2
+    checks += 1
+    ok = output_is_correct(middle)
+    if ok:
+        low = middle                    # everything up to the middle is fine
+    else:
+        high = middle                   # the bug is at or before the middle
+    lows.append(low)
+    highs.append(high)
+    print(f&#x27;Check {checks}: the output after stage {middle} is&#x27;, &#x27;correct&#x27; if ok else &#x27;WRONG&#x27;)
+
+plot(highs, label=&#x27;latest stage that could hold the bug&#x27;)
+plot(lows, label=&#x27;last stage known to be correct&#x27;)
+axes(xlabel=&#x27;number of checks&#x27;, ylabel=&#x27;stage&#x27;)
+print(f&#x27;The bug is in stage {high}. Found with {checks} checks, not {stages}.&#x27;)</textarea>
+</div>
+<div class="pylab lv2" id="lab-ex-1" data-packages="">
+<h3><span class="lv-tag">Level 2 &middot; Apply</span>Fix the average</h3>
+<div class="pylab-task"><p>Run the code first. The answer should be 8.0. Ask which calculation would give exactly the wrong number you see, then fix the bug.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Fix the average" rows="8">def average(xs):
+    total = 0
+    for i in range(1, len(xs)):
+        total += xs[i]
+    return total / len(xs)
+
+print(average([4, 8, 12]))    # should print 8.0</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">def average(xs):
+    total = 0
+    for i in range(len(xs)):      <span class="c"># was range(1, len(xs)), which skipped the first item</span>
+        total += xs[i]
+    return total / len(xs)
+
+print(average([4, 8, 12]))</pre></details>
+<script type="text/x-python" class="pylab-check">
+def _t(xs, want):
+    got = average(xs)
+    assert abs(got - want) < 1e-9, 'average(%s) should be %s, but you returned %s. Is every item being added to the total?' % (xs, want, got)
+_t([4, 8, 12], 8.0)
+_t([10], 10.0)
+_t([1, 2], 1.5)
+</script>
+</div>
+<div class="pylab lv3" id="lab-ex-2" data-packages="">
+<h3><span class="lv-tag">Level 3 &middot; Solve</span>The list that changes under your feet</h3>
+<div class="pylab-task"><p>This function should return <code>[3, 5]</code>, but some negative numbers survive. Add a <code>print</code> inside the loop to see which items it visits, work out why, then fix it.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: The list that changes under your feet" rows="9">def remove_negatives(nums):
+    &quot;&quot;&quot;Return the list without its negative numbers.&quot;&quot;&quot;
+    for n in nums:
+        if n &lt; 0:
+            nums.remove(n)
+    return nums
+
+print(remove_negatives([3, -1, -2, 5, -4, -6]))    # should print [3, 5]</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">def remove_negatives(nums):
+    """Return the list without its negative numbers."""
+    return [n for n in nums if n &gt;= 0]      <span class="c"># build a new list; never edit the one you loop over</span>
+
+print(remove_negatives([3, -1, -2, 5, -4, -6]))</pre></details>
+<script type="text/x-python" class="pylab-check">
+def _t(xs, want):
+    got = remove_negatives(list(xs))
+    assert got == want, 'remove_negatives(%s) should be %s, but you returned %s. Removing an item shifts the rest, so the loop skips the next one. Build a new list instead.' % (xs, want, got)
+_t([3, -1, -2, 5, -4, -6], [3, 5])
+_t([-1, -1, -1], [])
+_t([1, 2], [1, 2])
+_t([], [])
+</script>
+</div>
+<div class="pylab lv4" id="lab-ex-3" data-packages="">
+<h3><span class="lv-tag">Level 4 &middot; Transfer</span>Make it safe at the edges</h3>
+<div class="pylab-task"><p>This function works for ordinary lists and crashes on two unusual ones. Programs in the real world meet unusual inputs all the time. Decide what the sensible answer is for each edge case and handle it.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Make it safe at the edges" rows="12">def normalise(xs):
+    &quot;&quot;&quot;Rescale the numbers so that the smallest becomes 0 and the largest becomes 1.&quot;&quot;&quot;
+    low = min(xs)
+    high = max(xs)
+    return [(x - low) / (high - low) for x in xs]
+
+print(normalise([10, 20, 40]))    # [0.0, 0.333..., 1.0]
+
+# These two calls crash. Make the function safe, then remove the # signs to test them.
+# print(normalise([5, 5, 5]))     # every value is the same: return all zeros
+# print(normalise([]))            # an empty list: return an empty list</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">def normalise(xs):
+    """Rescale the numbers so that the smallest becomes 0 and the largest becomes 1."""
+    if not xs:                       <span class="c"># edge case: nothing to rescale</span>
+        return []
+    low = min(xs)
+    high = max(xs)
+    if high == low:                  <span class="c"># edge case: all equal, so avoid dividing by zero</span>
+        return [0.0 for x in xs]
+    return [(x - low) / (high - low) for x in xs]
+
+print(normalise([10, 20, 40]))
+print(normalise([5, 5, 5]))
+print(normalise([]))</pre></details>
+<script type="text/x-python" class="pylab-check">
+def _t(xs, want):
+    try:
+        got = normalise(list(xs))
+    except Exception as e:
+        raise AssertionError('normalise(%s) crashed with %s. Handle this case before the calculation.' % (xs, type(e).__name__))
+    assert len(got) == len(want) and all(abs(a - b) < 1e-9 for a, b in zip(got, want)), 'normalise(%s) should be %s, but you returned %s.' % (xs, want, got)
+_t([10, 20, 40], [0.0, 1 / 3, 1.0])
+_t([5, 5, 5], [0.0, 0.0, 0.0])
+_t([], [])
+_t([7], [0.0])
+_t([-2, 2], [0.0, 1.0])
+</script>
+</div>
+<p class="pylab-hint">Drawing helpers on this page: <code>plot(x, y, label)</code>, <code>scatter(x, y, label)</code>, <code>bars(labels, values, title)</code>, <code>show_grid(rows, title)</code> and <code>axes(xlabel, ylabel, title)</code>. They are provided by this site and are not part of Python.</p>
+</section>
+<section class="levelup" id="level-up"><h2>Level up: Apply, Solve, Transfer</h2>
+<p class="levelup-intro">The sections above are <strong>Level 1: Learn</strong>. These three problems climb the next levels: <strong>apply</strong> an idea to real numbers, <strong>solve</strong> a problem by reasoning from first principles, then <strong>transfer</strong> the idea to a new situation. Try each one on paper before you open its solution.</p>
+<div class="challenge lv2"><h3><span class="lv-tag">Level 2 &middot; Apply</span>Use the traceback to find the line</h3>
+<p>The code below should count how many times a list goes 'up'. It raises <code>IndexError: list index out of range</code> on the <code>if</code> line. For which value of <code>i</code> does it fail, and what is the fix?</p><pre>xs = [3, 5, 4, 8]
+ups = 0
+for i in range(len(xs)):
+    if xs[i] &lt; xs[i + 1]:
+        ups += 1</pre>
+<details><summary>Show worked solution</summary><div class="solution"><p><code>range(len(xs))</code> gives i = 0, 1, 2, 3. When i = 3, <code>xs[i + 1]</code> is <code>xs[4]</code>, which does not exist in a list of 4 items.</p><p>There are 4 items but only 3 neighbouring pairs, so the loop should stop one earlier: <code>for i in range(len(xs) - 1)</code>. The answer is then 2 (3 → 5 and 4 → 8).</p><p>The error type told you what went wrong and the line told you where. You only had to ask which value of <code>i</code> makes that line fail.</p></div></details></div>
+<div class="challenge lv3"><h3><span class="lv-tag">Level 3 &middot; Solve</span>Let the wrong answer tell you the bug</h3>
+<p><code>average([2, 4, 6])</code> should return 4.0, but it returns 0.666... Before reading the code closely, what does that number suggest? Then find the bug.</p><pre>def average(xs):
+    total = 0
+    for x in xs:
+        total += x
+        return total / len(xs)</pre>
+<details><summary>Show worked solution</summary><div class="solution"><ol><li><strong>Study the symptom.</strong> 0.666... is 2 / 3. The 3 is the length of the list, and the 2 is the <em>first item only</em>.</li><li><strong>Form a hypothesis.</strong> The loop must have stopped after one pass.</li><li><strong>Test it.</strong> A <code>print(x)</code> inside the loop shows a single line, which confirms it.</li><li><strong>Find the cause.</strong> The <code>return</code> is indented inside the loop, so the function ends during the first pass. Moving it one level left fixes it.</li></ol><p>A wrong answer is evidence. Asking 'which calculation would produce exactly this number?' often leads to the bug faster than rereading every line.</p></div></details></div>
+<div class="challenge lv4"><h3><span class="lv-tag">Level 4 &middot; Transfer</span>Debug a model whose loss becomes NaN</h3>
+<p>A training run prints losses of 2.3, 5.1, 48.7, 9,210 and then <code>nan</code>. There is no error message and no single line to blame. Apply the debugging loop: list possible causes, and for each one a cheap test.</p>
+<details><summary>Show worked solution</summary><div class="solution"><p>The idea carries over from ordinary code: observe, guess, test one thing, repeat.</p><ul><li><strong>Clue:</strong> the loss <em>grows</em> before it breaks. Something is making every step bigger.</li><li><strong>Hypothesis 1: the learning rate is too high</strong>, so each step overshoots further. <em>Test:</em> divide it by 10 and rerun for 20 steps. This is the cheapest test and the most likely cause, so do it first.</li><li><strong>Hypothesis 2: the data contains bad values</strong>, such as a missing number or a huge outlier. <em>Test:</em> <code>np.isnan(X).any()</code> and <code>X.max()</code>.</li><li><strong>Hypothesis 3: an invalid operation</strong>, such as the log of 0 or a division by 0 in a custom loss. <em>Test:</em> print the values going into it on the step before the NaN.</li></ul><p>Order your tests by how likely each cause is and how cheap it is to check, and change one thing at a time. Models fail quietly, so a method matters even more here than with ordinary code.</p></div></details></div>
+</section>
+        </article>
+
+        <div class="quiz-cta">
+            <a href="debugging-mcq.html" class="quiz-btn">
+                <i class="fas fa-clipboard-check"></i> Take Practice Quiz
+            </a>
+        </div>
+        <!--nav:pager--><nav class="pager" aria-label="Continue"><a class="pg prev" href="../programming/pytorch.html"><small><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous topic</small><strong>PyTorch</strong></a><a class="pg up" href="../index.html#area-programming"><small><i class="fas fa-arrow-up" aria-hidden="true"></i> Up to</small><strong>Computing topics</strong></a><a class="pg next" href="../ai-ml-dl/classical-ml.html"><small>Next topic <i class="fas fa-arrow-right" aria-hidden="true"></i></small><strong>Classical ML</strong></a></nav><!--/nav:pager-->
+    </div>
+<footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p></footer>
+<script src="../static/pyhighlight.js?v=1" defer></script>
+<script src="../static/pylab.js?v=3" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"aaf42988dfbe4a7db5f2a587be5d8792","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="../static/nav.js?v=1" defer></script>
+</body>
+</html>

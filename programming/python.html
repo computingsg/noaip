@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python - NOAI 2027 Prelim Prep</title>
+    <meta name="description" content="The core Python you need to read and write AI code: a short study guide with worked examples, for NOAI 2027 preparation.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="../static/mark.png">
+    <link rel="stylesheet" href="../static/site.css?v=12">
+</head>
+<body class="area-programming">
+    <header class="sitebar"><div class="sitebar-inner">
+        <a class="brand" href="../index.html" title="Home"><img src="../static/mark.png" alt=""><span>SG NOAI Prep<small>a ComputingSG community project</small></span></a>
+        <span class="sitebar-tag">Free practice for SG NOAI 2027 &middot; supporting Singapore as host of IOAI 2027</span>
+        <nav class="sitenav" aria-label="Main">
+            <details class="sitenav-topics" data-here="1">
+                <summary><i class="fas fa-book-open" aria-hidden="true"></i><span>Topics</span><i class="fas fa-chevron-down tm-caret" aria-hidden="true"></i></summary>
+                <div class="topics-menu"><div class="tm-col tm-mathematics"><h3><a href="../index.html#area-mathematics"><i class="fas fa-square-root-variable" aria-hidden="true"></i>Mathematics</a></h3><ul><li><a href="../mathematics/linear-algebra.html">Linear Algebra</a><a class="tm-quiz" href="../mathematics/linear-algebra-mcq.html" aria-label="Linear Algebra practice quiz">Quiz</a></li><li><a href="../mathematics/calculus.html">Calculus</a><a class="tm-quiz" href="../mathematics/calculus-mcq.html" aria-label="Calculus practice quiz">Quiz</a></li><li><a href="../mathematics/probability.html">Probability</a><a class="tm-quiz" href="../mathematics/probability-mcq.html" aria-label="Probability practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-programming"><h3><a href="../index.html#area-programming"><i class="fas fa-code" aria-hidden="true"></i>Computing</a></h3><ul><li class="here"><a href="../programming/python.html" aria-current="page">Python</a><a class="tm-quiz" href="../programming/python-mcq.html" aria-label="Python practice quiz">Quiz</a></li><li><a href="../programming/numpy.html">NumPy</a><a class="tm-quiz" href="../programming/numpy-mcq.html" aria-label="NumPy practice quiz">Quiz</a></li><li><a href="../programming/pandas.html">Pandas</a><a class="tm-quiz" href="../programming/pandas-mcq.html" aria-label="Pandas practice quiz">Quiz</a></li><li><a href="../programming/pytorch.html">PyTorch</a><a class="tm-quiz" href="../programming/pytorch-mcq.html" aria-label="PyTorch practice quiz">Quiz</a></li><li><a href="../programming/debugging.html">Debugging</a><a class="tm-quiz" href="../programming/debugging-mcq.html" aria-label="Debugging practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-ai-ml-dl"><h3><a href="../index.html#area-ai-ml-dl"><i class="fas fa-brain" aria-hidden="true"></i>AI-ML-DL</a></h3><ul><li><a href="../ai-ml-dl/classical-ml.html">Classical ML</a><a class="tm-quiz" href="../ai-ml-dl/classical-ml-mcq.html" aria-label="Classical ML practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/neural-networks.html">Neural Networks</a><a class="tm-quiz" href="../ai-ml-dl/neural-networks-mcq.html" aria-label="Neural Networks practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/computer-vision.html">Computer Vision</a><a class="tm-quiz" href="../ai-ml-dl/computer-vision-mcq.html" aria-label="Computer Vision practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/natural-language-processing.html">Natural Language Processing</a><a class="tm-quiz" href="../ai-ml-dl/natural-language-processing-mcq.html" aria-label="Natural Language Processing practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/generative-ai.html">Generative AI</a><a class="tm-quiz" href="../ai-ml-dl/generative-ai-mcq.html" aria-label="Generative AI practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-problem-solving"><h3><a href="../index.html#area-problem-solving"><i class="fas fa-puzzle-piece" aria-hidden="true"></i>Problem Solving</a></h3><ul><li><a href="../problem-solving/algorithm-design.html">Algorithm Design</a><a class="tm-quiz" href="../problem-solving/algorithm-design-mcq.html" aria-label="Algorithm Design practice quiz">Quiz</a></li><li><a href="../problem-solving/optimisation.html">Optimisation</a><a class="tm-quiz" href="../problem-solving/optimisation-mcq.html" aria-label="Optimisation practice quiz">Quiz</a></li><li><a href="../problem-solving/system-design.html">System Design</a><a class="tm-quiz" href="../problem-solving/system-design-mcq.html" aria-label="System Design practice quiz">Quiz</a></li></ul></div><a class="tm-all" href="../index.html#topics">See all 16 topics on the home page <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+            </details>
+        </nav>
+    </div></header>
+    <nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i>Home</a></li><li><a href="../index.html#area-programming">Computing</a></li><li aria-current="page"><span>Python</span></li></ol></nav>
+    <div class="container">
+        <!--nav:tabs--><div class="topic-nav"><div class="topic-tabs" role="navigation" aria-label="Python"><a href="python.html" class="on" aria-current="page"><i class="fas fa-book-open" aria-hidden="true"></i>Study guide</a><a href="python-mcq.html"><i class="fas fa-clipboard-check" aria-hidden="true"></i>Practice quiz</a></div><span class="topic-pos">Topic 4 of 16</span></div><!--/nav:tabs-->
+
+        <div class="header">
+            <h1><i class="fab fa-python"></i>Python</h1>
+            <p>The core Python you need to read and write AI code</p>
+            <div class="lesson-meta"><span><i class="fas fa-clock"></i>14 min read</span><span><i class="fas fa-layer-group"></i>9 short sections</span><span><i class="fas fa-play"></i>Python lab you can run</span><span><i class="fas fa-stairs"></i>3 level-up problems</span><span><i class="fas fa-clipboard-check"></i>31-question quiz in 4 levels</span></div>
+        </div>
+
+        <nav class="toc"><h2>On this page</h2><ol><li><a href="#variables">Variables and types</a></li><li><a href="#lists">Lists, tuples and slicing</a></li><li><a href="#dicts">Dictionaries and sets</a></li><li><a href="#control">If statements and loops</a></li><li><a href="#functions">Functions</a></li><li><a href="#comprehensions">List comprehensions</a></li><li><a href="#strings">Strings and f-strings</a></li><li><a href="#classes">Classes in one minute</a></li><li><a href="#higher-levels">Ideas for the higher levels</a></li><li><a href="#recap">Quick recap</a></li><li><a href="#python-lab">Python lab: simulate and practise</a></li><li><a href="#level-up">Level up: Apply, Solve, Transfer</a></li></ol></nav>
+
+        <article class="lesson">
+<section id="variables"><h2><span class="num">1.</span>Variables and types</h2>
+
+<p>A <strong>variable</strong> is a name that points to a value. Python works out the type for you.</p>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Basic types</div><pre>age = 15                 <span class="c"># int</span>
+score = 87.5             <span class="c"># float</span>
+name = "Mei"             <span class="c"># str</span>
+passed = True            <span class="c"># bool</span>
+print(type(score), 7 // 2, 7 / 2, 7 % 2, 2 ** 3)</pre><div class="output">&lt;class 'float'&gt; 3 3.5 1 8</div></div><div class="table-wrap"><table><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><code>/</code></td><td>Division (always a float)</td><td><code>7 / 2 → 3.5</code></td></tr><tr><td><code>//</code></td><td>Floor division</td><td><code>7 // 2 → 3</code></td></tr><tr><td><code>%</code></td><td>Remainder</td><td><code>7 % 2 → 1</code></td></tr><tr><td><code>**</code></td><td>Power</td><td><code>2 ** 3 → 8</code></td></tr></tbody></table></div>
+</section>
+<section id="lists"><h2><span class="num">2.</span>Lists, tuples and slicing</h2>
+
+<p>A <strong>list</strong> holds items in order and can be changed. Positions (indexes) start at <strong>0</strong>, and negative indexes count from the end. A <strong>tuple</strong> is like a list but cannot be changed.</p>
+<figure class="figure"><a href="../static/lessons/python.jpg" target="_blank" rel="noopener" title="Open full-size diagram"><img src="../static/lessons/python.jpg" alt="A list shown as numbered boxes from position 0, next to a dictionary shown as keys pointing to values" loading="lazy"></a><figcaption>A list is found by position; a dictionary is found by key. <span class="zoom-hint">Tap the diagram to enlarge it.</span></figcaption></figure><div class="example"><div class="example-title"><i class="fas fa-code"></i>Indexing and slicing</div><pre>nums = [10, 20, 30, 40, 50]
+print(nums[0], nums[-1])   <span class="c"># first and last</span>
+print(nums[1:4])           <span class="c"># from index 1 up to, not including, 4</span>
+print(nums[::2])           <span class="c"># every second item</span>
+nums.append(60)
+print(len(nums))</pre><div class="output">10 50
+[20, 30, 40]
+[10, 30, 50]
+6</div></div><div class="callout warn"><strong class="label">Common mistake</strong><p>The end of a slice is <em>not included</em>: <code>nums[1:4]</code> gives 3 items, at indexes 1, 2 and 3.</p></div>
+</section>
+<section id="dicts"><h2><span class="num">3.</span>Dictionaries and sets</h2>
+
+<p>A <strong>dictionary</strong> stores <em>key → value</em> pairs, so you look things up by name instead of position. A <strong>set</strong> keeps only unique values.</p>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Dictionary and set</div><pre>student = {"name": "Mei", "age": 15}
+student["score"] = 92          <span class="c"># add a new key</span>
+print(student["name"], len(student))
+print(student.get("class", "unknown"))   <span class="c"># safe lookup with a default</span>
+print(set([1, 2, 2, 3, 3]))</pre><div class="output">Mei 3
+unknown
+{1, 2, 3}</div></div>
+</section>
+<section id="control"><h2><span class="num">4.</span>If statements and loops</h2>
+
+<p>Python uses <strong>indentation</strong> (usually 4 spaces) to group code into blocks.</p>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>if / elif / else and loops</div><pre>score = 72
+if score &gt;= 80:
+    print("A")
+elif score &gt;= 60:
+    print("B")
+else:
+    print("C")
+
+for i in range(3):        <span class="c"># 0, 1, 2</span>
+    print(i, end=" ")
+
+n = 1
+while n &lt; 20:
+    n = n * 2
+print(n)</pre><div class="output">B
+0 1 2 32</div></div><div class="callout tip"><strong class="label">Exam tip</strong><p><code>range(3)</code> gives 0, 1, 2. <code>range(2, 8, 2)</code> gives 2, 4, 6. The stop value is never included.</p></div>
+</section>
+<section id="functions"><h2><span class="num">5.</span>Functions</h2>
+
+<p>A <strong>function</strong> packages code you want to reuse. Use <code>return</code> to send a value back; a function with no <code>return</code> gives <code>None</code>.</p>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Defining and calling functions</div><pre>def accuracy(correct, total=10):
+    return correct / total
+
+print(accuracy(7))          <span class="c"># uses the default total</span>
+print(accuracy(18, 20))
+
+square = lambda x: x * x    <span class="c"># a short one-line function</span>
+print(square(4))</pre><div class="output">0.7
+0.9
+16</div></div>
+</section>
+<section id="comprehensions"><h2><span class="num">6.</span>List comprehensions</h2>
+
+<p>A <strong>list comprehension</strong> builds a new list in one line: <code>[expression for item in list if condition]</code>.</p>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Loop vs comprehension</div><pre>nums = [1, 2, 3, 4, 5, 6]
+evens_squared = [n * n for n in nums if n % 2 == 0]
+print(evens_squared)</pre><div class="output">[4, 16, 36]</div></div>
+</section>
+<section id="strings"><h2><span class="num">7.</span>Strings and f-strings</h2>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Useful string tools</div><pre>text = "  Hello AI World  "
+print(text.strip().lower())
+print(text.split())
+name, score = "Mei", 0.9
+print(f"{name} scored {score:.0%}")</pre><div class="output">hello ai world
+['Hello', 'AI', 'World']
+Mei scored 90%</div></div><div class="callout key"><strong class="label">Key idea</strong><p>Strings cannot be changed in place. Methods such as <code>.lower()</code> return a <em>new</em> string.</p></div>
+</section>
+<section id="classes"><h2><span class="num">8.</span>Classes in one minute</h2>
+
+<p>A <strong>class</strong> is a blueprint that bundles data (attributes) with functions (methods). PyTorch models are written as classes, so you need to recognise this shape.</p>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>A tiny class</div><pre>class Counter:
+    def __init__(self, start=0):   <span class="c"># runs when an object is created</span>
+        self.count = start
+    def add(self, n=1):
+        self.count += n
+
+c = Counter()
+c.add()
+c.add(5)
+print(c.count)</pre><div class="output">6</div></div>
+</section>
+<section id="higher-levels"><h2><span class="num">9.</span>Ideas for the higher levels</h2>
+<p>The higher-level questions rely on a few behaviours of Python that are easy to miss when you first learn the syntax.</p>
+<div class="table-wrap"><table><thead><tr><th>Idea</th><th>What to remember</th><th>Example</th></tr></thead><tbody><tr><td>Set operators</td><td><code>&amp;</code> gives the items in both sets, <code>|</code> the items in either, and <code>-</code> the items only in the first.</td><td><code>{1, 2, 3} &amp; {2, 3, 4}</code> is <code>{2, 3}</code></td></tr><tr><td>Pairing with zip</td><td><code>zip(a, b)</code> walks through two lists together. Zipping a list with itself shifted by one pairs each item with the next.</td><td><code>zip(xs, xs[1:])</code></td></tr><tr><td>Two names, one list</td><td><code>b = a</code> does not copy a list. Both names refer to the same object. Use <code>a.copy()</code> for a separate one.</td><td><code>b.append(4)</code> also changes <code>a</code></td></tr><tr><td>Numbers are not changed in place</td><td>Inside a function, <code>x = x + 5</code> makes a new number for the local name only. Return the result to use it.</td><td><code>marks = add_bonus(marks)</code></td></tr><tr><td>Do not edit a list while looping over it</td><td>Removing items shifts the rest, and some are skipped. Build a new list instead.</td><td><code>[n for n in nums if n != 2]</code></td></tr><tr><td>Pick the structure for the job</td><td>A dictionary or set finds an item in about one step. A list has to be scanned.</td><td>Use a set to remove duplicates quickly</td></tr><tr><td>Remember only what you need</td><td>A running total and a count are enough to give an average at any time.</td><td><code>total += x</code><br><code>count += 1</code></td></tr><tr><td>Strings cannot be changed</td><td>String methods return a new string. Assign it, or it is lost.</td><td><code>s = s.upper()</code></td></tr><tr><td>Any, or all?</td><td>A <code>return</code> inside a loop ends the function at once. To check that <em>all</em> items pass, return False on the first failure and True after the loop.</td><td><code>all_positive([3, -1, 5])</code></td></tr></tbody></table></div>
+<div class="callout key"><strong class="label">Key idea</strong>When a question asks what code prints, trace it with a small table of the variables. When it asks you to design code, decide first what must be stored and which operation happens most often.</div>
+</section>
+            <section class="recap" id="recap"><h2>Quick recap</h2><ul><li>Indexes start at 0; slices exclude the end index.</li><li>Lists are found by position, dictionaries by key, sets keep unique values.</li><li><code>/</code> gives a float, <code>//</code> floors, <code>%</code> gives the remainder.</li><li>Functions return <code>None</code> unless they <code>return</code> something.</li><li><code>[x*x for x in nums if x % 2 == 0]</code> filters and transforms in one line.</li></ul></section>
+<section class="pylabs" id="python-lab"><h2>Python lab: simulate and practise</h2>
+<p class="pylab-intro">These boxes run real Python inside your browser, on your own device. Nothing needs installing. Press <strong>Run</strong> to start; the first run takes a few seconds while Python loads. Change any of the code and run it again: you cannot break anything, and <strong>Reset</strong> brings the original back. Start with the simulation, then climb the three exercises. <strong>Check answer</strong> tests your code and gives a hint if it is not right yet.</p>
+
+<div class="pylab sim" id="lab-sim" data-packages="">
+<h3><span class="lv-tag">Simulation</span>A loop as a simulation</h3>
+<div class="pylab-task"><p>A <code>for</code> loop can step through time. This one adds your weekly saving and a week of interest, 52 times a year.</p><ul><li>With 3% interest, how much of the final balance is interest after 5 years? After 20?</li><li>Which matters more over 5 years: doubling the weekly saving, or doubling the interest rate?</li></ul></div>
+<div class="pylab-params"><label>Saved each week ($) <output>10</output><input type="range" data-name="weekly" min="1" max="50" step="1" value="10" data-default="10"></label><label>Interest per year (%) <output>3</output><input type="range" data-name="rate" min="0" max="10" step="0.5" value="3" data-default="3"></label><label>Years <output>5</output><input type="range" data-name="years" min="1" max="20" step="1" value="5" data-default="5"></label></div>
+<div class="pylab-bar"><button type="button" class="pylab-run primary">Run</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<p class="pylab-codecap">The code behind the simulation. Change it and press Run to see what happens.</p>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: A loop as a simulation" rows="18"># weekly, rate and years come from the sliders above.
+years = int(years)
+balance = 0.0
+history = [balance]
+for week in range(years * 52):
+    balance = balance + weekly                      # add this week&#x27;s saving
+    balance = balance * (1 + rate / 100 / 52)       # add one week of interest
+    history.append(balance)
+
+saved = weekly * 52 * years
+plot([w / 52 for w in range(len(history))], history, label=&#x27;balance with interest&#x27;)
+plot([0, years], [0, saved], label=&#x27;money put in&#x27;)
+axes(xlabel=&#x27;years&#x27;, ylabel=&#x27;dollars&#x27;)
+
+print(f&#x27;Put in:          ${saved:,.2f}&#x27;)
+print(f&#x27;Balance:         ${balance:,.2f}&#x27;)
+print(f&#x27;Interest earned: ${balance - saved:,.2f}&#x27;)</textarea>
+</div>
+<div class="pylab lv2" id="lab-ex-1" data-packages="">
+<h3><span class="lv-tag">Level 2 &middot; Apply</span>Count the vowels</h3>
+<div class="pylab-task"><p>Complete the function with a loop and an <code>if</code>. Capital letters count too.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Count the vowels" rows="8">def count_vowels(text):
+    &quot;&quot;&quot;Return how many letters in text are vowels (a, e, i, o, u), in either case.&quot;&quot;&quot;
+    count = 0
+    # loop over the characters and add 1 for each vowel
+    return count
+
+print(count_vowels(&#x27;Artificial Intelligence&#x27;))    # should print 10</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">def count_vowels(text):
+    count = 0
+    for ch in text.lower():
+        if ch in 'aeiou':
+            count += 1
+    return count
+
+print(count_vowels('Artificial Intelligence'))</pre></details>
+<script type="text/x-python" class="pylab-check">
+def _t(s, want):
+    got = count_vowels(s)
+    assert got == want, 'count_vowels(%r) should be %d, but you returned %r.' % (s, want, got)
+_t('Artificial Intelligence', 10)
+_t('xyz', 0)
+_t('AEIOU', 5)
+_t('', 0)
+</script>
+</div>
+<div class="pylab lv3" id="lab-ex-2" data-packages="">
+<h3><span class="lv-tag">Level 3 &middot; Solve</span>Count every word</h3>
+<div class="pylab-task"><p>Build a dictionary of word counts. This is the first step of many text-processing programs.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Count every word" rows="10">def word_counts(text):
+    &quot;&quot;&quot;Return a dictionary that maps each word to how many times it appears.
+    Ignore case, so &#x27;The&#x27; and &#x27;the&#x27; are the same word.&quot;&quot;&quot;
+    counts = {}
+    # split the text into words and count each one
+    return counts
+
+print(word_counts(&#x27;the cat saw the other cat&#x27;))
+# should print {&#x27;the&#x27;: 2, &#x27;cat&#x27;: 2, &#x27;saw&#x27;: 1, &#x27;other&#x27;: 1}</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">def word_counts(text):
+    counts = {}
+    for word in text.lower().split():
+        counts[word] = counts.get(word, 0) + 1
+    return counts
+
+print(word_counts('the cat saw the other cat'))</pre></details>
+<script type="text/x-python" class="pylab-check">
+def _t(s, want):
+    got = word_counts(s)
+    assert got == want, 'word_counts(%r) should be %r, but you returned %r.' % (s, want, got)
+_t('the cat saw the other cat', {'the': 2, 'cat': 2, 'saw': 1, 'other': 1})
+_t('The the THE', {'the': 3})
+_t('', {})
+</script>
+</div>
+<div class="pylab lv4" id="lab-ex-3" data-packages="">
+<h3><span class="lv-tag">Level 4 &middot; Transfer</span>Average marks for each class</h3>
+<div class="pylab-task"><p>The records arrive in no particular order. Decide what you need to remember for each class as you loop through them once, then work out the averages.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Average marks for each class" rows="9">records = [(&#x27;3A&#x27;, 72), (&#x27;3B&#x27;, 85), (&#x27;3A&#x27;, 64), (&#x27;3C&#x27;, 90), (&#x27;3B&#x27;, 91), (&#x27;3A&#x27;, 80)]
+
+def average_by_class(records):
+    &quot;&quot;&quot;Return a dictionary that maps each class to the average of its marks.&quot;&quot;&quot;
+    return {}   # replace this line
+
+print(average_by_class(records))
+# should print {&#x27;3A&#x27;: 72.0, &#x27;3B&#x27;: 88.0, &#x27;3C&#x27;: 90.0}</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">records = [('3A', 72), ('3B', 85), ('3A', 64), ('3C', 90), ('3B', 91), ('3A', 80)]
+
+def average_by_class(records):
+    totals = {}
+    counts = {}
+    for cls, mark in records:
+        totals[cls] = totals.get(cls, 0) + mark
+        counts[cls] = counts.get(cls, 0) + 1
+    return {cls: totals[cls] / counts[cls] for cls in totals}
+
+print(average_by_class(records))</pre></details>
+<script type="text/x-python" class="pylab-check">
+def _t(recs, want):
+    got = average_by_class(recs)
+    assert isinstance(got, dict) and set(got) == set(want), 'The result should be a dictionary with the keys %s, but you returned %r.' % (sorted(want), got)
+    for k in want:
+        assert abs(got[k] - want[k]) < 1e-9, 'The average for %s should be %s, but you have %s. Keep a total and a count for each class.' % (k, want[k], got[k])
+_t([('3A', 72), ('3B', 85), ('3A', 64), ('3C', 90), ('3B', 91), ('3A', 80)], {'3A': 72.0, '3B': 88.0, '3C': 90.0})
+_t([('x', 1), ('y', 3), ('x', 2)], {'x': 1.5, 'y': 3.0})
+_t([], {})
+</script>
+</div>
+<p class="pylab-hint">Drawing helpers on this page: <code>plot(x, y, label)</code>, <code>scatter(x, y, label)</code>, <code>bars(labels, values, title)</code>, <code>show_grid(rows, title)</code> and <code>axes(xlabel, ylabel, title)</code>. They are provided by this site and are not part of Python.</p>
+</section>
+<section class="levelup" id="level-up"><h2>Level up: Apply, Solve, Transfer</h2>
+<p class="levelup-intro">The sections above are <strong>Level 1: Learn</strong>. These three problems climb the next levels: <strong>apply</strong> an idea to real numbers, <strong>solve</strong> a problem by reasoning from first principles, then <strong>transfer</strong> the idea to a new situation. Try each one on paper before you open its solution.</p>
+<div class="challenge lv2"><h3><span class="lv-tag">Level 2 &middot; Apply</span>Trace a function line by line</h3>
+<p>Predict the output before reading on. Then change one character so that the function tracks the running <em>minimum</em> instead.</p><pre>def running_max(xs):
+    best = xs[0]
+    out = []
+    for x in xs:
+        if x &gt; best:
+            best = x
+        out.append(best)
+    return out
+
+print(running_max([3, 1, 4, 1, 5, 2]))</pre>
+<details><summary>Show worked solution</summary><div class="solution"><p>Keep a small table of <code>x</code> and <code>best</code> as the loop runs:</p><p>x = 3 → best 3; x = 1 → best 3; x = 4 → best 4; x = 1 → best 4; x = 5 → best 5; x = 2 → best 5.</p><p>Output: <code>[3, 3, 4, 4, 5, 5]</code>. Changing <code>&gt;</code> to <code>&lt;</code> gives the running minimum, <code>[3, 1, 1, 1, 1, 1]</code>.</p><p>Tracing with a table is slow but never wrong. It is how you answer 'what does this print?' questions with confidence.</p></div></details></div>
+<div class="challenge lv3"><h3><span class="lv-tag">Level 3 &middot; Solve</span>Build 'most common word' from scratch</h3>
+<p>Write a function that returns the most common word in a piece of text, using only loops and a dictionary (no <code>Counter</code>, no <code>max</code> with a key). Plan it in steps first, then think about what could go wrong.</p>
+<details><summary>Show worked solution</summary><div class="solution"><p><strong>Break the problem down:</strong> (1) split the text into words, (2) count each word, (3) find the word with the highest count.</p><pre>def most_common(text):
+    counts = {}
+    for w in text.lower().split():
+        counts[w] = counts.get(w, 0) + 1
+    best = None
+    for w in counts:
+        if best is None or counts[w] &gt; counts[best]:
+            best = w
+    return best
+
+print(most_common("the cat saw the dog"))   # the</pre><p><strong>Now test the edges.</strong> Empty text returns <code>None</code> instead of crashing. 'The' and 'the' count together because of <code>lower()</code>. With a tie, the word seen first wins, because the comparison is <code>&gt;</code> and not <code>&gt;=</code>. Deciding what should happen in these cases is part of solving the problem.</p></div></details></div>
+<div class="challenge lv4"><h3><span class="lv-tag">Level 4 &middot; Transfer</span>Write your own train and test split</h3>
+<p>Machine learning libraries have a function that splits data into training and test sets. Write the idea yourself for a list of 10 items with an 80/20 split. Why must you shuffle, and why set a seed?</p>
+<details><summary>Show worked solution</summary><div class="solution"><pre>import random
+
+data = list(range(10))
+random.seed(42)            # same shuffle every run
+random.shuffle(data)
+cut = int(len(data) * 0.8)
+train, test = data[:cut], data[cut:]
+
+print(len(train), len(test))            # 8 2
+print(set(train) &amp; set(test))           # set(): no overlap</pre><p><strong>Why shuffle?</strong> Real data often arrives in order, for example sorted by date or by class. Without shuffling, the test set could be all one class, and the score would mean nothing.</p><p><strong>Why a seed?</strong> So that you and your teammates get the same split and can compare results fairly.</p><p>The last line is a check, not decoration: an item in both sets would be data leakage. Slicing, sets and random numbers from this guide are all you need to build a core tool of machine learning.</p></div></details></div>
+</section>
+        </article>
+
+        <div class="quiz-cta">
+            <a href="python-mcq.html" class="quiz-btn">
+                <i class="fas fa-clipboard-check"></i> Take Practice Quiz
+            </a>
+        </div>
+        <!--nav:pager--><nav class="pager" aria-label="Continue"><a class="pg prev" href="../mathematics/probability.html"><small><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous topic</small><strong>Probability</strong></a><a class="pg up" href="../index.html#area-programming"><small><i class="fas fa-arrow-up" aria-hidden="true"></i> Up to</small><strong>Computing topics</strong></a><a class="pg next" href="../programming/numpy.html"><small>Next topic <i class="fas fa-arrow-right" aria-hidden="true"></i></small><strong>NumPy</strong></a></nav><!--/nav:pager-->
+    </div>
+<footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p></footer>
+<script src="../static/pyhighlight.js?v=1" defer></script>
+<script src="../static/pylab.js?v=3" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"aaf42988dfbe4a7db5f2a587be5d8792","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="../static/nav.js?v=1" defer></script>
+</body>
+</html>

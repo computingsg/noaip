@@ -1,0 +1,462 @@
+/* SG NOAI Prep: Python labs that run in the browser with Pyodide.
+   Python runs in a web worker, so a loop that never ends can be stopped. */
+(function () {
+    'use strict';
+
+    var PYODIDE_BASE = 'https://cdn.jsdelivr.net/pyodide/v0.29.5/full/';
+    var RUN_LIMIT_MS = 15000;      // time allowed for the learner's code itself
+    var LOAD_LIMIT_MS = 120000;    // time allowed for Python and packages to download
+    var COLOURS = ['#0f766e', '#ea580c', '#4f46e5', '#be123c', '#0369a1', '#65a30d'];
+
+    var PRELUDE = String.raw`
+import sys, io, json, math, traceback
+
+_charts = []
+_axes = {}
+
+def _num(v):
+    try:
+        f = float(v)
+    except Exception:
+        return None
+    return f if math.isfinite(f) else None
+
+def _seq(a):
+    return [_num(v) for v in a]
+
+def plot(x, y=None, label=None, kind='line'):
+    """Draw a line through the points. plot(y) uses 0, 1, 2, ... for x."""
+    if y is None:
+        y = x
+        x = range(len(y))
+    x = _seq(x)
+    y = _seq(y)
+    if len(x) != len(y):
+        raise ValueError('plot needs the same number of x and y values, but got %d and %d' % (len(x), len(y)))
+    _charts.append({'type': 'xy', 'kind': kind, 'label': label, 'x': x, 'y': y})
+
+def scatter(x, y, label=None):
+    """Draw separate points."""
+    plot(x, y, label, 'scatter')
+
+def axes(xlabel='', ylabel='', title='', equal=False):
+    """Label the chart. equal=True gives both axes the same scale."""
+    _axes.update({'xlabel': str(xlabel), 'ylabel': str(ylabel), 'title': str(title), 'equal': bool(equal)})
+
+def bars(labels, values, title=''):
+    """Draw a bar chart."""
+    _charts.append({'type': 'bars', 'title': str(title), 'labels': [str(l) for l in labels], 'values': _seq(values)})
+
+def show_grid(rows, title='', low=None, high=None):
+    """Show a 2-D list or array as a grid of grey squares, like a tiny image.
+    low and high fix the values shown as black and white."""
+    _charts.append({'type': 'grid', 'title': str(title), 'rows': [_seq(r) for r in rows], 'low': _num(low), 'high': _num(high)})
+
+def _describe(e):
+    line = None
+    if isinstance(e, SyntaxError):
+        if e.filename == '<your code>':
+            line = e.lineno
+        msg = 'SyntaxError: ' + str(e.msg)
+    else:
+        for fr in traceback.extract_tb(e.__traceback__):
+            if fr.filename == '<your code>':
+                line = fr.lineno
+        msg = type(e).__name__ + (': ' + str(e) if str(e) else '')
+    return ('Line %d: ' % line if line else '') + msg
+
+def _lab_run(code, check, params):
+    _charts.clear()
+    _axes.clear()
+    ns = {'__name__': '__main__', 'plot': plot, 'scatter': scatter, 'axes': axes, 'bars': bars, 'show_grid': show_grid}
+    ns.update(json.loads(params))
+    out = {'error': None, 'check': None, 'hint': None}
+    buf = io.StringIO()
+    old = sys.stdout
+    sys.stdout = buf
+    try:
+        try:
+            exec(compile(code, '<your code>', 'exec'), ns)
+        except Exception as e:
+            out['error'] = _describe(e)
+        text = buf.getvalue()
+        if check and out['error'] is None:
+            ns['_stdout'] = text
+            try:
+                exec(compile(check, '<check>', 'exec'), ns)
+                out['check'] = True
+            except AssertionError as e:
+                out['check'] = False
+                out['hint'] = str(e) or 'Not quite. Read the task again and compare it with your output.'
+            except Exception as e:
+                out['check'] = False
+                out['hint'] = 'When your code was tested, it raised an error. ' + _describe(e)
+    finally:
+        sys.stdout = old
+    if len(text) > 8000:
+        text = text[:8000] + '\n... (output cut short)'
+    out['stdout'] = text
+    out['charts'] = list(_charts)
+    out['axes'] = dict(_axes)
+    return json.dumps(out)
+`;
+
+    /* ---------- the worker (this function's source is run inside a Worker) ---------- */
+    function workerMain() {
+        var pyodide = null, ready = null, runner = null;
+        self.onmessage = async function (e) {
+            var m = e.data;
+            try {
+                if (!ready) {
+                    ready = (async function () {
+                        importScripts(m.base + 'pyodide.js');
+                        pyodide = await loadPyodide({ indexURL: m.base });
+                        pyodide.runPython(m.prelude);
+                        runner = pyodide.globals.get('_lab_run');
+                    })();
+                }
+                await ready;
+                if (m.packages && m.packages.length) {
+                    self.postMessage({ id: m.id, stage: 'packages' });
+                    await pyodide.loadPackage(m.packages, { messageCallback: function () {}, errorCallback: function () {} });
+                    // Import now, so that a slow first import is not counted against the learner's time limit.
+                    m.packages.forEach(function (name) { pyodide.runPython('import ' + name); });
+                }
+                self.postMessage({ id: m.id, stage: 'running' });
+                var res = runner(m.code, m.check || '', JSON.stringify(m.params || {}));
+                self.postMessage({ id: m.id, done: true, result: res });
+            } catch (err) {
+                self.postMessage({ id: m.id, done: true, fatal: !runner, result: JSON.stringify({
+                    error: String((err && err.message) || err), stdout: '', charts: [], axes: {}, check: null, hint: null
+                }) });
+            }
+        };
+    }
+
+    var worker = null, pythonReady = false, seq = 0, current = null, chain = Promise.resolve();
+
+    function killWorker() {
+        if (worker) { worker.terminate(); worker = null; }
+        pythonReady = false;
+    }
+
+    function getWorker() {
+        if (!worker) {
+            var blob = new Blob(['(' + workerMain.toString() + ')()'], { type: 'text/javascript' });
+            worker = new Worker(URL.createObjectURL(blob));
+            worker.onmessage = function (e) {
+                var m = e.data;
+                if (!current || m.id !== current.id) return;
+                if (m.stage) { current.stage(m.stage); return; }
+                if (m.done) {
+                    if (m.fatal) killWorker(); else pythonReady = true;
+                    current.finish(JSON.parse(m.result));
+                }
+            };
+            worker.onerror = function (e) {
+                killWorker();
+                if (current) current.finish({ error: 'Python could not start. Check your internet connection and try again.', stdout: '', charts: [], axes: {}, check: null });
+            };
+        }
+        return worker;
+    }
+
+    /* Run one job. Jobs are queued so that only one runs at a time. */
+    function exec(job) {
+        var run = function () {
+            return new Promise(function (resolve) {
+                if (job.stale && job.stale()) { resolve(null); return; }
+                var id = ++seq, timer = null, t0 = 0;
+                var finish = function (res) {
+                    clearTimeout(timer);
+                    current = null;
+                    res.seconds = t0 ? (performance.now() - t0) / 1000 : 0;
+                    resolve(res);
+                };
+                var arm = function (ms, message) {
+                    clearTimeout(timer);
+                    timer = setTimeout(function () {
+                        killWorker();
+                        finish({ error: message, stdout: '', charts: [], axes: {}, check: null, stopped: true });
+                    }, ms);
+                };
+                current = {
+                    id: id,
+                    finish: finish,
+                    stage: function (s) {
+                        if (job.onStage) job.onStage(s);
+                        if (s === 'running') {
+                            t0 = performance.now();
+                            arm(RUN_LIMIT_MS, 'Stopped: your code ran for more than ' + (RUN_LIMIT_MS / 1000) + ' seconds. Look for a loop that never ends.');
+                        }
+                    }
+                };
+                if (job.onStage) job.onStage(pythonReady ? 'queued' : 'starting');
+                arm(LOAD_LIMIT_MS, 'Python took too long to load. Check your internet connection and try again.');
+                try {
+                    getWorker().postMessage({
+                        id: id, base: PYODIDE_BASE, prelude: PRELUDE,
+                        code: job.code, check: job.check || '', params: job.params || {}, packages: job.packages || []
+                    });
+                } catch (err) {
+                    killWorker();
+                    finish({ error: 'Python could not start in this browser. Try opening the page from the website instead of a saved file.', stdout: '', charts: [], axes: {}, check: null });
+                }
+            });
+        };
+        chain = chain.then(run, run);
+        return chain;
+    }
+
+    /* ---------- charts ---------- */
+    function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function fmt(v) {
+        var a = Math.abs(v);
+        if (a !== 0 && (a >= 1e6 || a < 1e-3)) return v.toExponential(1);
+        return String(+v.toFixed(a < 1 ? 3 : a < 100 ? 2 : 0));
+    }
+    function ticks(min, max, n) {
+        var span = (max - min) || 1, raw = span / n, step = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / step;
+        step *= r >= 7.5 ? 10 : r >= 3.5 ? 5 : r >= 1.5 ? 2 : 1;
+        var out = [], v = Math.ceil(min / step - 1e-9) * step;
+        for (; v <= max + step * 1e-9; v += step) out.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+        return out;
+    }
+    function range(values, pad) {
+        var lo = Infinity, hi = -Infinity;
+        values.forEach(function (v) { if (v !== null) { if (v < lo) lo = v; if (v > hi) hi = v; } });
+        if (lo === Infinity) return null;
+        if (lo === hi) { lo -= 1; hi += 1; }
+        var p = (hi - lo) * pad;
+        return [lo - p, hi + p];
+    }
+
+    function xyChart(series, ax) {
+        var xs = [], ys = [];
+        series.forEach(function (s) { xs = xs.concat(s.x); ys = ys.concat(s.y); });
+        var xr = range(xs, 0.04), yr = range(ys, 0.08);
+        if (!xr || !yr) return '<p class="pylab-note">Nothing to draw: the values were not ordinary numbers.</p>';
+        var W = 560, H = ax.equal ? 420 : 300;
+        var m = { l: 58, r: 14, t: ax.title ? 30 : 12, b: ax.xlabel ? 48 : 30 };
+        var pw = W - m.l - m.r, ph = H - m.t - m.b;
+        if (ax.equal) {
+            var unit = Math.max((xr[1] - xr[0]) / pw, (yr[1] - yr[0]) / ph);
+            var cx = (xr[0] + xr[1]) / 2, cy = (yr[0] + yr[1]) / 2;
+            xr = [cx - unit * pw / 2, cx + unit * pw / 2];
+            yr = [cy - unit * ph / 2, cy + unit * ph / 2];
+        }
+        var X = function (v) { return m.l + (v - xr[0]) / (xr[1] - xr[0]) * pw; };
+        var Y = function (v) { return m.t + ph - (v - yr[0]) / (yr[1] - yr[0]) * ph; };
+        var g = '';
+        ticks(yr[0], yr[1], 5).forEach(function (t) {
+            g += '<line class="grid" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(t).toFixed(1) + '" y2="' + Y(t).toFixed(1) + '"/>' +
+                 '<text class="tick" x="' + (m.l - 6) + '" y="' + (Y(t) + 4).toFixed(1) + '" text-anchor="end">' + fmt(t) + '</text>';
+        });
+        ticks(xr[0], xr[1], 6).forEach(function (t) {
+            g += '<line class="grid" y1="' + m.t + '" y2="' + (m.t + ph) + '" x1="' + X(t).toFixed(1) + '" x2="' + X(t).toFixed(1) + '"/>' +
+                 '<text class="tick" y="' + (m.t + ph + 16) + '" x="' + X(t).toFixed(1) + '" text-anchor="middle">' + fmt(t) + '</text>';
+        });
+        g += '<rect class="frame" x="' + m.l + '" y="' + m.t + '" width="' + pw + '" height="' + ph + '"/>';
+        var legend = '';
+        series.forEach(function (s, i) {
+            var c = COLOURS[i % COLOURS.length];
+            if (s.kind === 'scatter') {
+                for (var k = 0; k < s.x.length; k++) {
+                    if (s.x[k] !== null && s.y[k] !== null) g += '<circle cx="' + X(s.x[k]).toFixed(1) + '" cy="' + Y(s.y[k]).toFixed(1) + '" r="3.6" fill="' + c + '" fill-opacity="0.8"/>';
+                }
+            } else {
+                var d = '', pen = false;
+                for (var j = 0; j < s.x.length; j++) {
+                    if (s.x[j] === null || s.y[j] === null) { pen = false; continue; }
+                    d += (pen ? 'L' : 'M') + X(s.x[j]).toFixed(1) + ' ' + Y(s.y[j]).toFixed(1);
+                    pen = true;
+                }
+                g += '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linejoin="round"/>';
+            }
+            if (s.label) legend += '<span><i style="background:' + c + '"></i>' + escapeHtml(s.label) + '</span>';
+        });
+        if (ax.title) g += '<text class="title" x="' + (m.l + pw / 2) + '" y="18" text-anchor="middle">' + escapeHtml(ax.title) + '</text>';
+        if (ax.xlabel) g += '<text class="label" x="' + (m.l + pw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + escapeHtml(ax.xlabel) + '</text>';
+        if (ax.ylabel) g += '<text class="label" transform="translate(14 ' + (m.t + ph / 2) + ') rotate(-90)" text-anchor="middle">' + escapeHtml(ax.ylabel) + '</text>';
+        return '<div class="pylab-chart' + (ax.equal ? ' square' : '') + '"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + escapeHtml(ax.title || 'Chart drawn by your code') + '">' + g + '</svg>' +
+               (legend ? '<div class="pylab-legend">' + legend + '</div>' : '') + '</div>';
+    }
+
+    function barChart(c) {
+        var vals = c.values.map(function (v) { return v === null ? 0 : v; });
+        var lo = Math.min.apply(null, vals.concat([0])), hi = Math.max.apply(null, vals.concat([0]));
+        if (lo === hi) hi = lo + 1;
+        hi += (hi - lo) * 0.12;
+        var W = 560, H = 250, m = { l: 50, r: 10, t: c.title ? 30 : 12, b: 34 };
+        var pw = W - m.l - m.r, ph = H - m.t - m.b, n = vals.length || 1, band = pw / n, bw = Math.min(band * 0.7, 70);
+        var Y = function (v) { return m.t + ph - (v - lo) / (hi - lo) * ph; };
+        var g = '';
+        ticks(lo, hi, 4).forEach(function (t) {
+            g += '<line class="grid" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(t).toFixed(1) + '" y2="' + Y(t).toFixed(1) + '"/>' +
+                 '<text class="tick" x="' + (m.l - 6) + '" y="' + (Y(t) + 4).toFixed(1) + '" text-anchor="end">' + fmt(t) + '</text>';
+        });
+        vals.forEach(function (v, i) {
+            var x = m.l + band * i + (band - bw) / 2, y0 = Y(0), y1 = Y(v);
+            g += '<rect x="' + x.toFixed(1) + '" y="' + Math.min(y0, y1).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.abs(y0 - y1).toFixed(1) + '" rx="3" fill="' + COLOURS[i % COLOURS.length] + '"/>' +
+                 '<text class="value" x="' + (x + bw / 2).toFixed(1) + '" y="' + (Math.min(y0, y1) - 5).toFixed(1) + '" text-anchor="middle">' + fmt(v) + '</text>' +
+                 '<text class="tick" x="' + (x + bw / 2).toFixed(1) + '" y="' + (m.t + ph + 16) + '" text-anchor="middle">' + escapeHtml(c.labels[i].length > 12 && n > 5 ? c.labels[i].slice(0, 11) + '…' : c.labels[i]) + '</text>';
+        });
+        if (c.title) g += '<text class="title" x="' + (m.l + pw / 2) + '" y="18" text-anchor="middle">' + escapeHtml(c.title) + '</text>';
+        return '<div class="pylab-chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + escapeHtml(c.title || 'Bar chart drawn by your code') + '">' + g + '</svg></div>';
+    }
+
+    function gridChart(c) {
+        var rows = c.rows, nr = rows.length, nc = nr ? rows[0].length : 0;
+        if (!nr || !nc) return '';
+        var flat = [];
+        rows.forEach(function (r) { flat = flat.concat(r); });
+        var rg = range(flat, 0) || [0, 1], cell = 30, g = '';
+        if (typeof c.low === 'number' && typeof c.high === 'number' && c.high > c.low) rg = [c.low, c.high];
+        var whole = flat.every(function (v) { return v === null || Math.abs(v - Math.round(v)) < 1e-9; });
+        var numbers = nc <= 12 && nr <= 12;
+        rows.forEach(function (r, i) {
+            r.forEach(function (v, j) {
+                var t = v === null ? 0 : Math.max(0, Math.min(1, (v - rg[0]) / (rg[1] - rg[0]))), shade = Math.round(24 + 216 * t);
+                g += '<rect x="' + j * cell + '" y="' + i * cell + '" width="' + cell + '" height="' + cell + '" fill="rgb(' + shade + ',' + shade + ',' + shade + ')"/>';
+                if (numbers && v !== null) g += '<text x="' + (j * cell + cell / 2) + '" y="' + (i * cell + cell / 2 + 3.5) + '" text-anchor="middle" fill="' + (t < 0.55 ? '#fff' : '#111') + '">' + (whole ? Math.round(v) : (Math.abs(v) < 10 ? v.toFixed(1) : Math.round(v))) + '</text>';
+            });
+        });
+        return '<figure class="pylab-grid" style="max-width:' + Math.min(nc * 34, 340) + 'px"><svg viewBox="0 0 ' + nc * cell + ' ' + nr * cell + '" role="img" aria-label="' + escapeHtml(c.title || 'Grid drawn by your code') + '">' + g + '</svg>' +
+               (c.title ? '<figcaption>' + escapeHtml(c.title) + '</figcaption>' : '') + '</figure>';
+    }
+
+    function renderCharts(res) {
+        var xy = res.charts.filter(function (c) { return c.type === 'xy'; });
+        var html = xy.length ? xyChart(xy, res.axes || {}) : '';
+        res.charts.forEach(function (c) { if (c.type === 'bars') html += barChart(c); });
+        var grids = res.charts.filter(function (c) { return c.type === 'grid'; }).map(gridChart).join('');
+        if (grids) html += '<div class="pylab-grids">' + grids + '</div>';
+        return html;
+    }
+
+    /* ---------- wiring up each lab cell ---------- */
+    var STAGES = {
+        starting: 'Starting Python. The first run can take up to 20 seconds…',
+        queued: 'Waiting…',
+        packages: 'Loading the libraries this lab needs…',
+        running: 'Running…'
+    };
+
+    function setup(lab) {
+        var area = lab.querySelector('textarea.pylab-code');
+        var original = area.value;
+        var checkEl = lab.querySelector('script.pylab-check');
+        var check = checkEl ? checkEl.textContent : '';
+        var packages = (lab.getAttribute('data-packages') || '').split(/\s+/).filter(Boolean);
+        var status = lab.querySelector('.pylab-status');
+        var out = lab.querySelector('.pylab-out');
+        var buttons = lab.querySelectorAll('button');
+        var token = 0, debounce = null;
+
+        // Syntax colours: a <pre> with the coloured code sits exactly behind a see-through textarea.
+        var wrap = document.createElement('div'), hl = document.createElement('pre');
+        wrap.className = 'pylab-editor';
+        hl.className = 'pylab-hl';
+        hl.setAttribute('aria-hidden', 'true');
+        area.parentNode.insertBefore(wrap, area);
+        wrap.appendChild(hl);
+        wrap.appendChild(area);
+        var sync = function () { hl.scrollTop = area.scrollTop; hl.scrollLeft = area.scrollLeft; };
+        var paint = function () {
+            if (!window.PyHighlight) return;
+            // The inner span's padding lets the copy scroll as far as the textarea does when it shows scrollbars.
+            hl.innerHTML = '<span class="pylab-hl-in">' + window.PyHighlight.html(area.value) + ' </span>';
+            wrap.classList.add('on');
+            sync();
+        };
+        area.addEventListener('scroll', sync);
+
+        var fit = function () { area.rows = Math.max(4, area.value.split('\n').length + 1); paint(); };
+        fit();
+        area.addEventListener('input', fit);
+        area.addEventListener('keydown', function (e) {
+            if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {
+                e.preventDefault();
+                var s = area.selectionStart;
+                area.setRangeText('    ', s, area.selectionEnd, 'end');
+            } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault();
+                go(false);
+            }
+        });
+
+        var params = function () {
+            var p = {};
+            lab.querySelectorAll('.pylab-params [data-name]').forEach(function (el) {
+                p[el.getAttribute('data-name')] = el.tagName === 'SELECT' ? el.value : Number(el.value);
+            });
+            return p;
+        };
+
+        var show = function (res, checked) {
+            var html = '';
+            if (res.charts && res.charts.length) html += renderCharts(res);
+            if (res.stdout) html += '<pre class="pylab-stdout">' + escapeHtml(res.stdout) + '</pre>';
+            if (res.error) html += '<pre class="pylab-error">' + escapeHtml(res.error) + '</pre>';
+            if (!res.stdout && !res.error && !(res.charts && res.charts.length)) html += '<p class="pylab-note">Your code ran and printed nothing. Use <code>print()</code> to see a value.</p>';
+            if (checked && res.check === true) html += '<div class="pylab-verdict ok"><strong>Correct.</strong> Your code passed every check.</div>';
+            else if (checked && res.check === false) html += '<div class="pylab-verdict no"><strong>Not yet.</strong> ' + escapeHtml(res.hint || '') + '</div>';
+            else if (checked && res.error) html += '<div class="pylab-verdict no"><strong>Not yet.</strong> Fix the error above, then check again.</div>';
+            out.innerHTML = html;
+            out.hidden = false;
+        };
+
+        function go(withCheck, quiet) {
+            var mine = ++token;
+            if (!quiet) buttons.forEach(function (b) { b.disabled = true; });
+            exec({
+                code: area.value, check: withCheck ? check : '', params: params(), packages: packages,
+                stale: function () { return mine !== token; },
+                onStage: function (s) { if (mine === token) status.textContent = STAGES[s] || ''; }
+            }).then(function (res) {
+                if (mine !== token) return;
+                buttons.forEach(function (b) { b.disabled = false; });
+                status.textContent = '';
+                if (res) show(res, withCheck);
+            });
+        }
+
+        var runBtn = lab.querySelector('.pylab-run'), checkBtn = lab.querySelector('.pylab-checkbtn'), resetBtn = lab.querySelector('.pylab-reset');
+        if (runBtn) runBtn.addEventListener('click', function () { go(false); });
+        if (checkBtn) checkBtn.addEventListener('click', function () { go(true); });
+        if (resetBtn) resetBtn.addEventListener('click', function () {
+            token++;
+            area.value = original;
+            fit();
+            out.hidden = true;
+            out.innerHTML = '';
+            status.textContent = '';
+            buttons.forEach(function (b) { b.disabled = false; });
+            lab.querySelectorAll('.pylab-params [data-name]').forEach(function (el) {
+                el.value = el.getAttribute('data-default');
+                el.dispatchEvent(new Event('input'));
+            });
+        });
+
+        lab.querySelectorAll('.pylab-params [data-name]').forEach(function (el) {
+            var readout = el.parentNode.querySelector('output');
+            var update = function () { if (readout) readout.textContent = el.value; };
+            update();
+            el.addEventListener('input', function () {
+                update();
+                // Once Python is loaded, moving a control re-runs the simulation.
+                if (pythonReady && !out.hidden) {
+                    clearTimeout(debounce);
+                    debounce = setTimeout(function () { go(false, true); }, 200);
+                }
+            });
+        });
+    }
+
+    function init() { document.querySelectorAll('.pylab').forEach(setup); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+    window.PyLab = { exec: exec, repaint: function () { document.querySelectorAll('textarea.pylab-code').forEach(function (a) { a.dispatchEvent(new Event('input')); }); } };
+})();

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classical ML - NOAI 2027 Prelim Prep</title>
+    <meta name="description" content="Learning patterns from data with traditional algorithms: a short study guide with worked examples, for NOAI 2027 preparation.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="../static/mark.png">
+    <link rel="stylesheet" href="../static/site.css?v=12">
+</head>
+<body class="area-ai-ml-dl">
+    <header class="sitebar"><div class="sitebar-inner">
+        <a class="brand" href="../index.html" title="Home"><img src="../static/mark.png" alt=""><span>SG NOAI Prep<small>a ComputingSG community project</small></span></a>
+        <span class="sitebar-tag">Free practice for SG NOAI 2027 &middot; supporting Singapore as host of IOAI 2027</span>
+        <nav class="sitenav" aria-label="Main">
+            <details class="sitenav-topics" data-here="1">
+                <summary><i class="fas fa-book-open" aria-hidden="true"></i><span>Topics</span><i class="fas fa-chevron-down tm-caret" aria-hidden="true"></i></summary>
+                <div class="topics-menu"><div class="tm-col tm-mathematics"><h3><a href="../index.html#area-mathematics"><i class="fas fa-square-root-variable" aria-hidden="true"></i>Mathematics</a></h3><ul><li><a href="../mathematics/linear-algebra.html">Linear Algebra</a><a class="tm-quiz" href="../mathematics/linear-algebra-mcq.html" aria-label="Linear Algebra practice quiz">Quiz</a></li><li><a href="../mathematics/calculus.html">Calculus</a><a class="tm-quiz" href="../mathematics/calculus-mcq.html" aria-label="Calculus practice quiz">Quiz</a></li><li><a href="../mathematics/probability.html">Probability</a><a class="tm-quiz" href="../mathematics/probability-mcq.html" aria-label="Probability practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-programming"><h3><a href="../index.html#area-programming"><i class="fas fa-code" aria-hidden="true"></i>Computing</a></h3><ul><li><a href="../programming/python.html">Python</a><a class="tm-quiz" href="../programming/python-mcq.html" aria-label="Python practice quiz">Quiz</a></li><li><a href="../programming/numpy.html">NumPy</a><a class="tm-quiz" href="../programming/numpy-mcq.html" aria-label="NumPy practice quiz">Quiz</a></li><li><a href="../programming/pandas.html">Pandas</a><a class="tm-quiz" href="../programming/pandas-mcq.html" aria-label="Pandas practice quiz">Quiz</a></li><li><a href="../programming/pytorch.html">PyTorch</a><a class="tm-quiz" href="../programming/pytorch-mcq.html" aria-label="PyTorch practice quiz">Quiz</a></li><li><a href="../programming/debugging.html">Debugging</a><a class="tm-quiz" href="../programming/debugging-mcq.html" aria-label="Debugging practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-ai-ml-dl"><h3><a href="../index.html#area-ai-ml-dl"><i class="fas fa-brain" aria-hidden="true"></i>AI-ML-DL</a></h3><ul><li class="here"><a href="../ai-ml-dl/classical-ml.html" aria-current="page">Classical ML</a><a class="tm-quiz" href="../ai-ml-dl/classical-ml-mcq.html" aria-label="Classical ML practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/neural-networks.html">Neural Networks</a><a class="tm-quiz" href="../ai-ml-dl/neural-networks-mcq.html" aria-label="Neural Networks practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/computer-vision.html">Computer Vision</a><a class="tm-quiz" href="../ai-ml-dl/computer-vision-mcq.html" aria-label="Computer Vision practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/natural-language-processing.html">Natural Language Processing</a><a class="tm-quiz" href="../ai-ml-dl/natural-language-processing-mcq.html" aria-label="Natural Language Processing practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/generative-ai.html">Generative AI</a><a class="tm-quiz" href="../ai-ml-dl/generative-ai-mcq.html" aria-label="Generative AI practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-problem-solving"><h3><a href="../index.html#area-problem-solving"><i class="fas fa-puzzle-piece" aria-hidden="true"></i>Problem Solving</a></h3><ul><li><a href="../problem-solving/algorithm-design.html">Algorithm Design</a><a class="tm-quiz" href="../problem-solving/algorithm-design-mcq.html" aria-label="Algorithm Design practice quiz">Quiz</a></li><li><a href="../problem-solving/optimisation.html">Optimisation</a><a class="tm-quiz" href="../problem-solving/optimisation-mcq.html" aria-label="Optimisation practice quiz">Quiz</a></li><li><a href="../problem-solving/system-design.html">System Design</a><a class="tm-quiz" href="../problem-solving/system-design-mcq.html" aria-label="System Design practice quiz">Quiz</a></li></ul></div><a class="tm-all" href="../index.html#topics">See all 16 topics on the home page <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+            </details>
+        </nav>
+    </div></header>
+    <nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i>Home</a></li><li><a href="../index.html#area-ai-ml-dl">AI-ML-DL</a></li><li aria-current="page"><span>Classical ML</span></li></ol></nav>
+    <div class="container">
+        <!--nav:tabs--><div class="topic-nav"><div class="topic-tabs" role="navigation" aria-label="Classical ML"><a href="classical-ml.html" class="on" aria-current="page"><i class="fas fa-book-open" aria-hidden="true"></i>Study guide</a><a href="classical-ml-mcq.html"><i class="fas fa-clipboard-check" aria-hidden="true"></i>Practice quiz</a></div><span class="topic-pos">Topic 9 of 16</span></div><!--/nav:tabs-->
+
+        <div class="header">
+            <h1><i class="fas fa-robot"></i>Classical ML</h1>
+            <p>Learning patterns from data with traditional algorithms</p>
+            <div class="lesson-meta"><span><i class="fas fa-clock"></i>14 min read</span><span><i class="fas fa-layer-group"></i>7 short sections</span><span><i class="fas fa-play"></i>Python lab you can run</span><span><i class="fas fa-stairs"></i>3 level-up problems</span><span><i class="fas fa-clipboard-check"></i>31-question quiz in 4 levels</span></div>
+        </div>
+
+        <nav class="toc"><h2>On this page</h2><ol><li><a href="#types">Types of machine learning</a></li><li><a href="#tasks">Classification vs regression</a></li><li><a href="#split">Training, validation and test data</a></li><li><a href="#algorithms">Key algorithms</a></li><li><a href="#sklearn">The scikit-learn pattern</a></li><li><a href="#metrics">Measuring performance</a></li><li><a href="#higher-levels">Ideas for the higher levels</a></li><li><a href="#recap">Quick recap</a></li><li><a href="#python-lab">Python lab: simulate and practise</a></li><li><a href="#level-up">Level up: Apply, Solve, Transfer</a></li></ol></nav>
+
+        <article class="lesson">
+<section id="types"><h2><span class="num">1.</span>Types of machine learning</h2>
+
+<p>Machine learning finds patterns in data instead of following hand-written rules. There are three main kinds.</p>
+<figure class="figure"><a href="../static/lessons/classical-ml.jpg" target="_blank" rel="noopener" title="Open full-size diagram"><img src="../static/lessons/classical-ml.jpg" alt="Left: two labelled classes separated by a line. Right: unlabelled points grouped into three clusters" loading="lazy"></a><figcaption>Supervised learning uses labels to draw a boundary. Unsupervised learning finds groups without labels. <span class="zoom-hint">Tap the diagram to enlarge it.</span></figcaption></figure><div class="table-wrap"><table><thead><tr><th>Type</th><th>Data</th><th>Goal</th><th>Example</th></tr></thead><tbody><tr><td>Supervised</td><td>Inputs <em>with</em> labels</td><td>Predict the label for new inputs</td><td>Spam or not spam</td></tr><tr><td>Unsupervised</td><td>Inputs <em>without</em> labels</td><td>Find structure or groups</td><td>Grouping customers by habits</td></tr><tr><td>Reinforcement</td><td>Rewards from actions</td><td>Learn actions that earn the most reward</td><td>A game-playing agent</td></tr></tbody></table></div>
+</section>
+<section id="tasks"><h2><span class="num">2.</span>Classification vs regression</h2>
+<div class="table-wrap"><table><thead><tr><th>Task</th><th>Output</th><th>Example</th><th>Typical algorithms</th></tr></thead><tbody><tr><td>Classification</td><td>A category</td><td>Is this tumour benign or malignant?</td><td>Logistic regression, decision tree, k-NN</td></tr><tr><td>Regression</td><td>A number</td><td>What will this house sell for?</td><td>Linear regression, decision tree regressor</td></tr></tbody></table></div><div class="callout warn"><strong class="label">Common mistake</strong><p>Despite its name, <strong>logistic regression</strong> is a classification algorithm: it outputs the probability of a class.</p></div>
+</section>
+<section id="split"><h2><span class="num">3.</span>Training, validation and test data</h2>
+
+<p>Never judge a model on the data it learned from. Split the data first:</p>
+<ul><li><strong>Training set</strong> (about 70%): the model learns from it.</li>
+<li><strong>Validation set</strong> (about 15%): used to pick settings such as tree depth.</li>
+<li><strong>Test set</strong> (about 15%): used once at the end to report real performance.</li></ul>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Splitting with scikit-learn</div><pre>from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)</pre></div><div class="callout key"><strong class="label">Key idea</strong><p><strong>Overfitting</strong>: the model memorises the training data, scoring high on training but low on test data. <strong>Underfitting</strong>: the model is too simple and scores low on both.</p></div>
+</section>
+<section id="algorithms"><h2><span class="num">4.</span>Key algorithms</h2>
+
+<h3>Linear regression</h3>
+<p>Fits a straight line <span class="math">y = wx + b</span> that minimises the squared error between predictions and real values.</p>
+<h3>k-nearest neighbours (k-NN)</h3>
+<p>To classify a new point, find the <em>k</em> closest training points and take a majority vote. A small <em>k</em> follows noise; a large <em>k</em> smooths too much.</p>
+<div class="example"><div class="example-title"><i class="fas fa-pencil"></i>k-NN by hand</div><div class="worked">
+New fruit at weight 150 g. Nearest 3 training fruits: apple (148 g), apple (155 g), orange (160 g).<br>
+Vote with k = 3: 2 apples, 1 orange → predict <strong>apple</strong>.</div></div>
+<h3>Decision tree</h3>
+<p>Asks a series of yes/no questions about features (“Is weight &gt; 150 g?”), splitting the data until each leaf is mostly one class. Easy to explain, but deep trees overfit.</p>
+<h3>k-means clustering (unsupervised)</h3>
+<p>Choose <em>k</em> centres, assign each point to its nearest centre, move each centre to the mean of its points, and repeat until nothing changes.</p>
+</section>
+<section id="sklearn"><h2><span class="num">5.</span>The scikit-learn pattern</h2>
+
+<p>Every scikit-learn model uses the same three methods, so once you know one you know them all.</p>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Train and evaluate a classifier</div><pre>from sklearn.datasets import load_iris
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)
+
+model = DecisionTreeClassifier(max_depth=3)
+model.fit(X_train, y_train)          <span class="c"># learn</span>
+preds = model.predict(X_test)        <span class="c"># predict</span>
+print(accuracy_score(y_test, preds))   <span class="c"># fraction of test flowers classified correctly</span></pre></div>
+</section>
+<section id="metrics"><h2><span class="num">6.</span>Measuring performance</h2>
+
+<p>Accuracy alone can mislead. If 95% of emails are not spam, a model that always says “not spam” scores 95% but is useless. Use a <strong>confusion matrix</strong>:</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Predicted positive</th><th>Predicted negative</th></tr></thead><tbody><tr><td><strong>Actually positive</strong></td><td>True positive (TP)</td><td>False negative (FN)</td></tr><tr><td><strong>Actually negative</strong></td><td>False positive (FP)</td><td>True negative (TN)</td></tr></tbody></table></div><div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Worked example</div><div class="worked">
+A spam filter: TP = 40, FP = 10, FN = 20, TN = 930.<br>
+<strong>Precision</strong> = TP ÷ (TP + FP) = 40 ÷ 50 = 0.80 (of emails flagged as spam, 80% were spam)<br>
+<strong>Recall</strong> = TP ÷ (TP + FN) = 40 ÷ 60 ≈ 0.67 (it caught 67% of all spam)<br>
+<strong>Accuracy</strong> = (40 + 930) ÷ 1000 = 0.97</div></div><div class="callout tip"><strong class="label">Exam tip</strong><p>Favour <strong>recall</strong> when missing a positive is costly (disease screening). Favour <strong>precision</strong> when false alarms are costly (blocking real emails). For regression, use mean squared error (MSE).</p></div>
+</section>
+<section id="higher-levels"><h2><span class="num">7.</span>Ideas for the higher levels</h2>
+<p>The higher-level questions are about judgement: whether a model is good enough, and whether you can trust the number that says so.</p>
+<div class="table-wrap"><table><thead><tr><th>Idea</th><th>What to remember</th><th>Example</th></tr></thead><tbody><tr><td>Always have a baseline</td><td>Compare the model with the simplest sensible rule, such as the average or 'the same as yesterday'. A model that loses to it is not useful yet.</td><td>Model MAE 5 against baseline MAE 4</td></tr><tr><td>MAE for regression</td><td>Mean absolute error is the average size of the errors, in the units of the thing predicted.</td><td>'Off by 2 minutes on average'</td></tr><tr><td>Choose the metric from the costs</td><td>If a miss is costly, favour recall. If a false alarm is costly, favour precision. Accuracy misleads when one class is rare.</td><td>Screening and fraud favour recall</td></tr><tr><td>Underfit or overfit?</td><td>Low scores on both sets: underfitting, so add features or flexibility. High training score, low validation score: overfitting.</td><td>60% and 58% is underfitting</td></tr><tr><td>Scale the features</td><td>Distance-based methods such as k-NN are dominated by the feature with the biggest numbers unless you rescale.</td><td>Income in dollars swamps height in metres</td></tr><tr><td>Data leakage</td><td>The model must not see anything at training time that it will not have at prediction time, including the test rows.</td><td>A field that is filled in after the event</td></tr><tr><td>Split the way you will use it</td><td>To predict the future, train on earlier data and test on later data.</td><td>Train on 2015 to 2020, test on 2021 to 2022</td></tr><tr><td>Bias in the labels</td><td>A model copies the patterns in its labels, including unfair ones.</td><td>Past hiring decisions</td></tr><tr><td>No labels at all</td><td>With no labels, clustering finds groups. Try several values of k and compare.</td><td>Customer groups from purchase histories</td></tr><tr><td>The threshold is a dial</td><td>Lowering the threshold flags more cases: recall rises and precision usually falls. The model itself is unchanged.</td><td>0.5 lowered to 0.2</td></tr><tr><td>Useless features hurt k-NN</td><td>Every feature is part of the distance, so a meaningless one adds noise.</td><td>A column of random numbers</td></tr></tbody></table></div>
+<div class="callout key"><strong class="label">Key idea</strong>Framing comes before algorithms: decide the label, the features, the metric, the baseline and the split. These choices matter more than which model you pick.</div>
+</section>
+            <section class="recap" id="recap"><h2>Quick recap</h2><ul><li>Supervised learns from labels; unsupervised finds structure; reinforcement learns from rewards.</li><li>Classification predicts categories; regression predicts numbers.</li><li>Split into train / validation / test; overfitting means high train, low test score.</li><li>scikit-learn: <code>fit</code>, then <code>predict</code>, then score.</li><li>Precision = TP ÷ (TP + FP); recall = TP ÷ (TP + FN).</li></ul></section>
+<section class="pylabs" id="python-lab"><h2>Python lab: simulate and practise</h2>
+<p class="pylab-intro">These boxes run real Python inside your browser, on your own device. Nothing needs installing. Press <strong>Run</strong> to start; the first run takes a few seconds while Python loads. Change any of the code and run it again: you cannot break anything, and <strong>Reset</strong> brings the original back. Start with the simulation, then climb the three exercises. <strong>Check answer</strong> tests your code and gives a hint if it is not right yet.</p>
+
+<div class="pylab sim" id="lab-sim" data-packages="numpy">
+<h3><span class="lv-tag">Simulation</span>Choosing k: from overfitting to underfitting</h3>
+<div class="pylab-task"><p>A k-nearest-neighbours model is scored on its own training data and on fresh validation data, for many values of k.</p><ul><li>Why is the training accuracy always 1.0 when k = 1?</li><li>Raise the noise. What happens to the gap between the two lines, and to the best k?</li></ul></div>
+<div class="pylab-params"><label>Noise in the data <output>1.0</output><input type="range" data-name="noise" min="0.2" max="2.5" step="0.1" value="1.0" data-default="1.0"></label><label>Training points <output>100</output><input type="range" data-name="n" min="20" max="300" step="10" value="100" data-default="100"></label></div>
+<div class="pylab-bar"><button type="button" class="pylab-run primary">Run</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<p class="pylab-codecap">The code behind the simulation. Change it and press Run to see what happens.</p>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Choosing k: from overfitting to underfitting" rows="33"># noise and n come from the sliders above.
+import numpy as np
+
+rng = np.random.default_rng(1)
+
+def make_data(count):
+    &quot;&quot;&quot;Two classes of points, centred at (-1, -1) and (1, 1).&quot;&quot;&quot;
+    labels = rng.integers(0, 2, count)
+    centres = np.where(labels[:, None] == 1, 1.0, -1.0)
+    return centres + rng.normal(0, noise, (count, 2)), labels
+
+X_train, y_train = make_data(int(n))
+X_val, y_val = make_data(300)
+
+def knn_accuracy(X, y, k):
+    # the distance from every point in X to every training point
+    d = np.sqrt(((X[:, None, :] - X_train[None, :, :]) ** 2).sum(axis=2))
+    nearest = np.argsort(d, axis=1)[:, :k]        # positions of the k nearest
+    votes = y_train[nearest].mean(axis=1)         # share of those neighbours in class 1
+    return ((votes &gt; 0.5) == (y == 1)).mean()
+
+ks = [k for k in range(1, 40, 2) if k &lt;= int(n)]
+train_acc = [knn_accuracy(X_train, y_train, k) for k in ks]
+val_acc = [knn_accuracy(X_val, y_val, k) for k in ks]
+
+plot(ks, train_acc, label=&#x27;training accuracy&#x27;)
+plot(ks, val_acc, label=&#x27;validation accuracy&#x27;)
+axes(xlabel=&#x27;k (number of neighbours)&#x27;, ylabel=&#x27;accuracy&#x27;)
+
+best = ks[int(np.argmax(val_acc))]
+print(f&#x27;k = 1: training {train_acc[0]:.2f}, validation {val_acc[0]:.2f}&#x27;)
+print(f&#x27;Best k on the validation data: {best} (accuracy {max(val_acc):.2f})&#x27;)</textarea>
+</div>
+<div class="pylab lv2" id="lab-ex-1" data-packages="numpy">
+<h3><span class="lv-tag">Level 2 &middot; Apply</span>Score a classifier</h3>
+<div class="pylab-task"><p>Count the three kinds of outcome with boolean masks, then compute the three metrics from the counts.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Score a classifier" rows="14">import numpy as np
+
+y_true = np.array([1, 0, 1, 1, 0, 0, 1, 0, 1, 0])
+y_pred = np.array([1, 0, 0, 1, 0, 1, 1, 0, 0, 0])
+
+tp = None           # predicted 1 and truly 1
+fp = None           # predicted 1 but truly 0
+fn = None           # predicted 0 but truly 1
+accuracy = None
+precision = None
+recall = None
+
+print(tp, fp, fn, accuracy, precision, recall)</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import numpy as np
+
+y_true = np.array([1, 0, 1, 1, 0, 0, 1, 0, 1, 0])
+y_pred = np.array([1, 0, 0, 1, 0, 1, 1, 0, 0, 0])
+
+tp = ((y_pred == 1) &amp; (y_true == 1)).sum()
+fp = ((y_pred == 1) &amp; (y_true == 0)).sum()
+fn = ((y_pred == 0) &amp; (y_true == 1)).sum()
+accuracy = (y_pred == y_true).mean()
+precision = tp / (tp + fp)      <span class="c"># of the cases flagged, how many were right</span>
+recall = tp / (tp + fn)         <span class="c"># of the real cases, how many were found</span>
+
+print(tp, fp, fn, accuracy, precision, recall)</pre></details>
+<script type="text/x-python" class="pylab-check">
+assert None not in (tp, fp, fn, accuracy, precision, recall), 'Replace every None with a calculation.'
+assert (int(tp), int(fp), int(fn)) == (3, 1, 2), 'The counts should be tp = 3, fp = 1, fn = 2. For example, tp = ((y_pred == 1) & (y_true == 1)).sum(). You have %s, %s, %s.' % (tp, fp, fn)
+assert abs(float(accuracy) - 0.7) < 1e-9, 'Accuracy is the share of predictions that are right: (y_pred == y_true).mean(), which is 0.7.'
+assert abs(float(precision) - 0.75) < 1e-9, 'Precision is tp / (tp + fp) = 3 / 4.'
+assert abs(float(recall) - 0.6) < 1e-9, 'Recall is tp / (tp + fn) = 3 / 5.'
+</script>
+</div>
+<div class="pylab lv3" id="lab-ex-2" data-packages="numpy">
+<h3><span class="lv-tag">Level 3 &middot; Solve</span>Write k-nearest neighbours</h3>
+<div class="pylab-task"><p>Write the whole algorithm: measure the distance to every training point, find the k nearest and take a majority vote. Notice that the last two test lines use the same point and give different answers.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Write k-nearest neighbours" rows="13">import numpy as np
+
+X_train = np.array([[1, 1], [2, 1], [1, 2], [6, 6], [7, 6], [6, 7], [4, 4]])
+y_train = np.array([0, 0, 0, 1, 1, 1, 1])
+
+def knn_predict(x, k):
+    &quot;&quot;&quot;Predict the class (0 or 1) of point x by a majority vote of its k nearest training points.&quot;&quot;&quot;
+    return 0   # replace this line
+
+print(knn_predict(np.array([5, 5]), 3))    # 1
+print(knn_predict(np.array([3, 3]), 1))    # 1
+print(knn_predict(np.array([3, 3]), 5))    # 0</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import numpy as np
+
+X_train = np.array([[1, 1], [2, 1], [1, 2], [6, 6], [7, 6], [6, 7], [4, 4]])
+y_train = np.array([0, 0, 0, 1, 1, 1, 1])
+
+def knn_predict(x, k):
+    d = np.sqrt(((X_train - x) ** 2).sum(axis=1))    <span class="c"># distance to every training point</span>
+    nearest = np.argsort(d)[:k]                      <span class="c"># positions of the k smallest distances</span>
+    return int(y_train[nearest].mean() &gt; 0.5)        <span class="c"># majority vote</span>
+
+print(knn_predict(np.array([5, 5]), 3))
+print(knn_predict(np.array([3, 3]), 1))
+print(knn_predict(np.array([3, 3]), 5))</pre></details>
+<script type="text/x-python" class="pylab-check">
+import numpy as _np
+def _t(x, k, want):
+    got = int(knn_predict(_np.array(x), k))
+    assert got == want, 'knn_predict(%s, k=%d) should be %d, but you returned %d. Compute all the distances, sort them with np.argsort, keep the first k and vote.' % (x, k, want, got)
+_t([2, 2], 3, 0)
+_t([5, 5], 3, 1)
+_t([3, 3], 1, 1)
+_t([3, 3], 5, 0)
+</script>
+</div>
+<div class="pylab lv4" id="lab-ex-3" data-packages="numpy">
+<h3><span class="lv-tag">Level 4 &middot; Transfer</span>Does the model beat a simple rule?</h3>
+<div class="pylab-task"><p>A team is proud of its temperature model. Before believing it, compare it with the simplest sensible forecast: "tomorrow will be the same as today". Compute the mean absolute error of both.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Does the model beat a simple rule?" rows="13">import numpy as np
+
+# Noon temperature (degrees C) on 8 days in a row, and a model&#x27;s forecasts for days 2 to 8.
+actual = np.array([31.0, 32.0, 30.0, 29.0, 31.0, 33.0, 32.0, 30.0])
+model = np.array([30.0, 33.0, 31.0, 28.0, 30.0, 34.0, 33.0])
+
+# The baseline forecast for each of days 2 to 8 is the temperature of the day before.
+model_mae = None          # mean absolute error of the model on days 2 to 8
+baseline_mae = None       # mean absolute error of the baseline on days 2 to 8
+model_is_better = None    # True or False
+
+print(model_mae, baseline_mae, model_is_better)</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import numpy as np
+
+actual = np.array([31.0, 32.0, 30.0, 29.0, 31.0, 33.0, 32.0, 30.0])
+model = np.array([30.0, 33.0, 31.0, 28.0, 30.0, 34.0, 33.0])
+
+target = actual[1:]          <span class="c"># days 2 to 8</span>
+baseline = actual[:-1]       <span class="c"># the day before each of them</span>
+model_mae = np.abs(model - target).mean()
+baseline_mae = np.abs(baseline - target).mean()
+model_is_better = bool(model_mae &lt; baseline_mae)
+
+print(model_mae, baseline_mae, model_is_better)    <span class="c"># the model loses to the simple rule</span></pre></details>
+<script type="text/x-python" class="pylab-check">
+assert model_mae is not None and baseline_mae is not None and model_is_better is not None, 'Replace every None with a calculation.'
+assert abs(float(model_mae) - 18 / 7) < 1e-6, 'The model MAE should be about 2.571. Compare model with actual[1:], the temperatures on days 2 to 8.'
+assert abs(float(baseline_mae) - 11 / 7) < 1e-6, 'The baseline MAE should be about 1.571. The baseline forecasts are actual[:-1], each day before.'
+assert bool(model_is_better) is False, 'Compare the two errors: the smaller one is the better forecast.'
+</script>
+</div>
+<p class="pylab-hint">Drawing helpers on this page: <code>plot(x, y, label)</code>, <code>scatter(x, y, label)</code>, <code>bars(labels, values, title)</code>, <code>show_grid(rows, title)</code> and <code>axes(xlabel, ylabel, title)</code>. They are provided by this site and are not part of Python.</p>
+</section>
+<section class="levelup" id="level-up"><h2>Level up: Apply, Solve, Transfer</h2>
+<p class="levelup-intro">The sections above are <strong>Level 1: Learn</strong>. These three problems climb the next levels: <strong>apply</strong> an idea to real numbers, <strong>solve</strong> a problem by reasoning from first principles, then <strong>transfer</strong> the idea to a new situation. Try each one on paper before you open its solution.</p>
+<div class="challenge lv2"><h3><span class="lv-tag">Level 2 &middot; Apply</span>Score a spam filter yourself</h3>
+<p>Ten emails have these true labels: S S S S N N N N N N (S = spam, N = not spam). The filter predicted: S S S N S N N N N N. Build the confusion matrix and compute accuracy, precision and recall.</p>
+<details><summary>Show worked solution</summary><div class="solution"><p>Compare position by position:</p><ul><li>True positives (spam, flagged): <strong>3</strong></li><li>False negatives (spam, missed): <strong>1</strong></li><li>False positives (real email, flagged): <strong>1</strong></li><li>True negatives: <strong>5</strong></li></ul><p>Accuracy = (3 + 5) / 10 = 0.80. Precision = 3 / (3 + 1) = 0.75. Recall = 3 / (3 + 1) = 0.75.</p><p>The single accuracy figure hides the fact that there are two different kinds of mistake, and they cost different things: a missed spam is a nuisance, but a real email sent to the spam folder might be important.</p></div></details></div>
+<div class="challenge lv3"><h3><span class="lv-tag">Level 3 &middot; Solve</span>Choose a decision tree's first question</h3>
+<p>You have 8 fruits: 5 apples and 3 limes. Splitting on colour gives: red → 4 apples, 0 limes; green → 1 apple, 3 limes. Splitting on size gives: big → 3 apples, 1 lime; small → 2 apples, 2 limes. Which question should the tree ask first? Reason it out without any formula.</p>
+<details><summary>Show worked solution</summary><div class="solution"><p>A good question leaves groups that are as pure as possible, so that guessing the majority in each group makes few mistakes.</p><ul><li><strong>Colour:</strong> the red group is all apples (0 mistakes). In the green group, guess lime (1 mistake). Total: <strong>1 mistake</strong> in 8.</li><li><strong>Size:</strong> in the big group, guess apple (1 mistake). The small group is a 2 against 2 tie (2 mistakes whichever you guess). Total: <strong>3 mistakes</strong> in 8.</li></ul><p>Colour is the better first split. Measures such as Gini impurity and entropy are careful versions of this same count. A tree-building algorithm tries every possible question, scores each one like this, keeps the best, and repeats inside each group.</p></div></details></div>
+<div class="challenge lv4"><h3><span class="lv-tag">Level 4 &middot; Transfer</span>Frame a real problem as machine learning</h3>
+<p>A bus company wants to tell passengers how late each bus will be. Turn this into a machine learning problem: what is the label, what are some features, which type of task is it, how would you measure success, and what simple baseline must the model beat?</p>
+<details><summary>Show worked solution</summary><div class="solution"><ul><li><strong>Label:</strong> minutes late at a given stop, which is a number, so this is <strong>regression</strong>.</li><li><strong>Features</strong> (known <em>before</em> the bus arrives): time of day, day of the week, route, stop number, rain, and how late the bus was at the previous stop.</li><li><strong>Metric:</strong> mean absolute error in minutes, because 'off by 2 minutes on average' means something to passengers.</li><li><strong>Baseline:</strong> always predict the average delay for that route and hour. A model that cannot beat this is not worth deploying.</li><li><strong>Split:</strong> train on earlier weeks and test on later ones, because the model will be used to predict the future.</li></ul><p>None of this is about algorithms. Choosing the label, the features, the metric, the baseline and the split is most of the real work, and these choices transfer to any prediction problem you will meet.</p></div></details></div>
+</section>
+        </article>
+
+        <div class="quiz-cta">
+            <a href="classical-ml-mcq.html" class="quiz-btn">
+                <i class="fas fa-clipboard-check"></i> Take Practice Quiz
+            </a>
+        </div>
+        <!--nav:pager--><nav class="pager" aria-label="Continue"><a class="pg prev" href="../programming/debugging.html"><small><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous topic</small><strong>Debugging</strong></a><a class="pg up" href="../index.html#area-ai-ml-dl"><small><i class="fas fa-arrow-up" aria-hidden="true"></i> Up to</small><strong>AI-ML-DL topics</strong></a><a class="pg next" href="../ai-ml-dl/neural-networks.html"><small>Next topic <i class="fas fa-arrow-right" aria-hidden="true"></i></small><strong>Neural Networks</strong></a></nav><!--/nav:pager-->
+    </div>
+<footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p></footer>
+<script src="../static/pyhighlight.js?v=1" defer></script>
+<script src="../static/pylab.js?v=3" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"aaf42988dfbe4a7db5f2a587be5d8792","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="../static/nav.js?v=1" defer></script>
+</body>
+</html>

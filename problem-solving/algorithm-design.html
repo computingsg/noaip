@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Design - NOAI 2027 Prelim Prep</title>
+    <meta name="description" content="Writing correct, efficient step-by-step solutions: a short study guide with worked examples, for NOAI 2027 preparation.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="../static/mark.png">
+    <link rel="stylesheet" href="../static/site.css?v=12">
+</head>
+<body class="area-problem-solving">
+    <header class="sitebar"><div class="sitebar-inner">
+        <a class="brand" href="../index.html" title="Home"><img src="../static/mark.png" alt=""><span>SG NOAI Prep<small>a ComputingSG community project</small></span></a>
+        <span class="sitebar-tag">Free practice for SG NOAI 2027 &middot; supporting Singapore as host of IOAI 2027</span>
+        <nav class="sitenav" aria-label="Main">
+            <details class="sitenav-topics" data-here="1">
+                <summary><i class="fas fa-book-open" aria-hidden="true"></i><span>Topics</span><i class="fas fa-chevron-down tm-caret" aria-hidden="true"></i></summary>
+                <div class="topics-menu"><div class="tm-col tm-mathematics"><h3><a href="../index.html#area-mathematics"><i class="fas fa-square-root-variable" aria-hidden="true"></i>Mathematics</a></h3><ul><li><a href="../mathematics/linear-algebra.html">Linear Algebra</a><a class="tm-quiz" href="../mathematics/linear-algebra-mcq.html" aria-label="Linear Algebra practice quiz">Quiz</a></li><li><a href="../mathematics/calculus.html">Calculus</a><a class="tm-quiz" href="../mathematics/calculus-mcq.html" aria-label="Calculus practice quiz">Quiz</a></li><li><a href="../mathematics/probability.html">Probability</a><a class="tm-quiz" href="../mathematics/probability-mcq.html" aria-label="Probability practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-programming"><h3><a href="../index.html#area-programming"><i class="fas fa-code" aria-hidden="true"></i>Computing</a></h3><ul><li><a href="../programming/python.html">Python</a><a class="tm-quiz" href="../programming/python-mcq.html" aria-label="Python practice quiz">Quiz</a></li><li><a href="../programming/numpy.html">NumPy</a><a class="tm-quiz" href="../programming/numpy-mcq.html" aria-label="NumPy practice quiz">Quiz</a></li><li><a href="../programming/pandas.html">Pandas</a><a class="tm-quiz" href="../programming/pandas-mcq.html" aria-label="Pandas practice quiz">Quiz</a></li><li><a href="../programming/pytorch.html">PyTorch</a><a class="tm-quiz" href="../programming/pytorch-mcq.html" aria-label="PyTorch practice quiz">Quiz</a></li><li><a href="../programming/debugging.html">Debugging</a><a class="tm-quiz" href="../programming/debugging-mcq.html" aria-label="Debugging practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-ai-ml-dl"><h3><a href="../index.html#area-ai-ml-dl"><i class="fas fa-brain" aria-hidden="true"></i>AI-ML-DL</a></h3><ul><li><a href="../ai-ml-dl/classical-ml.html">Classical ML</a><a class="tm-quiz" href="../ai-ml-dl/classical-ml-mcq.html" aria-label="Classical ML practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/neural-networks.html">Neural Networks</a><a class="tm-quiz" href="../ai-ml-dl/neural-networks-mcq.html" aria-label="Neural Networks practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/computer-vision.html">Computer Vision</a><a class="tm-quiz" href="../ai-ml-dl/computer-vision-mcq.html" aria-label="Computer Vision practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/natural-language-processing.html">Natural Language Processing</a><a class="tm-quiz" href="../ai-ml-dl/natural-language-processing-mcq.html" aria-label="Natural Language Processing practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/generative-ai.html">Generative AI</a><a class="tm-quiz" href="../ai-ml-dl/generative-ai-mcq.html" aria-label="Generative AI practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-problem-solving"><h3><a href="../index.html#area-problem-solving"><i class="fas fa-puzzle-piece" aria-hidden="true"></i>Problem Solving</a></h3><ul><li class="here"><a href="../problem-solving/algorithm-design.html" aria-current="page">Algorithm Design</a><a class="tm-quiz" href="../problem-solving/algorithm-design-mcq.html" aria-label="Algorithm Design practice quiz">Quiz</a></li><li><a href="../problem-solving/optimisation.html">Optimisation</a><a class="tm-quiz" href="../problem-solving/optimisation-mcq.html" aria-label="Optimisation practice quiz">Quiz</a></li><li><a href="../problem-solving/system-design.html">System Design</a><a class="tm-quiz" href="../problem-solving/system-design-mcq.html" aria-label="System Design practice quiz">Quiz</a></li></ul></div><a class="tm-all" href="../index.html#topics">See all 16 topics on the home page <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+            </details>
+        </nav>
+    </div></header>
+    <nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i>Home</a></li><li><a href="../index.html#area-problem-solving">Problem Solving</a></li><li aria-current="page"><span>Algorithm Design</span></li></ol></nav>
+    <div class="container">
+        <!--nav:tabs--><div class="topic-nav"><div class="topic-tabs" role="navigation" aria-label="Algorithm Design"><a href="algorithm-design.html" class="on" aria-current="page"><i class="fas fa-book-open" aria-hidden="true"></i>Study guide</a><a href="algorithm-design-mcq.html"><i class="fas fa-clipboard-check" aria-hidden="true"></i>Practice quiz</a></div><span class="topic-pos">Topic 14 of 16</span></div><!--/nav:tabs-->
+
+        <div class="header">
+            <h1><i class="fas fa-sitemap"></i>Algorithm Design</h1>
+            <p>Writing correct, efficient step-by-step solutions</p>
+            <div class="lesson-meta"><span><i class="fas fa-clock"></i>13 min read</span><span><i class="fas fa-layer-group"></i>7 short sections</span><span><i class="fas fa-play"></i>Python lab you can run</span><span><i class="fas fa-stairs"></i>3 level-up problems</span><span><i class="fas fa-clipboard-check"></i>31-question quiz in 4 levels</span></div>
+        </div>
+
+        <nav class="toc"><h2>On this page</h2><ol><li><a href="#bigo">Big O: how running time grows</a></li><li><a href="#count">Working out the complexity</a></li><li><a href="#search">Searching</a></li><li><a href="#sorting">Sorting</a></li><li><a href="#strategies">Design strategies</a></li><li><a href="#ai-algos">Algorithms you meet in AI</a></li><li><a href="#higher-levels">Ideas for the higher levels</a></li><li><a href="#recap">Quick recap</a></li><li><a href="#python-lab">Python lab: simulate and practise</a></li><li><a href="#level-up">Level up: Apply, Solve, Transfer</a></li></ol></nav>
+
+        <article class="lesson">
+<section id="bigo"><h2><span class="num">1.</span>Big O: how running time grows</h2>
+
+<p><strong>Big O</strong> describes how the number of steps grows as the input size <em>n</em> grows. We keep only the fastest-growing term and drop constants, so <span class="math">3n² + 5n + 2</span> is <span class="math">O(n²)</span>.</p>
+<figure class="figure"><a href="../static/lessons/algorithm-design.jpg" target="_blank" rel="noopener" title="Open full-size diagram"><img src="../static/lessons/algorithm-design.jpg" alt="Growth curves for O(1), O(log n), O(n), O(n log n) and O(n²), from flattest to steepest" loading="lazy"></a><figcaption>The steeper the curve, the worse the algorithm scales. <span class="zoom-hint">Tap the diagram to enlarge it.</span></figcaption></figure><div class="table-wrap"><table><thead><tr><th>Big O</th><th>Name</th><th>Example</th><th>n = 1,000 → steps</th></tr></thead><tbody><tr><td>O(1)</td><td>Constant</td><td>Look up a list item by index</td><td>1</td></tr><tr><td>O(log n)</td><td>Logarithmic</td><td>Binary search</td><td>about 10</td></tr><tr><td>O(n)</td><td>Linear</td><td>Find the maximum of a list</td><td>1,000</td></tr><tr><td>O(n log n)</td><td>Linearithmic</td><td>Merge sort</td><td>about 10,000</td></tr><tr><td>O(n²)</td><td>Quadratic</td><td>Compare every pair</td><td>1,000,000</td></tr></tbody></table></div>
+</section>
+<section id="count"><h2><span class="num">2.</span>Working out the complexity</h2>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Count the loops</div><pre>def has_duplicate(nums):
+    for i in range(len(nums)):            <span class="c"># n times</span>
+        for j in range(i + 1, len(nums)): <span class="c"># up to n times</span>
+            if nums[i] == nums[j]:
+                return True
+    return False                          <span class="c"># O(n^2)</span>
+
+def has_duplicate_fast(nums):
+    seen = set()
+    for n in nums:                        <span class="c"># n times</span>
+        if n in seen:                     <span class="c"># set lookup is O(1)</span>
+            return True
+        seen.add(n)
+    return False                          <span class="c"># O(n)</span></pre></div><div class="callout key"><strong class="label">Key idea</strong><p>Nested loops over the same data usually mean O(n²). Swapping a list search for a set or dictionary lookup is the most common way to speed code up.</p></div>
+</section>
+<section id="search"><h2><span class="num">3.</span>Searching</h2>
+
+<p><strong>Linear search</strong> checks items one by one: O(n). <strong>Binary search</strong> works only on <em>sorted</em> data: compare with the middle item and throw away half each time, giving O(log n).</p>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Binary search</div><pre>def binary_search(arr, target):
+    lo, hi = 0, len(arr) - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] &lt; target:
+            lo = mid + 1      <span class="c"># target is in the right half</span>
+        else:
+            hi = mid - 1      <span class="c"># target is in the left half</span>
+    return -1
+
+print(binary_search([2, 5, 8, 12, 16, 23, 38], 23))</pre><div class="output">5</div></div><div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Trace</div><div class="worked">
+Look for 23 in [2, 5, 8, 12, 16, 23, 38]: mid = 12 (too small) → search [16, 23, 38]: mid = 23 ✓. Found in 2 steps instead of 6.</div></div>
+</section>
+<section id="sorting"><h2><span class="num">4.</span>Sorting</h2>
+<div class="table-wrap"><table><thead><tr><th>Algorithm</th><th>Idea</th><th>Time</th></tr></thead><tbody><tr><td>Bubble sort</td><td>Repeatedly swap neighbours that are out of order</td><td>O(n²)</td></tr><tr><td>Selection sort</td><td>Repeatedly pick the smallest remaining item</td><td>O(n²)</td></tr><tr><td>Insertion sort</td><td>Insert each item into the sorted part on its left</td><td>O(n²), fast on nearly sorted data</td></tr><tr><td>Merge sort</td><td>Split in half, sort each half, merge</td><td>O(n log n)</td></tr><tr><td>Quick sort</td><td>Pick a pivot, put smaller items left and larger right, recurse</td><td>O(n log n) on average</td></tr></tbody></table></div><div class="callout tip"><strong class="label">Exam tip</strong><p>In practice, use Python's built-in <code>sorted()</code>, which is O(n log n).</p></div>
+</section>
+<section id="strategies"><h2><span class="num">5.</span>Design strategies</h2>
+
+<h3>Divide and conquer</h3>
+<p>Split the problem into smaller copies, solve them, and combine the answers. Merge sort and binary search work this way.</p>
+<h3>Greedy</h3>
+<p>Make the best-looking choice at each step. Fast, but not always optimal.</p>
+<div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Greedy coin change</div><div class="worked">
+Make 63¢ with coins 50, 20, 10, 5, 1: take 50, then 10, then 1, 1, 1 → 5 coins (optimal here).<br>
+With coins 25, 10, 1 and target 30, greedy takes 25 + 1×5 = 6 coins, but 10 + 10 + 10 = 3 coins is better.</div></div>
+<h3>Recursion and dynamic programming</h3>
+<p>A recursive function calls itself on a smaller input and needs a <strong>base case</strong> to stop. <strong>Dynamic programming</strong> stores answers to sub-problems so they are not recomputed.</p>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Fibonacci: plain recursion vs memoisation</div><pre>from functools import lru_cache
+
+@lru_cache(maxsize=None)   <span class="c"># remember earlier answers</span>
+def fib(n):
+    if n &lt; 2:              <span class="c"># base case</span>
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+print(fib(50))             <span class="c"># instant; without the cache it would take ages</span></pre><div class="output">12586269025</div></div>
+</section>
+<section id="ai-algos"><h2><span class="num">6.</span>Algorithms you meet in AI</h2>
+<div class="table-wrap"><table><thead><tr><th>Algorithm</th><th>Where it appears</th></tr></thead><tbody><tr><td>Breadth-first search (BFS)</td><td>Shortest path in an unweighted graph, puzzle solving</td></tr><tr><td>Depth-first search (DFS)</td><td>Exploring every possibility, game trees</td></tr><tr><td>Sorting + nearest neighbours</td><td>k-NN classification ranks points by distance</td></tr><tr><td>Gradient descent</td><td>Training almost every ML model (see <a href="optimisation.html">Optimisation</a>)</td></tr></tbody></table></div>
+</section>
+<section id="higher-levels"><h2><span class="num">7.</span>Ideas for the higher levels</h2>
+<p>The higher-level questions ask you to improve an algorithm, or to recognise one in an unfamiliar setting.</p>
+<div class="table-wrap"><table><thead><tr><th>Idea</th><th>What to remember</th><th>Example</th></tr></thead><tbody><tr><td>Start with brute force</td><td>Write the obvious solution first, then ask what work it repeats.</td><td>Re-adding every window of 3 numbers</td></tr><tr><td>Reuse work</td><td>Keep a running result and update it, or store answers you will need again (memoisation).</td><td>Sliding window; fib(40) needs only 41 answers</td></tr><tr><td>Organise once, use many times</td><td>Sorting, or building a set, costs something once and makes every later lookup fast.</td><td>Sort once, then binary search a million times</td></tr><tr><td>Scaling</td><td>Ten times the input means 10 times the work for O(n), about 100 times for O(n²), and only a few more steps for O(log n).</td><td>2 seconds becomes 200 seconds</td></tr><tr><td>Which loops count?</td><td>A loop that always runs a fixed number of times is a constant. Only loops that grow with n raise the power.</td><td>n × 10 steps is still O(n)</td></tr><tr><td>Counting pairs</td><td>n items have n(n - 1) / 2 pairs, which grows like n².</td><td>20 teams play 190 league matches</td></tr><tr><td>Greedy needs an argument</td><td>Taking the best-looking step is fast, but it is only correct if you can argue that it never blocks a better answer.</td><td>Coins 1, 3, 4 making 6</td></tr><tr><td>Hunt for hidden assumptions</td><td>Test the input that breaks what the code quietly assumes.</td><td><code>best = 0</code> fails for all-negative lists</td></tr><tr><td>Recursion needs a base case</td><td>A function that calls itself must have a case where it stops.</td><td><code>if n &lt; 0:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;return</code></td></tr><tr><td>Time against memory</td><td>A faster method often stores more. For small inputs on small devices, the slower one can be the right choice.</td><td>Compare pairs, or keep a set</td></tr></tbody></table></div>
+<div class="callout key"><strong class="label">Key idea</strong>Halving shows up everywhere: guessing games, dictionaries, finding the faulty stage in a pipeline. Whenever each step can rule out half of the possibilities, about log₂(n) steps are enough.</div>
+</section>
+            <section class="recap" id="recap"><h2>Quick recap</h2><ul><li>Big O keeps the fastest-growing term: O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²).</li><li>Nested loops usually mean O(n²); sets and dicts give O(1) lookups.</li><li>Binary search needs sorted data and runs in O(log n).</li><li>Merge sort is O(n log n); bubble, selection and insertion sort are O(n²).</li><li>Greedy is fast but not always optimal; dynamic programming reuses sub-answers.</li></ul></section>
+<section class="pylabs" id="python-lab"><h2>Python lab: simulate and practise</h2>
+<p class="pylab-intro">These boxes run real Python inside your browser, on your own device. Nothing needs installing. Press <strong>Run</strong> to start; the first run takes a few seconds while Python loads. Change any of the code and run it again: you cannot break anything, and <strong>Reset</strong> brings the original back. Start with the simulation, then climb the three exercises. <strong>Check answer</strong> tests your code and gives a hint if it is not right yet.</p>
+
+<div class="pylab sim" id="lab-sim" data-packages="">
+<h3><span class="lv-tag">Simulation</span>Count the steps: O(n) against O(log n)</h3>
+<div class="pylab-task"><p>Both searches look for the last item of a sorted list, which is the worst case for linear search. The code counts the steps each one takes as the list grows.</p><ul><li>When the list becomes 10 times longer, how many more steps does each search need?</li><li>Roughly how many steps would binary search need for a billion items?</li></ul></div>
+<div class="pylab-params"><label>Largest list size <output>2000</output><input type="range" data-name="n" min="100" max="20000" step="100" value="2000" data-default="2000"></label></div>
+<div class="pylab-bar"><button type="button" class="pylab-run primary">Run</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<p class="pylab-codecap">The code behind the simulation. Change it and press Run to see what happens.</p>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Count the steps: O(n) against O(log n)" rows="34"># n comes from the slider above.
+def linear_steps(xs, target):
+    steps = 0
+    for x in xs:
+        steps += 1
+        if x == target:
+            break
+    return steps
+
+def binary_steps(xs, target):
+    low, high, steps = 0, len(xs) - 1, 0
+    while low &lt;= high:
+        steps += 1
+        mid = (low + high) // 2
+        if xs[mid] == target:
+            break
+        if xs[mid] &lt; target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return steps
+
+sizes = [int(n) * i // 20 for i in range(1, 21)]
+linear, binary = [], []
+for size in sizes:
+    xs = list(range(size))
+    linear.append(linear_steps(xs, size - 1))     # worst case: the last item
+    binary.append(binary_steps(xs, size - 1))
+
+plot(sizes, linear, label=&#x27;linear search&#x27;)
+plot(sizes, binary, label=&#x27;binary search&#x27;)
+axes(xlabel=&#x27;items in the list&#x27;, ylabel=&#x27;steps in the worst case&#x27;)
+print(f&#x27;{sizes[-1]} items: linear search takes {linear[-1]} steps and binary search takes {binary[-1]}.&#x27;)</textarea>
+</div>
+<div class="pylab lv2" id="lab-ex-1" data-packages="">
+<h3><span class="lv-tag">Level 2 &middot; Apply</span>Write binary search</h3>
+<div class="pylab-task"><p>Complete the loop. The check also counts how many items your function looks at in a list of 100,000, so a search that checks every item will not pass.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Write binary search" rows="12">def binary_search(xs, target):
+    &quot;&quot;&quot;xs is sorted. Return the position of target, or -1 if it is not there.&quot;&quot;&quot;
+    low, high = 0, len(xs) - 1
+    while low &lt;= high:
+        mid = (low + high) // 2
+        # compare xs[mid] with target: return mid, or move low or high
+        break
+    return -1
+
+print(binary_search([2, 5, 8, 12, 16, 23, 38], 23))    # 5
+print(binary_search([2, 5, 8, 12, 16, 23, 38], 7))     # -1</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">def binary_search(xs, target):
+    low, high = 0, len(xs) - 1
+    while low &lt;= high:
+        mid = (low + high) // 2
+        if xs[mid] == target:
+            return mid
+        if xs[mid] &lt; target:
+            low = mid + 1        <span class="c"># the target can only be in the right half</span>
+        else:
+            high = mid - 1       <span class="c"># the target can only be in the left half</span>
+    return -1
+
+print(binary_search([2, 5, 8, 12, 16, 23, 38], 23))
+print(binary_search([2, 5, 8, 12, 16, 23, 38], 7))</pre></details>
+<script type="text/x-python" class="pylab-check">
+def _t(xs, target, want):
+    got = binary_search(xs, target)
+    assert got == want, 'binary_search(%s, %s) should be %d, but you returned %s.' % (xs, target, want, got)
+_t([2, 5, 8, 12, 16, 23, 38], 23, 5)
+_t([2, 5, 8, 12, 16, 23, 38], 2, 0)
+_t([2, 5, 8, 12, 16, 23, 38], 38, 6)
+_t([2, 5, 8, 12, 16, 23, 38], 7, -1)
+_t([], 3, -1)
+class _L(list):
+    looks = 0
+    def __getitem__(self, i):
+        _L.looks += 1
+        return list.__getitem__(self, i)
+_big = _L(range(0, 200000, 2))
+assert binary_search(_big, 131072) == 65536, 'In a long list, binary_search returned the wrong position.'
+assert _L.looks <= 60, 'Your search looked at %d items in a list of 100,000. Binary search needs about 17: halve the range each time.' % _L.looks
+</script>
+</div>
+<div class="pylab lv3" id="lab-ex-2" data-packages="">
+<h3><span class="lv-tag">Level 3 &middot; Solve</span>From O(n²) to O(n)</h3>
+<div class="pylab-task"><p>This function is correct, but it compares every pair, so it is far too slow for long lists. Rewrite it to make a single pass. For each number, ask: have I already seen the number that would complete the pair? The check times your function on 4,000 numbers.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: From O(n²) to O(n)" rows="11">def has_pair_sum(nums, target):
+    &quot;&quot;&quot;Return True if two different items of nums add up to target.&quot;&quot;&quot;
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            if nums[i] + nums[j] == target:
+                return True
+    return False
+
+print(has_pair_sum([3, 9, 14, 20], 23))    # True
+print(has_pair_sum([3, 9, 14, 20], 6))     # False</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">def has_pair_sum(nums, target):
+    seen = set()
+    for x in nums:
+        if target - x in seen:     <span class="c"># one quick lookup replaces the whole inner loop</span>
+            return True
+        seen.add(x)
+    return False
+
+print(has_pair_sum([3, 9, 14, 20], 23))
+print(has_pair_sum([3, 9, 14, 20], 6))</pre></details>
+<script type="text/x-python" class="pylab-check">
+import time as _time
+def _t(nums, target, want):
+    got = has_pair_sum(list(nums), target)
+    assert got == want, 'has_pair_sum(%s, %s) should be %s, but you returned %s.' % (nums, target, want, got)
+_t([3, 9, 14, 20], 23, True)
+_t([3, 9, 14, 20], 6, False)
+_t([5, 5], 10, True)
+_t([], 0, False)
+_big = list(range(0, 8000, 2))
+_t0 = _time.perf_counter()
+_seen = set()
+for _x in _big:
+    if -1 - _x in _seen:
+        break
+    _seen.add(_x)
+_fast = _time.perf_counter() - _t0          # how long one pass takes on this device
+_t0 = _time.perf_counter()
+assert has_pair_sum(_big, -1) is False
+_took = _time.perf_counter() - _t0
+assert _took < max(0.05, 40 * _fast), 'Your function is correct, but it took %.1f seconds on 4,000 numbers. Keep a set of the numbers seen so far, and for each x test whether target - x is in the set.' % _took
+</script>
+</div>
+<div class="pylab lv4" id="lab-ex-3" data-packages="">
+<h3><span class="lv-tag">Level 4 &middot; Transfer</span>The busiest stretch</h3>
+<div class="pylab-task"><p>A museum wants the largest number of visitors in any <code>k</code> days in a row. The code below adds up every window from scratch. Make it fast by reusing work: when the window slides one day, one number leaves and one enters. The check times it on 30,000 days.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: The busiest stretch" rows="9">def busiest(visitors, k):
+    &quot;&quot;&quot;Return the largest total of any k days in a row.&quot;&quot;&quot;
+    best = 0
+    for start in range(len(visitors) - k + 1):
+        best = max(best, sum(visitors[start:start + k]))
+    return best
+
+print(busiest([120, 80, 95, 300, 310, 90, 60, 75], 3))    # 705</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">def busiest(visitors, k):
+    total = sum(visitors[:k])          <span class="c"># the first window</span>
+    best = total
+    for i in range(k, len(visitors)):
+        total += visitors[i] - visitors[i - k]     <span class="c"># one day enters, one day leaves</span>
+        best = max(best, total)
+    return best
+
+print(busiest([120, 80, 95, 300, 310, 90, 60, 75], 3))</pre></details>
+<script type="text/x-python" class="pylab-check">
+import time as _time
+def _t(v, k, want):
+    got = busiest(list(v), k)
+    assert got == want, 'busiest(%s, %d) should be %d, but you returned %s.' % (v, k, want, got)
+_t([120, 80, 95, 300, 310, 90, 60, 75], 3, 705)
+_t([5, 1, 1, 1, 9], 1, 9)
+_t([1, 2, 3], 3, 6)
+_big = [(i * 37) % 101 for i in range(30000)]
+_t0 = _time.perf_counter()
+_run = sum(_big[:3000])
+_best = _run
+for _i in range(3000, len(_big)):
+    _run += _big[_i] - _big[_i - 3000]
+    _best = max(_best, _run)
+_fast = _time.perf_counter() - _t0          # how long one pass takes on this device
+_t0 = _time.perf_counter()
+_got = busiest(_big, 3000)
+_took = _time.perf_counter() - _t0
+assert _got == _best, 'On a long list your function returned the wrong total.'
+assert _took < max(0.05, 15 * _fast), 'Your function is correct, but it took %.1f seconds on 30,000 days. Keep one running total: add the day that enters the window and subtract the day that leaves.' % _took
+</script>
+</div>
+<p class="pylab-hint">Drawing helpers on this page: <code>plot(x, y, label)</code>, <code>scatter(x, y, label)</code>, <code>bars(labels, values, title)</code>, <code>show_grid(rows, title)</code> and <code>axes(xlabel, ylabel, title)</code>. They are provided by this site and are not part of Python.</p>
+</section>
+<section class="levelup" id="level-up"><h2>Level up: Apply, Solve, Transfer</h2>
+<p class="levelup-intro">The sections above are <strong>Level 1: Learn</strong>. These three problems climb the next levels: <strong>apply</strong> an idea to real numbers, <strong>solve</strong> a problem by reasoning from first principles, then <strong>transfer</strong> the idea to a new situation. Try each one on paper before you open its solution.</p>
+<div class="challenge lv2"><h3><span class="lv-tag">Level 2 &middot; Apply</span>Count the steps before you write the code</h3>
+<p>You search for a name in a sorted list of 1,024 names. In the worst case, how many names does linear search check, and how many does binary search check? What happens to each number if the list doubles to 2,048?</p>
+<details><summary>Show worked solution</summary><div class="solution"><ul><li><strong>Linear search:</strong> 1,024 checks. Doubling the list doubles this to 2,048.</li><li><strong>Binary search:</strong> each check halves the list: 1,024 → 512 → ... → 1. That is 10 halvings, plus a final check, so about 11. Doubling the list adds just <strong>one</strong> more check.</li></ul><p>That difference is what O(n) against O(log n) means in practice. With a billion names, binary search still needs only about 30 checks.</p></div></details></div>
+<div class="challenge lv3"><h3><span class="lv-tag">Level 3 &middot; Solve</span>From brute force to a sliding window</h3>
+<p>Find the largest sum of any 3 neighbouring numbers in [2, 5, 1, 8, 2, 9]. Solve it the obvious way first, then find the wasted work and remove it.</p>
+<details><summary>Show worked solution</summary><div class="solution"><p><strong>Brute force:</strong> add up every window. 2 + 5 + 1 = 8, 5 + 1 + 8 = 14, 1 + 8 + 2 = 11, 8 + 2 + 9 = 19. The answer is <strong>19</strong>. For a window of size k this costs about n × k additions.</p><p><strong>Spot the waste:</strong> two neighbouring windows share all but one number. Moving from [2, 5, 1] to [5, 1, 8] only removes the 2 and adds the 8.</p><pre>def best_window(xs, k):
+    total = sum(xs[:k])
+    best = total
+    for i in range(k, len(xs)):
+        total += xs[i] - xs[i - k]   # add the new one, drop the old one
+        best = max(best, total)
+    return best</pre><p>Now each move costs 2 operations however large k is, so the whole job is O(n). The method is general: write the simple solution, ask 'what am I computing again and again?', and reuse it.</p></div></details></div>
+<div class="challenge lv4"><h3><span class="lv-tag">Level 4 &middot; Transfer</span>Plan your revision like an algorithm</h3>
+<p>You have 10 hours. Topic P takes 6 hours and is worth 30 marks. Topics Q and R each take 5 hours and are worth 20 marks. A greedy plan picks the topic with the most marks per hour first. What does it score if a topic only counts when fully studied? What is the best plan? What changes if partly studying a topic earns part of the marks?</p>
+<details><summary>Show worked solution</summary><div class="solution"><p><strong>Marks per hour:</strong> P = 5, Q = 4, R = 4.</p><ul><li><strong>All-or-nothing, greedy:</strong> take P (6 hours, 30 marks). Only 4 hours remain, and neither Q nor R fits. Score: <strong>30</strong>.</li><li><strong>All-or-nothing, best:</strong> take Q and R (10 hours). Score: <strong>40</strong>. Greedy lost because its first choice wasted 4 hours.</li><li><strong>Partial credit allowed:</strong> take P (30), then 4 hours of Q at 4 marks per hour (16). Score: <strong>46</strong>, and here greedy is the best possible.</li></ul><p>The same greedy rule is optimal for one version of the problem and wrong for the other. Before trusting a shortcut, check what the problem really allows. Computer scientists call these the fractional and the 0/1 knapsack problems; the second needs dynamic programming.</p></div></details></div>
+</section>
+        </article>
+
+        <div class="quiz-cta">
+            <a href="algorithm-design-mcq.html" class="quiz-btn">
+                <i class="fas fa-clipboard-check"></i> Take Practice Quiz
+            </a>
+        </div>
+        <!--nav:pager--><nav class="pager" aria-label="Continue"><a class="pg prev" href="../ai-ml-dl/generative-ai.html"><small><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous topic</small><strong>Generative AI</strong></a><a class="pg up" href="../index.html#area-problem-solving"><small><i class="fas fa-arrow-up" aria-hidden="true"></i> Up to</small><strong>Problem Solving topics</strong></a><a class="pg next" href="../problem-solving/optimisation.html"><small>Next topic <i class="fas fa-arrow-right" aria-hidden="true"></i></small><strong>Optimisation</strong></a></nav><!--/nav:pager-->
+    </div>
+<footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p></footer>
+<script src="../static/pyhighlight.js?v=1" defer></script>
+<script src="../static/pylab.js?v=3" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"aaf42988dfbe4a7db5f2a587be5d8792","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="../static/nav.js?v=1" defer></script>
+</body>
+</html>

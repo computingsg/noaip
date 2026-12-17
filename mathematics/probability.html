@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probability - NOAI 2027 Prelim Prep</title>
+    <meta name="description" content="Reasoning about uncertainty, the basis of how models make predictions: a short study guide with worked examples, for NOAI 2027 preparation.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="../static/mark.png">
+    <link rel="stylesheet" href="../static/site.css?v=12">
+</head>
+<body class="area-mathematics">
+    <header class="sitebar"><div class="sitebar-inner">
+        <a class="brand" href="../index.html" title="Home"><img src="../static/mark.png" alt=""><span>SG NOAI Prep<small>a ComputingSG community project</small></span></a>
+        <span class="sitebar-tag">Free practice for SG NOAI 2027 &middot; supporting Singapore as host of IOAI 2027</span>
+        <nav class="sitenav" aria-label="Main">
+            <details class="sitenav-topics" data-here="1">
+                <summary><i class="fas fa-book-open" aria-hidden="true"></i><span>Topics</span><i class="fas fa-chevron-down tm-caret" aria-hidden="true"></i></summary>
+                <div class="topics-menu"><div class="tm-col tm-mathematics"><h3><a href="../index.html#area-mathematics"><i class="fas fa-square-root-variable" aria-hidden="true"></i>Mathematics</a></h3><ul><li><a href="../mathematics/linear-algebra.html">Linear Algebra</a><a class="tm-quiz" href="../mathematics/linear-algebra-mcq.html" aria-label="Linear Algebra practice quiz">Quiz</a></li><li><a href="../mathematics/calculus.html">Calculus</a><a class="tm-quiz" href="../mathematics/calculus-mcq.html" aria-label="Calculus practice quiz">Quiz</a></li><li class="here"><a href="../mathematics/probability.html" aria-current="page">Probability</a><a class="tm-quiz" href="../mathematics/probability-mcq.html" aria-label="Probability practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-programming"><h3><a href="../index.html#area-programming"><i class="fas fa-code" aria-hidden="true"></i>Computing</a></h3><ul><li><a href="../programming/python.html">Python</a><a class="tm-quiz" href="../programming/python-mcq.html" aria-label="Python practice quiz">Quiz</a></li><li><a href="../programming/numpy.html">NumPy</a><a class="tm-quiz" href="../programming/numpy-mcq.html" aria-label="NumPy practice quiz">Quiz</a></li><li><a href="../programming/pandas.html">Pandas</a><a class="tm-quiz" href="../programming/pandas-mcq.html" aria-label="Pandas practice quiz">Quiz</a></li><li><a href="../programming/pytorch.html">PyTorch</a><a class="tm-quiz" href="../programming/pytorch-mcq.html" aria-label="PyTorch practice quiz">Quiz</a></li><li><a href="../programming/debugging.html">Debugging</a><a class="tm-quiz" href="../programming/debugging-mcq.html" aria-label="Debugging practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-ai-ml-dl"><h3><a href="../index.html#area-ai-ml-dl"><i class="fas fa-brain" aria-hidden="true"></i>AI-ML-DL</a></h3><ul><li><a href="../ai-ml-dl/classical-ml.html">Classical ML</a><a class="tm-quiz" href="../ai-ml-dl/classical-ml-mcq.html" aria-label="Classical ML practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/neural-networks.html">Neural Networks</a><a class="tm-quiz" href="../ai-ml-dl/neural-networks-mcq.html" aria-label="Neural Networks practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/computer-vision.html">Computer Vision</a><a class="tm-quiz" href="../ai-ml-dl/computer-vision-mcq.html" aria-label="Computer Vision practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/natural-language-processing.html">Natural Language Processing</a><a class="tm-quiz" href="../ai-ml-dl/natural-language-processing-mcq.html" aria-label="Natural Language Processing practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/generative-ai.html">Generative AI</a><a class="tm-quiz" href="../ai-ml-dl/generative-ai-mcq.html" aria-label="Generative AI practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-problem-solving"><h3><a href="../index.html#area-problem-solving"><i class="fas fa-puzzle-piece" aria-hidden="true"></i>Problem Solving</a></h3><ul><li><a href="../problem-solving/algorithm-design.html">Algorithm Design</a><a class="tm-quiz" href="../problem-solving/algorithm-design-mcq.html" aria-label="Algorithm Design practice quiz">Quiz</a></li><li><a href="../problem-solving/optimisation.html">Optimisation</a><a class="tm-quiz" href="../problem-solving/optimisation-mcq.html" aria-label="Optimisation practice quiz">Quiz</a></li><li><a href="../problem-solving/system-design.html">System Design</a><a class="tm-quiz" href="../problem-solving/system-design-mcq.html" aria-label="System Design practice quiz">Quiz</a></li></ul></div><a class="tm-all" href="../index.html#topics">See all 16 topics on the home page <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+            </details>
+        </nav>
+    </div></header>
+    <nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i>Home</a></li><li><a href="../index.html#area-mathematics">Mathematics</a></li><li aria-current="page"><span>Probability</span></li></ol></nav>
+    <div class="container">
+        <!--nav:tabs--><div class="topic-nav"><div class="topic-tabs" role="navigation" aria-label="Probability"><a href="probability.html" class="on" aria-current="page"><i class="fas fa-book-open" aria-hidden="true"></i>Study guide</a><a href="probability-mcq.html"><i class="fas fa-clipboard-check" aria-hidden="true"></i>Practice quiz</a></div><span class="topic-pos">Topic 3 of 16</span></div><!--/nav:tabs-->
+
+        <div class="header">
+            <h1><i class="fas fa-dice"></i>Probability</h1>
+            <p>Reasoning about uncertainty, the basis of how models make predictions</p>
+            <div class="lesson-meta"><span><i class="fas fa-clock"></i>13 min read</span><span><i class="fas fa-layer-group"></i>7 short sections</span><span><i class="fas fa-play"></i>Python lab you can run</span><span><i class="fas fa-stairs"></i>3 level-up problems</span><span><i class="fas fa-clipboard-check"></i>31-question quiz in 4 levels</span></div>
+        </div>
+
+        <nav class="toc"><h2>On this page</h2><ol><li><a href="#basics">Probability basics</a></li><li><a href="#combining">Combining events</a></li><li><a href="#conditional">Conditional probability</a></li><li><a href="#bayes">Bayes' theorem</a></li><li><a href="#random-vars">Random variables and expected value</a></li><li><a href="#distributions">Distributions</a></li><li><a href="#higher-levels">Ideas for the higher levels</a></li><li><a href="#recap">Quick recap</a></li><li><a href="#python-lab">Python lab: simulate and practise</a></li><li><a href="#level-up">Level up: Apply, Solve, Transfer</a></li></ol></nav>
+
+        <article class="lesson">
+<section id="basics"><h2><span class="num">1.</span>Probability basics</h2>
+
+<p>A <strong>probability</strong> is a number from 0 (impossible) to 1 (certain). When all outcomes are equally likely:</p>
+<p class="math" style="text-align:center">P(A) = number of outcomes in A ÷ total number of outcomes</p>
+<div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Worked example</div><div class="worked">
+A fair die. <span class="math">P(even) = 3/6 = 0.5</span>, &nbsp; <span class="math">P(roll a 5) = 1/6 ≈ 0.167</span><br>
+<strong>Complement:</strong> <span class="math">P(not A) = 1 − P(A)</span>, so <span class="math">P(not a 5) = 5/6</span></div></div>
+</section>
+<section id="combining"><h2><span class="num">2.</span>Combining events</h2>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>Formula</th><th>Use when</th></tr></thead><tbody><tr><td>AND (independent)</td><td><span class="math">P(A and B) = P(A) × P(B)</span></td><td>One event does not affect the other</td></tr><tr><td>OR (mutually exclusive)</td><td><span class="math">P(A or B) = P(A) + P(B)</span></td><td>The events cannot both happen</td></tr><tr><td>OR (general)</td><td><span class="math">P(A or B) = P(A) + P(B) − P(A and B)</span></td><td>The events can overlap</td></tr></tbody></table></div><div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Worked example</div><div class="worked">
+Two fair coins: <span class="math">P(both heads) = 0.5 × 0.5 = 0.25</span><br>
+One card from 52: <span class="math">P(heart or king) = 13/52 + 4/52 − 1/52 = 16/52 ≈ 0.31</span> (the king of hearts is counted once)</div></div>
+</section>
+<section id="conditional"><h2><span class="num">3.</span>Conditional probability</h2>
+
+<p><span class="math">P(A | B)</span> means “the probability of A, given that B happened”. Knowing B shrinks the set of possible outcomes:</p>
+<p class="math" style="text-align:center">P(A | B) = P(A and B) ÷ P(B)</p>
+<div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Worked example</div><div class="worked">
+In a class, 40% of students do AI club, and 10% do AI club <em>and</em> robotics.<br>
+<span class="math">P(robotics | AI club) = 0.10 ÷ 0.40 = 0.25</span></div></div><div class="callout warn"><strong class="label">Common mistake</strong><p><span class="math">P(A | B)</span> is not the same as <span class="math">P(B | A)</span>. The chance that a spam email contains “free” is very different from the chance that an email containing “free” is spam.</p></div>
+</section>
+<section id="bayes"><h2><span class="num">4.</span>Bayes' theorem</h2>
+
+<p>Bayes' theorem flips a conditional probability around, so we can update a belief when new evidence arrives:</p>
+<p class="math" style="text-align:center">P(A | B) = P(B | A) × P(A) ÷ P(B)</p>
+<div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Worked example: a medical test</div><div class="worked">
+1% of people have a condition. The test catches 90% of real cases, but also gives a positive result for 5% of healthy people.<br>
+<span class="math">P(positive) = 0.90 × 0.01 + 0.05 × 0.99 = 0.009 + 0.0495 = 0.0585</span><br>
+<span class="math">P(condition | positive) = 0.009 ÷ 0.0585 ≈ 0.15</span><br>
+Only about <strong>15%</strong> of people who test positive actually have the condition, because the condition is rare.</div></div><div class="callout key"><strong class="label">Key idea</strong><p>The Naive Bayes classifier uses this rule to classify text, such as spam filtering.</p></div>
+</section>
+<section id="random-vars"><h2><span class="num">5.</span>Random variables and expected value</h2>
+
+<p>A <strong>random variable</strong> turns the outcome of a random process into a number, such as <span class="math">X</span> = the number shown on a die. The <strong>expected value</strong> <span class="math">E[X]</span> is the long-run average: multiply each value by its probability and add.</p>
+<div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Worked example</div><div class="worked">
+Fair die: <span class="math">E[X] = (1 + 2 + 3 + 4 + 5 + 6) × 1/6 = 3.5</span></div></div>
+<p><strong>Variance</strong> measures spread: the average squared distance from the mean. The <strong>standard deviation</strong> is its square root, in the same units as the data.</p>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Mean, variance and standard deviation</div><pre>import numpy as np
+scores = np.array([4, 6, 6, 8])
+print(scores.mean(), scores.var(), scores.std())</pre><div class="output">6.0 2.0 1.4142135623730951</div></div>
+</section>
+<section id="distributions"><h2><span class="num">6.</span>Distributions</h2>
+
+<p>A <strong>probability distribution</strong> says how likely each possible value is. Two you must know:</p>
+<ul><li><strong>Uniform</strong>: every value in a range is equally likely, like a fair die.</li>
+<li><strong>Normal (Gaussian)</strong>: a symmetric bell curve around the mean. About 68% of values lie within 1 standard deviation, 95% within 2 and 99.7% within 3.</li></ul>
+<figure class="figure"><a href="../static/lessons/probability.jpg" target="_blank" rel="noopener" title="Open full-size diagram"><img src="../static/lessons/probability.jpg" alt="A bell-shaped normal distribution with shaded bands for one, two and three standard deviations around the mean" loading="lazy"></a><figcaption>The normal distribution: most values sit near the mean, with fewer further out. <span class="zoom-hint">Tap the diagram to enlarge it.</span></figcaption></figure><div class="callout warn"><strong class="label">Common mistake</strong><p><strong>Correlation is not causation.</strong> Ice cream sales and sunburn both rise in hot weather, but one does not cause the other.</p></div>
+</section>
+<section id="higher-levels"><h2><span class="num">7.</span>Ideas for the higher levels</h2>
+<p>These ideas turn the rules in this guide into tools for judging evidence, which is what the higher levels test.</p>
+<div class="table-wrap"><table><thead><tr><th>Idea</th><th>What to remember</th><th>Example</th></tr></thead><tbody><tr><td>Use the complement</td><td>'At least one' is usually easiest as 1 minus the chance of none.</td><td>P(at least one of 3 sensors works) = 1 - 0.1³ = 0.999</td></tr><tr><td>Reason with counts</td><td>For Bayes questions, imagine 1,000 or 100,000 cases and count each group.</td><td>100 frauds and 99,900 honest payments</td></tr><tr><td>Variance and standard deviation</td><td>Variance is the average squared distance from the mean. The standard deviation is its square root.</td><td>2, 4, 4, 6 has variance 2 and SD ≈ 1.41</td></tr><tr><td>Average waiting time</td><td>If something has chance p each try, it takes about 1 / p tries on average. That is an average, not a promise.</td><td>p = 0.05 gives about 20 tries</td></tr><tr><td>Biased samples</td><td>A sample only tells you about the group it was drawn from. A bigger biased sample is still biased.</td><td>A coding forum is not all teenagers</td></tr><tr><td>Sample size</td><td>The same percentage gap is weak evidence from 100 cases and strong evidence from 10,000.</td><td>52 v 48 out of 100 could be luck</td></tr><tr><td>Calibration</td><td>A forecast of 70% is good if about 70 in 100 such forecasts come true. One case cannot prove it wrong.</td><td>Weather apps, model confidence scores</td></tr><tr><td>Do not reverse a condition</td><td>P(A | B) and P(B | A) are different numbers. Bayes' theorem connects them.</td><td>Most players are tall; most tall people are not players</td></tr><tr><td>Exclusive is not independent</td><td>Events that cannot happen together are strongly linked: if one happens, the other did not.</td><td>P(A and B) = 0, not P(A) × P(B)</td></tr></tbody></table></div>
+<div class="callout key"><strong class="label">Key idea</strong>Before trusting any number, ask three questions: out of how many, drawn from whom, and compared with what?</div>
+</section>
+            <section class="recap" id="recap"><h2>Quick recap</h2><ul><li>Probabilities run from 0 to 1; <span class="math">P(not A) = 1 − P(A)</span>.</li><li>Independent AND: multiply. Mutually exclusive OR: add.</li><li><span class="math">P(A | B) = P(A and B) ÷ P(B)</span>, and it is not the same as <span class="math">P(B | A)</span>.</li><li>Bayes' theorem updates a belief with evidence; rare conditions give many false positives.</li><li>Normal distribution: 68% within 1 SD, 95% within 2 SD.</li></ul></section>
+<section class="pylabs" id="python-lab"><h2>Python lab: simulate and practise</h2>
+<p class="pylab-intro">These boxes run real Python inside your browser, on your own device. Nothing needs installing. Press <strong>Run</strong> to start; the first run takes a few seconds while Python loads. Change any of the code and run it again: you cannot break anything, and <strong>Reset</strong> brings the original back. Start with the simulation, then climb the three exercises. <strong>Check answer</strong> tests your code and gives a hint if it is not right yet.</p>
+
+<div class="pylab sim" id="lab-sim" data-packages="">
+<h3><span class="lv-tag">Simulation</span>The law of large numbers</h3>
+<div class="pylab-task"><p>Flip a coin many times and track the fraction of heads so far. Every run is different, because the flips are random.</p><ul><li>With 20 flips, how far from the true probability can the fraction be?</li><li>How many flips does it take before the line stays close to the true probability?</li></ul></div>
+<div class="pylab-params"><label>Chance of heads <output>0.5</output><input type="range" data-name="p" min="0.1" max="0.9" step="0.05" value="0.5" data-default="0.5"></label><label>Number of flips <output>200</output><input type="range" data-name="flips" min="10" max="5000" step="10" value="200" data-default="200"></label></div>
+<div class="pylab-bar"><button type="button" class="pylab-run primary">Run</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<p class="pylab-codecap">The code behind the simulation. Change it and press Run to see what happens.</p>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: The law of large numbers" rows="16"># p and flips come from the sliders above.
+import random
+
+flips = int(flips)
+heads = 0
+fraction = []
+for n in range(1, flips + 1):
+    if random.random() &lt; p:
+        heads += 1
+    fraction.append(heads / n)
+
+plot(range(1, flips + 1), fraction, label=&#x27;fraction of heads so far&#x27;)
+plot([1, flips], [p, p], label=&#x27;true probability&#x27;)
+axes(xlabel=&#x27;number of flips&#x27;, ylabel=&#x27;fraction of heads&#x27;)
+print(&#x27;After&#x27;, flips, &#x27;flips:&#x27;, heads, &#x27;heads, a fraction of&#x27;, round(heads / flips, 3))</textarea>
+</div>
+<div class="pylab lv2" id="lab-ex-1" data-packages="">
+<h3><span class="lv-tag">Level 2 &middot; Apply</span>Estimate a probability by simulation</h3>
+<div class="pylab-task"><p>Roll two dice 20,000 times and count how often the total is 7. Add the missing line inside the loop.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Estimate a probability by simulation" rows="12">import random
+
+trials = 20000
+sevens = 0
+for _ in range(trials):
+    a = random.randint(1, 6)
+    b = random.randint(1, 6)
+    # add 1 to sevens if the two dice total 7
+
+estimate = sevens / trials
+print(&#x27;Estimated P(total is 7):&#x27;, estimate, &#x27;  exact:&#x27;, round(1 / 6, 4))</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import random
+
+trials = 20000
+sevens = 0
+for _ in range(trials):
+    a = random.randint(1, 6)
+    b = random.randint(1, 6)
+    if a + b == 7:
+        sevens += 1
+
+estimate = sevens / trials
+print('Estimated P(total is 7):', estimate, '  exact:', round(1 / 6, 4))</pre></details>
+<script type="text/x-python" class="pylab-check">
+assert abs(estimate - 1 / 6) < 0.02, 'The estimate should be close to 1/6 (about 0.167), but it is %s. Inside the loop, write: if a + b == 7: sevens += 1' % estimate
+</script>
+</div>
+<div class="pylab lv3" id="lab-ex-2" data-packages="">
+<h3><span class="lv-tag">Level 3 &middot; Solve</span>Bayes' theorem as a function</h3>
+<div class="pylab-task"><p>Complete the function. Think in two groups: the cases that have the condition and test positive, and the cases that do not have it but test positive anyway.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Bayes&#x27; theorem as a function" rows="10">def posterior(prior, sensitivity, false_alarm):
+    &quot;&quot;&quot;Return P(condition | positive test).
+    prior:        P(condition)
+    sensitivity:  P(positive | condition)
+    false_alarm:  P(positive | no condition)&quot;&quot;&quot;
+    return 0   # replace this line
+
+# 1% of payments are fraud. A detector flags 90% of frauds and 5% of honest payments.
+print(posterior(0.01, 0.90, 0.05))    # about 0.154</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">def posterior(prior, sensitivity, false_alarm):
+    true_positives = prior * sensitivity
+    false_positives = (1 - prior) * false_alarm
+    return true_positives / (true_positives + false_positives)
+
+print(posterior(0.01, 0.90, 0.05))</pre></details>
+<script type="text/x-python" class="pylab-check">
+def _t(a, b, c, want):
+    got = posterior(a, b, c)
+    assert abs(got - want) < 1e-4, 'posterior(%s, %s, %s) should be about %.4f, but you returned %s. Divide the true positives by all the positives.' % (a, b, c, want, got)
+_t(0.01, 0.90, 0.05, 0.1538)
+_t(0.5, 0.8, 0.2, 0.8)
+_t(0.001, 0.99, 0.01, 0.0902)
+</script>
+</div>
+<div class="pylab lv4" id="lab-ex-3" data-packages="">
+<h3><span class="lv-tag">Level 4 &middot; Transfer</span>Shared birthdays</h3>
+<div class="pylab-task"><p>How likely is it that two people in a class share a birthday? The exact calculation is fiddly, but a simulation is short. Complete <code>shared_birthday</code>; the rest of the code repeats it thousands of times.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Shared birthdays" rows="13">import random
+
+def shared_birthday(n):
+    &quot;&quot;&quot;Give n people random birthdays (days 1 to 365).
+    Return True if at least two of them share a birthday.&quot;&quot;&quot;
+    return False   # replace this line
+
+def estimate(n, trials=4000):
+    return sum(shared_birthday(n) for _ in range(trials)) / trials
+
+for n in [10, 23, 40]:
+    print(n, &#x27;people:&#x27;, estimate(n))</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import random
+
+def shared_birthday(n):
+    days = [random.randint(1, 365) for _ in range(n)]
+    return len(set(days)) &lt; n        <span class="c"># a set drops repeats, so it is shorter if any day repeats</span>
+
+def estimate(n, trials=4000):
+    return sum(shared_birthday(n) for _ in range(trials)) / trials
+
+for n in [10, 23, 40]:
+    print(n, 'people:', estimate(n))</pre></details>
+<script type="text/x-python" class="pylab-check">
+import random as _r
+_r.seed(1)
+_e = estimate(23, 3000)
+assert abs(_e - 0.507) < 0.05, 'For 23 people the chance should be about 0.51, but your estimate was %.3f. Draw n random days and test whether any day repeats: a set removes repeats.' % _e
+_e = estimate(5, 3000)
+assert abs(_e - 0.027) < 0.02, 'For 5 people the chance should be about 0.03, but your estimate was %.3f.' % _e
+assert shared_birthday(400), 'With 400 people a shared birthday is certain.'
+</script>
+</div>
+<p class="pylab-hint">Drawing helpers on this page: <code>plot(x, y, label)</code>, <code>scatter(x, y, label)</code>, <code>bars(labels, values, title)</code>, <code>show_grid(rows, title)</code> and <code>axes(xlabel, ylabel, title)</code>. They are provided by this site and are not part of Python.</p>
+</section>
+<section class="levelup" id="level-up"><h2>Level up: Apply, Solve, Transfer</h2>
+<p class="levelup-intro">The sections above are <strong>Level 1: Learn</strong>. These three problems climb the next levels: <strong>apply</strong> an idea to real numbers, <strong>solve</strong> a problem by reasoning from first principles, then <strong>transfer</strong> the idea to a new situation. Try each one on paper before you open its solution.</p>
+<div class="challenge lv2"><h3><span class="lv-tag">Level 2 &middot; Apply</span>Is it worth guessing?</h3>
+<p>A quiz gives +4 for a right answer and −1 for a wrong one. Each question has 4 options. What is the expected score from a pure guess? What if you can rule out two options first?</p>
+<details><summary>Show worked solution</summary><div class="solution"><p><strong>Pure guess:</strong> 0.25 × 4 + 0.75 × (−1) = 1 − 0.75 = <strong>+0.25</strong> per question.</p><p><strong>After ruling out two:</strong> 0.5 × 4 + 0.5 × (−1) = 2 − 0.5 = <strong>+1.5</strong> per question.</p><p>Both are positive, so guessing gains marks on average here, and eliminating options makes each guess six times more valuable. Expected value turns a vague 'should I?' into a number you can compare.</p></div></details></div>
+<div class="challenge lv3"><h3><span class="lv-tag">Level 3 &middot; Solve</span>How much should a second test change your mind?</h3>
+<p>2% of people have a condition. A test detects it 90% of the time, and wrongly flags 10% of healthy people. Someone tests positive. What is the chance they have it? They take a second, independent test and it is positive again. What now?</p>
+<details><summary>Show worked solution</summary><div class="solution"><p>Reason with counts rather than formulas. Imagine 1,000 people.</p><ol><li><strong>Before any test:</strong> 20 have the condition and 980 do not.</li><li><strong>First test:</strong> 18 of the 20 test positive, and so do 98 of the 980. Chance = 18 / (18 + 98) ≈ <strong>16%</strong>.</li><li><strong>Second test, on those 116 people:</strong> 90% of the 18 (16.2) and 10% of the 98 (9.8) test positive again. Chance = 16.2 / 26 ≈ <strong>62%</strong>.</li></ol><p>One positive result moved the chance from 2% to 16%, and a second moved it to 62%. Evidence builds up step by step, and where you start (the 2%) matters a great deal. This is Bayes' theorem done with a table.</p></div></details></div>
+<div class="challenge lv4"><h3><span class="lv-tag">Level 4 &middot; Transfer</span>Is model A really better than model B?</h3>
+<p>On 100 test questions, model A gets 52 right and model B gets 48. A teammate says A is better. Then you test both on 10,000 questions: A gets 5,200 and B gets 4,800. Is the evidence the same?</p>
+<details><summary>Show worked solution</summary><div class="solution"><p>If a model is right half the time, its number of correct answers out of n has a standard deviation of √(n × 0.5 × 0.5).</p><ul><li><strong>n = 100:</strong> SD = √25 = 5. A gap of 4 questions is smaller than one SD. Luck alone easily explains it.</li><li><strong>n = 10,000:</strong> SD = √2,500 = 50. A gap of 400 is 8 SDs. Luck cannot explain that.</li></ul><p>The percentages are identical (52% against 48%), but the conclusions are opposite. Spread shrinks as the sample grows, so the same gap becomes far more convincing. Whenever you compare models, ask how many test examples the comparison rests on.</p></div></details></div>
+</section>
+        </article>
+
+        <div class="quiz-cta">
+            <a href="probability-mcq.html" class="quiz-btn">
+                <i class="fas fa-clipboard-check"></i> Take Practice Quiz
+            </a>
+        </div>
+        <!--nav:pager--><nav class="pager" aria-label="Continue"><a class="pg prev" href="../mathematics/calculus.html"><small><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous topic</small><strong>Calculus</strong></a><a class="pg up" href="../index.html#area-mathematics"><small><i class="fas fa-arrow-up" aria-hidden="true"></i> Up to</small><strong>Mathematics topics</strong></a><a class="pg next" href="../programming/python.html"><small>Next topic <i class="fas fa-arrow-right" aria-hidden="true"></i></small><strong>Python</strong></a></nav><!--/nav:pager-->
+    </div>
+<footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p></footer>
+<script src="../static/pyhighlight.js?v=1" defer></script>
+<script src="../static/pylab.js?v=3" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"aaf42988dfbe4a7db5f2a587be5d8792","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="../static/nav.js?v=1" defer></script>
+</body>
+</html>

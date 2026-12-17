@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumPy - NOAI 2027 Prelim Prep</title>
+    <meta name="description" content="Fast arrays and maths for numerical data: a short study guide with worked examples, for NOAI 2027 preparation.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="../static/mark.png">
+    <link rel="stylesheet" href="../static/site.css?v=12">
+</head>
+<body class="area-programming">
+    <header class="sitebar"><div class="sitebar-inner">
+        <a class="brand" href="../index.html" title="Home"><img src="../static/mark.png" alt=""><span>SG NOAI Prep<small>a ComputingSG community project</small></span></a>
+        <span class="sitebar-tag">Free practice for SG NOAI 2027 &middot; supporting Singapore as host of IOAI 2027</span>
+        <nav class="sitenav" aria-label="Main">
+            <details class="sitenav-topics" data-here="1">
+                <summary><i class="fas fa-book-open" aria-hidden="true"></i><span>Topics</span><i class="fas fa-chevron-down tm-caret" aria-hidden="true"></i></summary>
+                <div class="topics-menu"><div class="tm-col tm-mathematics"><h3><a href="../index.html#area-mathematics"><i class="fas fa-square-root-variable" aria-hidden="true"></i>Mathematics</a></h3><ul><li><a href="../mathematics/linear-algebra.html">Linear Algebra</a><a class="tm-quiz" href="../mathematics/linear-algebra-mcq.html" aria-label="Linear Algebra practice quiz">Quiz</a></li><li><a href="../mathematics/calculus.html">Calculus</a><a class="tm-quiz" href="../mathematics/calculus-mcq.html" aria-label="Calculus practice quiz">Quiz</a></li><li><a href="../mathematics/probability.html">Probability</a><a class="tm-quiz" href="../mathematics/probability-mcq.html" aria-label="Probability practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-programming"><h3><a href="../index.html#area-programming"><i class="fas fa-code" aria-hidden="true"></i>Computing</a></h3><ul><li><a href="../programming/python.html">Python</a><a class="tm-quiz" href="../programming/python-mcq.html" aria-label="Python practice quiz">Quiz</a></li><li class="here"><a href="../programming/numpy.html" aria-current="page">NumPy</a><a class="tm-quiz" href="../programming/numpy-mcq.html" aria-label="NumPy practice quiz">Quiz</a></li><li><a href="../programming/pandas.html">Pandas</a><a class="tm-quiz" href="../programming/pandas-mcq.html" aria-label="Pandas practice quiz">Quiz</a></li><li><a href="../programming/pytorch.html">PyTorch</a><a class="tm-quiz" href="../programming/pytorch-mcq.html" aria-label="PyTorch practice quiz">Quiz</a></li><li><a href="../programming/debugging.html">Debugging</a><a class="tm-quiz" href="../programming/debugging-mcq.html" aria-label="Debugging practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-ai-ml-dl"><h3><a href="../index.html#area-ai-ml-dl"><i class="fas fa-brain" aria-hidden="true"></i>AI-ML-DL</a></h3><ul><li><a href="../ai-ml-dl/classical-ml.html">Classical ML</a><a class="tm-quiz" href="../ai-ml-dl/classical-ml-mcq.html" aria-label="Classical ML practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/neural-networks.html">Neural Networks</a><a class="tm-quiz" href="../ai-ml-dl/neural-networks-mcq.html" aria-label="Neural Networks practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/computer-vision.html">Computer Vision</a><a class="tm-quiz" href="../ai-ml-dl/computer-vision-mcq.html" aria-label="Computer Vision practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/natural-language-processing.html">Natural Language Processing</a><a class="tm-quiz" href="../ai-ml-dl/natural-language-processing-mcq.html" aria-label="Natural Language Processing practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/generative-ai.html">Generative AI</a><a class="tm-quiz" href="../ai-ml-dl/generative-ai-mcq.html" aria-label="Generative AI practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-problem-solving"><h3><a href="../index.html#area-problem-solving"><i class="fas fa-puzzle-piece" aria-hidden="true"></i>Problem Solving</a></h3><ul><li><a href="../problem-solving/algorithm-design.html">Algorithm Design</a><a class="tm-quiz" href="../problem-solving/algorithm-design-mcq.html" aria-label="Algorithm Design practice quiz">Quiz</a></li><li><a href="../problem-solving/optimisation.html">Optimisation</a><a class="tm-quiz" href="../problem-solving/optimisation-mcq.html" aria-label="Optimisation practice quiz">Quiz</a></li><li><a href="../problem-solving/system-design.html">System Design</a><a class="tm-quiz" href="../problem-solving/system-design-mcq.html" aria-label="System Design practice quiz">Quiz</a></li></ul></div><a class="tm-all" href="../index.html#topics">See all 16 topics on the home page <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+            </details>
+        </nav>
+    </div></header>
+    <nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i>Home</a></li><li><a href="../index.html#area-programming">Computing</a></li><li aria-current="page"><span>NumPy</span></li></ol></nav>
+    <div class="container">
+        <!--nav:tabs--><div class="topic-nav"><div class="topic-tabs" role="navigation" aria-label="NumPy"><a href="numpy.html" class="on" aria-current="page"><i class="fas fa-book-open" aria-hidden="true"></i>Study guide</a><a href="numpy-mcq.html"><i class="fas fa-clipboard-check" aria-hidden="true"></i>Practice quiz</a></div><span class="topic-pos">Topic 5 of 16</span></div><!--/nav:tabs-->
+
+        <div class="header">
+            <h1><i class="fas fa-th"></i>NumPy</h1>
+            <p>Fast arrays and maths for numerical data</p>
+            <div class="lesson-meta"><span><i class="fas fa-clock"></i>12 min read</span><span><i class="fas fa-layer-group"></i>8 short sections</span><span><i class="fas fa-play"></i>Python lab you can run</span><span><i class="fas fa-stairs"></i>3 level-up problems</span><span><i class="fas fa-clipboard-check"></i>31-question quiz in 4 levels</span></div>
+        </div>
+
+        <nav class="toc"><h2>On this page</h2><ol><li><a href="#arrays">Creating arrays</a></li><li><a href="#shape">Shape, size and reshape</a></li><li><a href="#indexing">Indexing, slicing and masks</a></li><li><a href="#vectorised">Vectorised operations</a></li><li><a href="#broadcasting">Broadcasting</a></li><li><a href="#aggregation">Aggregation and axis</a></li><li><a href="#linalg">Matrix maths</a></li><li><a href="#higher-levels">Ideas for the higher levels</a></li><li><a href="#recap">Quick recap</a></li><li><a href="#python-lab">Python lab: simulate and practise</a></li><li><a href="#level-up">Level up: Apply, Solve, Transfer</a></li></ol></nav>
+
+        <article class="lesson">
+<section id="arrays"><h2><span class="num">1.</span>Creating arrays</h2>
+
+<p>NumPy's <code>ndarray</code> stores numbers of one type in a grid. It is much faster than a Python list for maths, because operations run on the whole array at once.</p>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Ways to make arrays</div><pre>import numpy as np
+a = np.array([1, 2, 3])
+z = np.zeros((2, 3))          <span class="c"># shape is passed as a tuple</span>
+r = np.arange(0, 10, 2)       <span class="c"># like range: 0, 2, 4, 6, 8</span>
+l = np.linspace(0, 1, 5)      <span class="c"># 5 evenly spaced numbers from 0 to 1</span>
+print(a.shape, z.shape, r, l)</pre><div class="output">(3,) (2, 3) [0 2 4 6 8] [0.   0.25 0.5  0.75 1.  ]</div></div>
+</section>
+<section id="shape"><h2><span class="num">2.</span>Shape, size and reshape</h2>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Inspecting and reshaping</div><pre>m = np.arange(6)          <span class="c"># [0 1 2 3 4 5]</span>
+m = m.reshape(2, 3)
+print(m)
+print(m.shape, m.ndim, m.size, m.dtype)
+print(m.reshape(3, -1).shape)   <span class="c"># -1 means "work it out"</span></pre><div class="output">[[0 1 2]
+ [3 4 5]]
+(2, 3) 2 6 int64
+(3, 2)</div></div><div class="callout warn"><strong class="label">Common mistake</strong><p><code>reshape</code> must keep the same number of elements: 6 elements can become (2, 3) or (3, 2), but not (4, 2).</p></div>
+</section>
+<section id="indexing"><h2><span class="num">3.</span>Indexing, slicing and masks</h2>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Selecting elements</div><pre>m = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print(m[1, 2])        <span class="c"># row 1, column 2</span>
+print(m[:, 0])        <span class="c"># all rows, column 0</span>
+print(m[m &gt; 2])       <span class="c"># boolean mask: elements greater than 2</span></pre><div class="output">6
+[1 4]
+[3 4 5 6]</div></div><div class="callout key"><strong class="label">Key idea</strong><p>A <strong>boolean mask</strong> such as <code>m > 2</code> gives an array of True/False values. Using it as an index keeps only the True positions, which is a quick way to filter data.</p></div>
+</section>
+<section id="vectorised"><h2><span class="num">4.</span>Vectorised operations</h2>
+
+<p>Arithmetic on arrays works <strong>element by element</strong>, with no loop needed.</p>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Element-wise maths</div><pre>x = np.array([1, 2, 3])
+print(x * 2, x + x, x ** 2)
+print(np.sqrt(x).round(2))</pre><div class="output">[2 4 6] [2 4 6] [1 4 9]
+[1.   1.41 1.73]</div></div>
+</section>
+<section id="broadcasting"><h2><span class="num">5.</span>Broadcasting</h2>
+
+<p><strong>Broadcasting</strong> lets NumPy combine arrays of different shapes by stretching the smaller one. Compare shapes from the right: two sizes fit if they are equal or one of them is 1.</p>
+<figure class="figure"><a href="../static/lessons/numpy.jpg" target="_blank" rel="noopener" title="Open full-size diagram"><img src="../static/lessons/numpy.jpg" alt="A 3 by 3 grid plus a single row of 3, where the row is copied down to match the grid" loading="lazy"></a><figcaption>Shape (3, 3) + shape (1, 3): the row is stretched down to (3, 3). <span class="zoom-hint">Tap the diagram to enlarge it.</span></figcaption></figure><div class="example"><div class="example-title"><i class="fas fa-code"></i>Adding a row to every row</div><pre>grid = np.ones((3, 3))
+row = np.array([10, 20, 30])
+print(grid + row)</pre><div class="output">[[11. 21. 31.]
+ [11. 21. 31.]
+ [11. 21. 31.]]</div></div><div class="table-wrap"><table><thead><tr><th>Shapes</th><th>Result</th></tr></thead><tbody><tr><td>(3, 3) and (3,)</td><td>(3, 3) ✓</td></tr><tr><td>(4, 1) and (1, 5)</td><td>(4, 5) ✓</td></tr><tr><td>(2, 3) and (2,)</td><td>Error: 3 and 2 do not fit</td></tr></tbody></table></div>
+</section>
+<section id="aggregation"><h2><span class="num">6.</span>Aggregation and axis</h2>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Sum, mean and max along an axis</div><pre>m = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print(m.sum())            <span class="c"># everything</span>
+print(m.sum(axis=0))      <span class="c"># down the columns</span>
+print(m.mean(axis=1))     <span class="c"># across each row</span>
+print(m.argmax())         <span class="c"># position of the largest value (flattened)</span></pre><div class="output">21
+[5 7 9]
+[2. 5.]
+5</div></div><div class="callout tip"><strong class="label">Exam tip</strong><p><code>axis=0</code> collapses the rows (one answer per column). <code>axis=1</code> collapses the columns (one answer per row).</p></div>
+</section>
+<section id="linalg"><h2><span class="num">7.</span>Matrix maths</h2>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Dot products and matrix multiplication</div><pre>A = np.array([[1, 2], [3, 4]])
+B = np.array([[5, 6], [7, 8]])
+print(A @ B)       <span class="c"># matrix multiplication</span>
+print(A * B)       <span class="c"># element-wise</span>
+print(A.T)         <span class="c"># transpose</span></pre><div class="output">[[19 22]
+ [43 50]]
+[[ 5 12]
+ [21 32]]
+[[1 3]
+ [2 4]]</div></div><p>See <a href="../mathematics/linear-algebra.html">Linear Algebra</a> for how matrix multiplication works.</p>
+</section>
+<section id="higher-levels"><h2><span class="num">8.</span>Ideas for the higher levels</h2>
+<p>These extra tools appear in the Apply, Solve and Transfer questions. Each one follows from the shape and axis rules above.</p>
+<div class="table-wrap"><table><thead><tr><th>Idea</th><th>What to remember</th><th>Example</th></tr></thead><tbody><tr><td>keepdims</td><td>Keeps the collapsed axis with size 1, so that the result still broadcasts against the original.</td><td><code>X - X.mean(axis=1, keepdims=True)</code></td></tr><tr><td>Slices are views</td><td>A slice of an array shares its data with the original. Writing to it changes both. Add <code>.copy()</code> for an independent array.</td><td><code>b = a[1:4].copy()</code></td></tr><tr><td>An array has one dtype</td><td>An integer array stays integer: storing 2.9 in it silently keeps 2.</td><td><code>np.array([1, 2, 3], dtype=float)</code></td></tr><tr><td>Missing values</td><td>Any calculation that includes <code>nan</code> gives <code>nan</code>. The <code>nan</code> versions of functions skip it.</td><td><code>np.nanmean(x)</code></td></tr><tr><td>Shifting an array</td><td>Subtracting an array from a shifted copy of itself gives the change from each item to the next.</td><td><code>s[1:] - s[:-1]</code></td></tr><tr><td>Counting with True and False</td><td>True counts as 1, so <code>.sum()</code> counts matches and <code>.mean()</code> gives the fraction that match.</td><td><code>(pred == labels).mean()</code></td></tr><tr><td>Simulation</td><td>Random arrays let you estimate a probability by trying it many times.</td><td><code>np.random.randint(1, 7, size=(10000, 2))</code></td></tr><tr><td>Positions of the largest values</td><td><code>argsort</code> gives the positions that would sort the array. Reverse and slice it for the top k.</td><td><code>np.argsort(scores)[::-1][:2]</code></td></tr></tbody></table></div>
+<div class="callout key"><strong class="label">Key idea</strong>For any array question, write the shape after every step. The axis you name in <code>sum</code>, <code>mean</code> or <code>max</code> is the one that disappears.</div>
+</section>
+            <section class="recap" id="recap"><h2>Quick recap</h2><ul><li>Create arrays with <code>np.array</code>, <code>np.zeros((r, c))</code>, <code>np.arange</code>, <code>np.linspace</code>.</li><li><code>reshape</code> keeps the element count; <code>-1</code> lets NumPy work out one size.</li><li>Boolean masks such as <code>a[a > 0]</code> filter arrays.</li><li>Broadcasting: compare shapes from the right; sizes must be equal or 1.</li><li><code>axis=0</code> gives one result per column; <code>axis=1</code> one per row. <code>@</code> is matrix multiplication.</li></ul></section>
+<section class="pylabs" id="python-lab"><h2>Python lab: simulate and practise</h2>
+<p class="pylab-intro">These boxes run real Python inside your browser, on your own device. Nothing needs installing. Press <strong>Run</strong> to start; the first run takes a few seconds while Python loads. Change any of the code and run it again: you cannot break anything, and <strong>Reset</strong> brings the original back. Start with the simulation, then climb the three exercises. <strong>Check answer</strong> tests your code and gives a hint if it is not right yet.</p>
+
+<div class="pylab sim" id="lab-sim" data-packages="numpy">
+<h3><span class="lv-tag">Simulation</span>Random walks and the axis rule</h3>
+<div class="pylab-task"><p>Each walker takes random steps of -1 or +1. The steps are stored in one array with a row per walker, and <code>cumsum(axis=1)</code> adds along each row.</p><ul><li>What is the shape of <code>moves</code> for 4 walkers and 500 steps?</li><li>After 1,000 steps, roughly how far from the start do walkers end up?</li></ul></div>
+<div class="pylab-params"><label>Number of walkers <output>3</output><input type="range" data-name="walkers" min="1" max="6" step="1" value="3" data-default="3"></label><label>Steps <output>200</output><input type="range" data-name="steps" min="10" max="1000" step="10" value="200" data-default="200"></label></div>
+<div class="pylab-bar"><button type="button" class="pylab-run primary">Run</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<p class="pylab-codecap">The code behind the simulation. Change it and press Run to see what happens.</p>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Random walks and the axis rule" rows="15"># walkers and steps come from the sliders above.
+import numpy as np
+
+walkers, steps = int(walkers), int(steps)
+moves = np.random.choice([-1, 1], size=(walkers, steps))    # one row per walker
+paths = np.cumsum(moves, axis=1)                            # running total along each row
+
+for i in range(walkers):
+    plot(paths[i], label=f&#x27;walker {i + 1}&#x27;)
+axes(xlabel=&#x27;step&#x27;, ylabel=&#x27;position&#x27;)
+
+print(&#x27;moves has shape&#x27;, moves.shape)
+print(&#x27;Final positions:&#x27;, paths[:, -1])
+print(&#x27;Furthest each walker got from the start:&#x27;, np.abs(paths).max(axis=1))</textarea>
+</div>
+<div class="pylab lv2" id="lab-ex-1" data-packages="numpy">
+<h3><span class="lv-tag">Level 2 &middot; Apply</span>Standardise each column</h3>
+<div class="pylab-task"><p>Models train better when every feature has mean 0 and standard deviation 1. Do it for all three columns in one line, with no loop.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Standardise each column" rows="13">import numpy as np
+
+# Rows are students; columns are height (cm), mass (kg) and age (years).
+X = np.array([[150.0, 40.0, 13.0],
+              [160.0, 50.0, 14.0],
+              [170.0, 60.0, 15.0],
+              [180.0, 70.0, 16.0]])
+
+# Subtract each column&#x27;s mean, then divide by each column&#x27;s standard deviation.
+X_std = X
+
+print(np.round(X_std, 2))</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import numpy as np
+
+X = np.array([[150.0, 40.0, 13.0],
+              [160.0, 50.0, 14.0],
+              [170.0, 60.0, 15.0],
+              [180.0, 70.0, 16.0]])
+
+X_std = (X - X.mean(axis=0)) / X.std(axis=0)    <span class="c"># broadcasting applies it to every row</span>
+
+print(np.round(X_std, 2))</pre></details>
+<script type="text/x-python" class="pylab-check">
+import numpy as _np
+_X = _np.array([[150.0, 40.0, 13.0], [160.0, 50.0, 14.0], [170.0, 60.0, 15.0], [180.0, 70.0, 16.0]])
+_want = (_X - _X.mean(axis=0)) / _X.std(axis=0)
+_got = _np.asarray(X_std, dtype=float)
+assert _got.shape == (4, 3), 'X_std should keep the shape (4, 3).'
+assert _np.allclose(_got.mean(axis=0), 0), 'Every column of X_std should have a mean of 0. Subtract X.mean(axis=0).'
+assert _np.allclose(_got, _want), 'Now divide by the standard deviation of each column, X.std(axis=0).'
+</script>
+</div>
+<div class="pylab lv3" id="lab-ex-2" data-packages="numpy">
+<h3><span class="lv-tag">Level 3 &middot; Solve</span>Answer without a loop</h3>
+<div class="pylab-task"><p>Use <code>axis</code> and a boolean mask to answer both questions. Before you run it, predict which axis each one needs.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Answer without a loop" rows="14">import numpy as np
+
+# Rows are 5 students; columns are 3 tests.
+scores = np.array([[62, 71, 55],
+                   [48, 39, 51],
+                   [90, 85, 93],
+                   [50, 49, 77],
+                   [35, 60, 44]])
+
+best_student = None    # the row number of the student with the highest average
+passes = None          # for each test, how many students scored 50 or more
+
+print(best_student, passes)</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import numpy as np
+
+scores = np.array([[62, 71, 55],
+                   [48, 39, 51],
+                   [90, 85, 93],
+                   [50, 49, 77],
+                   [35, 60, 44]])
+
+best_student = scores.mean(axis=1).argmax()    <span class="c"># axis=1: one mean per row (student)</span>
+passes = (scores &gt;= 50).sum(axis=0)            <span class="c"># axis=0: one count per column (test)</span>
+
+print(best_student, passes)</pre></details>
+<script type="text/x-python" class="pylab-check">
+import numpy as _np
+assert best_student is not None and passes is not None, 'Replace each None with a calculation.'
+assert int(best_student) == 2, 'Take the mean along each row with scores.mean(axis=1), then use argmax(). You have %r.' % (best_student,)
+assert _np.asarray(passes).shape == (3,), 'passes should have one number for each of the 3 tests. Sum along axis 0.'
+assert list(_np.asarray(passes)) == [3, 3, 4], 'passes should be [3, 3, 4]. The mask scores >= 50 is True or False; summing it counts the True values. You have %s.' % list(_np.asarray(passes))
+</script>
+</div>
+<div class="pylab lv4" id="lab-ex-3" data-packages="numpy">
+<h3><span class="lv-tag">Level 4 &middot; Transfer</span>An image is just an array</h3>
+<div class="pylab-task"><p>Photo editors and vision models treat an image as an array of numbers. Use slicing and arithmetic to mirror, crop and brighten this tiny image. <code>show_grid</code> draws each result.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: An image is just an array" rows="19">import numpy as np
+
+# A tiny greyscale image: 0 is black and 255 is white.
+img = np.array([[  0,   0,   0,   0,   0,   0],
+                [  0, 200, 200,   0,   0,   0],
+                [  0, 200, 200,   0,   0,   0],
+                [  0, 200, 200, 120, 120,   0],
+                [  0, 200, 200, 120, 120,   0],
+                [  0,   0,   0,   0,   0,   0]])
+
+flipped = img     # mirror the image left to right
+crop = img        # keep only the middle 4 x 4 pixels
+bright = img      # add 100 to every pixel, but never go above 255
+
+show_grid(img, &#x27;original&#x27;, 0, 255)
+show_grid(flipped, &#x27;flipped&#x27;, 0, 255)
+show_grid(crop, &#x27;crop&#x27;, 0, 255)
+show_grid(bright, &#x27;brighter&#x27;, 0, 255)</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import numpy as np
+
+img = np.array([[  0,   0,   0,   0,   0,   0],
+                [  0, 200, 200,   0,   0,   0],
+                [  0, 200, 200,   0,   0,   0],
+                [  0, 200, 200, 120, 120,   0],
+                [  0, 200, 200, 120, 120,   0],
+                [  0,   0,   0,   0,   0,   0]])
+
+flipped = img[:, ::-1]                  <span class="c"># every row, columns in reverse order</span>
+crop = img[1:5, 1:5]                    <span class="c"># rows 1 to 4, columns 1 to 4</span>
+bright = np.clip(img + 100, 0, 255)     <span class="c"># add, then limit to the valid range</span>
+
+show_grid(img, 'original', 0, 255)
+show_grid(flipped, 'flipped', 0, 255)
+show_grid(crop, 'crop', 0, 255)
+show_grid(bright, 'brighter', 0, 255)</pre></details>
+<script type="text/x-python" class="pylab-check">
+import numpy as _np
+_img = _np.array([[0, 0, 0, 0, 0, 0], [0, 200, 200, 0, 0, 0], [0, 200, 200, 0, 0, 0], [0, 200, 200, 120, 120, 0], [0, 200, 200, 120, 120, 0], [0, 0, 0, 0, 0, 0]])
+assert _np.asarray(flipped).shape == (6, 6) and _np.array_equal(flipped, _img[:, ::-1]), 'flipped: reverse the order of the columns with img[:, ::-1].'
+assert _np.asarray(crop).shape == (4, 4) and _np.array_equal(crop, _img[1:5, 1:5]), 'crop: keep rows 1 to 4 and columns 1 to 4 with img[1:5, 1:5].'
+assert _np.asarray(bright).shape == (6, 6) and _np.asarray(bright).max() <= 255, 'bright: no pixel may go above 255. np.clip(values, 0, 255) limits them.'
+assert _np.array_equal(bright, _np.clip(_img + 100, 0, 255)), 'bright: add 100 to every pixel, then clip to the range 0 to 255.'
+</script>
+</div>
+<p class="pylab-hint">Drawing helpers on this page: <code>plot(x, y, label)</code>, <code>scatter(x, y, label)</code>, <code>bars(labels, values, title)</code>, <code>show_grid(rows, title)</code> and <code>axes(xlabel, ylabel, title)</code>. They are provided by this site and are not part of Python.</p>
+</section>
+<section class="levelup" id="level-up"><h2>Level up: Apply, Solve, Transfer</h2>
+<p class="levelup-intro">The sections above are <strong>Level 1: Learn</strong>. These three problems climb the next levels: <strong>apply</strong> an idea to real numbers, <strong>solve</strong> a problem by reasoning from first principles, then <strong>transfer</strong> the idea to a new situation. Try each one on paper before you open its solution.</p>
+<div class="challenge lv2"><h3><span class="lv-tag">Level 2 &middot; Apply</span>Standardise a feature by hand</h3>
+<p>For x = [2, 4, 6, 8], compute the z-scores, (x − mean) / standard deviation, by hand. Then write the one-line NumPy version.</p>
+<details><summary>Show worked solution</summary><div class="solution"><p>Mean = 20 / 4 = 5. The differences are −3, −1, 1 and 3, their squares are 9, 1, 1 and 9, and the mean of the squares is 5. So the standard deviation is √5 ≈ 2.236.</p><p>z-scores: −3 / 2.236 ≈ <strong>−1.34</strong>, then <strong>−0.45</strong>, <strong>0.45</strong> and <strong>1.34</strong>.</p><pre>z = (x - x.mean()) / x.std()</pre><p>Broadcasting subtracts one number from the whole array and divides the whole array by another. After this, the feature has mean 0 and standard deviation 1, which is what many models expect.</p></div></details></div>
+<div class="challenge lv3"><h3><span class="lv-tag">Level 3 &middot; Solve</span>Replace a loop with array operations</h3>
+<p>This loop counts the rows of X whose sum is above 10. Rewrite it with no loop, and follow the shape at every step. Use X = [[1, 2, 3], [4, 5, 6], [7, 8, 9]] to check.</p><pre>count = 0
+for row in X:
+    if row.sum() &gt; 10:
+        count += 1</pre>
+<details><summary>Show worked solution</summary><div class="solution"><p>Ask what the loop does to <em>every</em> row, then do it to all rows at once:</p><ol><li><code>X.sum(axis=1)</code> adds across each row: shape (3, 3) → (3,), giving [6, 15, 24].</li><li><code>... &gt; 10</code> compares every value: [False, True, True].</li><li><code>.sum()</code> counts the True values (True counts as 1): <strong>2</strong>.</li></ol><pre>count = (X.sum(axis=1) &gt; 10).sum()</pre><p>The method works for almost any loop over an array: find the per-row operation, pick the axis, then combine. On large arrays the vectorised line can be around a hundred times faster.</p></div></details></div>
+<div class="challenge lv4"><h3><span class="lv-tag">Level 4 &middot; Transfer</span>One-hot encode labels using broadcasting</h3>
+<p>Classification losses often need labels in 'one-hot' form: class 2 out of 3 becomes [0, 0, 1]. For <code>labels = np.array([2, 0, 1])</code>, produce the 3 × 3 one-hot table without a loop, using only a comparison and broadcasting.</p>
+<details><summary>Show worked solution</summary><div class="solution"><pre>labels = np.array([2, 0, 1])
+one_hot = (np.arange(3) == labels[:, None]).astype(int)</pre><p><strong>Shapes:</strong> <code>np.arange(3)</code> is [0, 1, 2] with shape (3,). <code>labels[:, None]</code> turns the labels into a column of shape (3, 1). Comparing (3,) with (3, 1) broadcasts to (3, 3): every label is compared with every class number.</p><p><strong>Result:</strong> [[0, 0, 1], [1, 0, 0], [0, 1, 0]]. Row 0 has its 1 in column 2, because the first label is 2.</p><p>The broadcasting rule you learnt for subtracting a mean also builds the targets for a neural network. Knowing a rule deeply lets you use it in places where no tutorial shows you how.</p></div></details></div>
+</section>
+        </article>
+
+        <div class="quiz-cta">
+            <a href="numpy-mcq.html" class="quiz-btn">
+                <i class="fas fa-clipboard-check"></i> Take Practice Quiz
+            </a>
+        </div>
+        <!--nav:pager--><nav class="pager" aria-label="Continue"><a class="pg prev" href="../programming/python.html"><small><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous topic</small><strong>Python</strong></a><a class="pg up" href="../index.html#area-programming"><small><i class="fas fa-arrow-up" aria-hidden="true"></i> Up to</small><strong>Computing topics</strong></a><a class="pg next" href="../programming/pandas.html"><small>Next topic <i class="fas fa-arrow-right" aria-hidden="true"></i></small><strong>Pandas</strong></a></nav><!--/nav:pager-->
+    </div>
+<footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p></footer>
+<script src="../static/pyhighlight.js?v=1" defer></script>
+<script src="../static/pylab.js?v=3" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"aaf42988dfbe4a7db5f2a587be5d8792","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="../static/nav.js?v=1" defer></script>
+</body>
+</html>

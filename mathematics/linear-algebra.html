@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Algebra - NOAI 2027 Prelim Prep</title>
+    <meta name="description" content="Vectors and matrices: the language AI uses to store and transform data: a short study guide with worked examples, for NOAI 2027 preparation.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="../static/mark.png">
+    <link rel="stylesheet" href="../static/site.css?v=12">
+</head>
+<body class="area-mathematics">
+    <header class="sitebar"><div class="sitebar-inner">
+        <a class="brand" href="../index.html" title="Home"><img src="../static/mark.png" alt=""><span>SG NOAI Prep<small>a ComputingSG community project</small></span></a>
+        <span class="sitebar-tag">Free practice for SG NOAI 2027 &middot; supporting Singapore as host of IOAI 2027</span>
+        <nav class="sitenav" aria-label="Main">
+            <details class="sitenav-topics" data-here="1">
+                <summary><i class="fas fa-book-open" aria-hidden="true"></i><span>Topics</span><i class="fas fa-chevron-down tm-caret" aria-hidden="true"></i></summary>
+                <div class="topics-menu"><div class="tm-col tm-mathematics"><h3><a href="../index.html#area-mathematics"><i class="fas fa-square-root-variable" aria-hidden="true"></i>Mathematics</a></h3><ul><li class="here"><a href="../mathematics/linear-algebra.html" aria-current="page">Linear Algebra</a><a class="tm-quiz" href="../mathematics/linear-algebra-mcq.html" aria-label="Linear Algebra practice quiz">Quiz</a></li><li><a href="../mathematics/calculus.html">Calculus</a><a class="tm-quiz" href="../mathematics/calculus-mcq.html" aria-label="Calculus practice quiz">Quiz</a></li><li><a href="../mathematics/probability.html">Probability</a><a class="tm-quiz" href="../mathematics/probability-mcq.html" aria-label="Probability practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-programming"><h3><a href="../index.html#area-programming"><i class="fas fa-code" aria-hidden="true"></i>Computing</a></h3><ul><li><a href="../programming/python.html">Python</a><a class="tm-quiz" href="../programming/python-mcq.html" aria-label="Python practice quiz">Quiz</a></li><li><a href="../programming/numpy.html">NumPy</a><a class="tm-quiz" href="../programming/numpy-mcq.html" aria-label="NumPy practice quiz">Quiz</a></li><li><a href="../programming/pandas.html">Pandas</a><a class="tm-quiz" href="../programming/pandas-mcq.html" aria-label="Pandas practice quiz">Quiz</a></li><li><a href="../programming/pytorch.html">PyTorch</a><a class="tm-quiz" href="../programming/pytorch-mcq.html" aria-label="PyTorch practice quiz">Quiz</a></li><li><a href="../programming/debugging.html">Debugging</a><a class="tm-quiz" href="../programming/debugging-mcq.html" aria-label="Debugging practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-ai-ml-dl"><h3><a href="../index.html#area-ai-ml-dl"><i class="fas fa-brain" aria-hidden="true"></i>AI-ML-DL</a></h3><ul><li><a href="../ai-ml-dl/classical-ml.html">Classical ML</a><a class="tm-quiz" href="../ai-ml-dl/classical-ml-mcq.html" aria-label="Classical ML practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/neural-networks.html">Neural Networks</a><a class="tm-quiz" href="../ai-ml-dl/neural-networks-mcq.html" aria-label="Neural Networks practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/computer-vision.html">Computer Vision</a><a class="tm-quiz" href="../ai-ml-dl/computer-vision-mcq.html" aria-label="Computer Vision practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/natural-language-processing.html">Natural Language Processing</a><a class="tm-quiz" href="../ai-ml-dl/natural-language-processing-mcq.html" aria-label="Natural Language Processing practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/generative-ai.html">Generative AI</a><a class="tm-quiz" href="../ai-ml-dl/generative-ai-mcq.html" aria-label="Generative AI practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-problem-solving"><h3><a href="../index.html#area-problem-solving"><i class="fas fa-puzzle-piece" aria-hidden="true"></i>Problem Solving</a></h3><ul><li><a href="../problem-solving/algorithm-design.html">Algorithm Design</a><a class="tm-quiz" href="../problem-solving/algorithm-design-mcq.html" aria-label="Algorithm Design practice quiz">Quiz</a></li><li><a href="../problem-solving/optimisation.html">Optimisation</a><a class="tm-quiz" href="../problem-solving/optimisation-mcq.html" aria-label="Optimisation practice quiz">Quiz</a></li><li><a href="../problem-solving/system-design.html">System Design</a><a class="tm-quiz" href="../problem-solving/system-design-mcq.html" aria-label="System Design practice quiz">Quiz</a></li></ul></div><a class="tm-all" href="../index.html#topics">See all 16 topics on the home page <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+            </details>
+        </nav>
+    </div></header>
+    <nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i>Home</a></li><li><a href="../index.html#area-mathematics">Mathematics</a></li><li aria-current="page"><span>Linear Algebra</span></li></ol></nav>
+    <div class="container">
+        <!--nav:tabs--><div class="topic-nav"><div class="topic-tabs" role="navigation" aria-label="Linear Algebra"><a href="linear-algebra.html" class="on" aria-current="page"><i class="fas fa-book-open" aria-hidden="true"></i>Study guide</a><a href="linear-algebra-mcq.html"><i class="fas fa-clipboard-check" aria-hidden="true"></i>Practice quiz</a></div><span class="topic-pos">Topic 1 of 16</span></div><!--/nav:tabs-->
+
+        <div class="header">
+            <h1><i class="fas fa-vector-square"></i>Linear Algebra</h1>
+            <p>Vectors and matrices: the language AI uses to store and transform data</p>
+            <div class="lesson-meta"><span><i class="fas fa-clock"></i>12 min read</span><span><i class="fas fa-layer-group"></i>8 short sections</span><span><i class="fas fa-play"></i>Python lab you can run</span><span><i class="fas fa-stairs"></i>3 level-up problems</span><span><i class="fas fa-clipboard-check"></i>31-question quiz in 4 levels</span></div>
+        </div>
+
+        <nav class="toc"><h2>On this page</h2><ol><li><a href="#vectors">Vectors</a></li><li><a href="#vector-ops">Adding and scaling vectors</a></li><li><a href="#dot">The dot product</a></li><li><a href="#matrices">Matrices and shape</a></li><li><a href="#matmul">Matrix multiplication</a></li><li><a href="#special">Transpose and identity</a></li><li><a href="#in-ai">Where you will see it in AI</a></li><li><a href="#higher-levels">Ideas for the higher levels</a></li><li><a href="#recap">Quick recap</a></li><li><a href="#python-lab">Python lab: simulate and practise</a></li><li><a href="#level-up">Level up: Apply, Solve, Transfer</a></li></ol></nav>
+
+        <article class="lesson">
+<section id="vectors"><h2><span class="num">1.</span>Vectors</h2>
+
+<p>A <strong>vector</strong> is an ordered list of numbers. In AI, one vector usually describes one example. A house could be the vector <span class="math">[3, 85, 12]</span> for 3 rooms, 85 m² and 12 years old. Each position is a <strong>feature</strong>, and the number of entries is the vector's <strong>dimension</strong>.</p>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Vectors in NumPy</div><pre>import numpy as np
+house = np.array([3, 85, 12])   <span class="c"># rooms, area, age</span>
+print(house.shape)               <span class="c"># one dimension with 3 entries</span>
+print(house[1])                  <span class="c"># positions start at 0</span></pre><div class="output">(3,)
+85</div></div><div class="callout key"><strong class="label">Key idea</strong><p>Order matters: <span class="math">[3, 85, 12]</span> and <span class="math">[85, 3, 12]</span> describe different houses.</p></div>
+</section>
+<section id="vector-ops"><h2><span class="num">2.</span>Adding and scaling vectors</h2>
+
+<p>Vectors of the <em>same length</em> are added element by element. Multiplying by a single number (a <strong>scalar</strong>) scales every element.</p>
+<div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Worked example</div><div class="worked">
+<span class="math">a = [1, 2, 3]</span>, &nbsp; <span class="math">b = [4, 5, 6]</span><br>
+<span class="math">a + b = [1+4, 2+5, 3+6] = [5, 7, 9]</span><br>
+<span class="math">2a = [2, 4, 6]</span></div></div><div class="example"><div class="example-title"><i class="fas fa-code"></i>Same thing in NumPy</div><pre>a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+print(a + b, 2 * a)</pre><div class="output">[5 7 9] [2 4 6]</div></div>
+</section>
+<section id="dot"><h2><span class="num">3.</span>The dot product</h2>
+
+<p>The <strong>dot product</strong> multiplies matching elements and adds the results, giving <em>one number</em>.</p>
+<div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Worked example</div><div class="worked">
+<span class="math">[1, 2, 3] · [4, 5, 6] = 1×4 + 2×5 + 3×6 = 4 + 10 + 18 = 32</span></div></div>
+<p>Why it matters: a neuron computes a dot product between its <strong>weights</strong> and the <strong>inputs</strong>. The dot product also measures how much two vectors point the same way, which is how embeddings measure similarity.</p>
+<div class="table-wrap"><table><thead><tr><th>Dot product</th><th>Meaning</th></tr></thead><tbody><tr><td>Large positive</td><td>Vectors point in a similar direction</td></tr><tr><td>Zero</td><td>Vectors are at right angles (unrelated)</td></tr><tr><td>Negative</td><td>Vectors point in opposite directions</td></tr></tbody></table></div>
+</section>
+<section id="matrices"><h2><span class="num">4.</span>Matrices and shape</h2>
+
+<p>A <strong>matrix</strong> is a grid of numbers with rows and columns. Its <strong>shape</strong> is written <em>rows × columns</em>. A dataset is usually a matrix: each <strong>row is an example</strong> and each <strong>column is a feature</strong>.</p>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>A dataset of 3 houses with 2 features</div><pre>X = np.array([[3, 85],
+              [2, 60],
+              [4, 120]])
+print(X.shape)     <span class="c"># 3 rows (houses), 2 columns (features)</span>
+print(X[:, 1])     <span class="c"># every row, column 1: all the areas</span></pre><div class="output">(3, 2)
+[ 85  60 120]</div></div>
+</section>
+<section id="matmul"><h2><span class="num">5.</span>Matrix multiplication</h2>
+
+<p>To multiply <span class="math">A × B</span>, each result cell is the dot product of a <strong>row of A</strong> with a <strong>column of B</strong>. This only works when the number of <strong>columns of A</strong> equals the number of <strong>rows of B</strong>.</p>
+<figure class="figure"><a href="../static/lessons/linear-algebra.jpg" target="_blank" rel="noopener" title="Open full-size diagram"><img src="../static/lessons/linear-algebra.jpg" alt="Diagram of matrix multiplication: a row of the first matrix and a column of the second combine into one cell of the result" loading="lazy"></a><figcaption>Each result cell = one row of A · one column of B. Shapes: (2×3) × (3×2) → (2×2). <span class="zoom-hint">Tap the diagram to enlarge it.</span></figcaption></figure><div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Worked example</div><div class="worked">
+<span class="math">[[1, 2], [3, 4]] × [[5, 6], [7, 8]]</span><br>
+Top-left: row 1 · column 1 = <span class="math">1×5 + 2×7 = 19</span><br>
+Top-right: row 1 · column 2 = <span class="math">1×6 + 2×8 = 22</span><br>
+Bottom-left: <span class="math">3×5 + 4×7 = 43</span> &nbsp; Bottom-right: <span class="math">3×6 + 4×8 = 50</span><br>
+Result: <span class="math">[[19, 22], [43, 50]]</span></div></div><div class="table-wrap"><table><thead><tr><th>Shape of A</th><th>Shape of B</th><th>A × B</th></tr></thead><tbody><tr><td>(2, 3)</td><td>(3, 4)</td><td>(2, 4) ✓</td></tr><tr><td>(5, 2)</td><td>(2, 1)</td><td>(5, 1) ✓</td></tr><tr><td>(2, 3)</td><td>(2, 3)</td><td>Not allowed: 3 ≠ 2</td></tr></tbody></table></div><div class="callout warn"><strong class="label">Common mistake</strong><p><code>A * B</code> in NumPy multiplies element by element. Matrix multiplication is <code>A @ B</code> or <code>np.dot(A, B)</code>. Also, <span class="math">A × B</span> is usually <em>not</em> equal to <span class="math">B × A</span>.</p></div>
+</section>
+<section id="special"><h2><span class="num">6.</span>Transpose and identity</h2>
+
+<p>The <strong>transpose</strong> <span class="math">Aᵀ</span> swaps rows and columns, so a (2×3) matrix becomes (3×2). The <strong>identity matrix</strong> <span class="math">I</span> has 1s on the diagonal and 0s elsewhere, and <span class="math">A × I = A</span>, just like multiplying a number by 1.</p>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Transpose and identity</div><pre>A = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print(A.T)          <span class="c"># shape (3, 2)</span>
+print(np.eye(2))    <span class="c"># 2×2 identity</span></pre><div class="output">[[1 4]
+ [2 5]
+ [3 6]]
+[[1. 0.]
+ [0. 1.]]</div></div>
+</section>
+<section id="in-ai"><h2><span class="num">7.</span>Where you will see it in AI</h2>
+
+<p>A whole neural network layer is one line of linear algebra: <span class="math">output = W x + b</span>, where <span class="math">x</span> is the input vector, <span class="math">W</span> is the weight matrix and <span class="math">b</span> is the bias vector. A layer with 3 inputs and 4 outputs has a weight matrix of shape (4×3).</p>
+<div class="callout tip"><strong class="label">Exam tip</strong><p>For shape questions, write the shapes side by side and check that the inner numbers match: (4×<strong>3</strong>) × (<strong>3</strong>×1) → (4×1).</p></div>
+<p><strong>Eigenvectors</strong> are special directions that a matrix only stretches or shrinks, without turning. Principal Component Analysis (PCA) uses them to find the directions where data varies most, which is how it reduces the number of features.</p>
+</section>
+<section id="higher-levels"><h2><span class="num">8.</span>Ideas for the higher levels</h2>
+<p>The Apply, Solve and Transfer questions use a few more ideas that build directly on the dot product and matrix multiplication.</p>
+<div class="table-wrap"><table><thead><tr><th>Idea</th><th>What to remember</th><th>Example</th></tr></thead><tbody><tr><td>Length of a vector</td><td>Square the entries, add them, take the square root.</td><td>|[6, 8]| = √(36 + 64) = 10</td></tr><tr><td>Unit vector</td><td>Divide a vector by its length. The result has length 1 and the same direction.</td><td>[6, 8] / 10 = [0.6, 0.8]</td></tr><tr><td>Perpendicular vectors</td><td>Two vectors are at right angles exactly when their dot product is 0.</td><td>[3, 4] · [-4, 3] = -12 + 12 = 0</td></tr><tr><td>Cosine similarity</td><td>Dot product divided by both lengths. It compares direction and ignores size: 1 means the same direction, 0 means unrelated.</td><td>cos = (a · b) / (|a| × |b|)</td></tr><tr><td>A matrix as an action</td><td>A matrix can swap, stretch or rotate a vector. Ask what it <em>does</em>, not only what its numbers are.</td><td>[[0, 1], [1, 0]] turns [x, y] into [y, x]</td></tr><tr><td>Mixing vectors</td><td>Asking 'how much of each vector makes this target?' gives one equation per entry.</td><td>p[1, 1] + q[1, 2] = [5, 7] gives p + q = 5 and p + 2q = 7</td></tr><tr><td>A whole layer in one line</td><td>X @ W + b turns a batch of inputs into a batch of outputs. Broadcasting adds b to every row.</td><td>(64, 10) @ (10, 3) + (3,) gives (64, 3)</td></tr></tbody></table></div>
+<div class="callout key"><strong class="label">Key idea</strong>Whenever a real situation involves 'multiply matching things and add them up' (prices and quantities, weights and inputs, ratings and tastes), it is a dot product.</div>
+</section>
+            <section class="recap" id="recap"><h2>Quick recap</h2><ul><li>A vector is an ordered list of numbers; a matrix is a grid with shape rows × columns.</li><li>Dot product: multiply matching elements and add, giving one number.</li><li>(m×n) × (n×p) → (m×p). The inner sizes must match.</li><li>In NumPy, <code>@</code> is matrix multiplication and <code>*</code> is element-wise.</li><li>A neural network layer computes <span class="math">Wx + b</span>.</li></ul></section>
+<section class="pylabs" id="python-lab"><h2>Python lab: simulate and practise</h2>
+<p class="pylab-intro">These boxes run real Python inside your browser, on your own device. Nothing needs installing. Press <strong>Run</strong> to start; the first run takes a few seconds while Python loads. Change any of the code and run it again: you cannot break anything, and <strong>Reset</strong> brings the original back. Start with the simulation, then climb the three exercises. <strong>Check answer</strong> tests your code and gives a hint if it is not right yet.</p>
+
+<div class="pylab sim" id="lab-sim" data-packages="numpy">
+<h3><span class="lv-tag">Simulation</span>A matrix moves every point</h3>
+<div class="pylab-task"><p>The matrix <code>M</code> rotates the flag by the angle and stretches it by the stretch factor. Move the sliders, then press Run.</p><ul><li>What does <code>M</code> look like at 90 degrees? At 180?</li><li>Set the stretch to 2. How many times bigger is the area of the flag?</li></ul></div>
+<div class="pylab-params"><label>Rotation angle (degrees) <output>30</output><input type="range" data-name="angle" min="0" max="360" step="5" value="30" data-default="30"></label><label>Stretch factor <output>1</output><input type="range" data-name="stretch" min="0.2" max="2" step="0.1" value="1" data-default="1"></label></div>
+<div class="pylab-bar"><button type="button" class="pylab-run primary">Run</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<p class="pylab-codecap">The code behind the simulation. Change it and press Run to see what happens.</p>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: A matrix moves every point" rows="19"># angle and stretch come from the sliders above.
+import numpy as np
+
+t = np.radians(angle)
+M = stretch * np.array([[np.cos(t), -np.sin(t)],
+                        [np.sin(t),  np.cos(t)]])
+
+# The corners of an L-shaped flag, one point per row.
+shape = np.array([[0, 0], [2, 0], [2, 1], [1, 1], [1, 3], [0, 3], [0, 0]])
+moved = shape @ M.T          # apply the matrix to every point at once
+
+plot(shape[:, 0], shape[:, 1], label=&#x27;before&#x27;)
+plot(moved[:, 0], moved[:, 1], label=&#x27;after M&#x27;)
+axes(title=&#x27;A matrix moves every point&#x27;, equal=True)
+
+print(&#x27;M =&#x27;)
+print(np.round(M, 2))
+print(&#x27;The point [2, 0] moves to&#x27;, np.round(M @ np.array([2, 0]), 2))</textarea>
+</div>
+<div class="pylab lv2" id="lab-ex-1" data-packages="numpy">
+<h3><span class="lv-tag">Level 2 &middot; Apply</span>Dot product and length</h3>
+<div class="pylab-task"><p>Replace each <code>None</code> with a calculation. Do not type the answers in directly.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Dot product and length" rows="10">import numpy as np
+
+a = np.array([3, 4])
+b = np.array([4, 3])
+
+dot = None         # the dot product of a and b
+length_a = None    # the length of a
+
+print(dot, length_a)</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import numpy as np
+
+a = np.array([3, 4])
+b = np.array([4, 3])
+
+dot = a @ b                  <span class="c"># 3*4 + 4*3 = 24</span>
+length_a = np.sqrt(a @ a)    <span class="c"># sqrt(9 + 16) = 5</span>
+
+print(dot, length_a)</pre></details>
+<script type="text/x-python" class="pylab-check">
+assert dot is not None and length_a is not None, 'Replace each None with a calculation.'
+assert abs(float(dot) - 24) < 1e-9, 'The dot product multiplies matching entries and adds them: 3*4 + 4*3. In NumPy that is a @ b.'
+assert abs(float(length_a) - 5) < 1e-9, 'The length is the square root of 3**2 + 4**2. Try np.sqrt(a @ a).'
+</script>
+</div>
+<div class="pylab lv3" id="lab-ex-2" data-packages="numpy">
+<h3><span class="lv-tag">Level 3 &middot; Solve</span>Write cosine similarity</h3>
+<div class="pylab-task"><p>Complete the function so that it works for vectors of any length. The check tries it on several pairs, including vectors that point in opposite directions.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Write cosine similarity" rows="9">import numpy as np
+
+def cosine(u, v):
+    &quot;&quot;&quot;Return the cosine similarity of two vectors.&quot;&quot;&quot;
+    return 0   # replace this line
+
+print(cosine(np.array([3, 4]), np.array([4, 3])))    # should print 0.96
+print(cosine(np.array([1, 0]), np.array([0, 5])))    # should print 0.0</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import numpy as np
+
+def cosine(u, v):
+    """Return the cosine similarity of two vectors."""
+    return (u @ v) / (np.sqrt(u @ u) * np.sqrt(v @ v))
+
+print(cosine(np.array([3, 4]), np.array([4, 3])))
+print(cosine(np.array([1, 0]), np.array([0, 5])))</pre></details>
+<script type="text/x-python" class="pylab-check">
+import numpy as _np
+def _t(u, v, want, why):
+    got = float(cosine(_np.array(u), _np.array(v)))
+    assert abs(got - want) < 1e-6, why + ' cosine(%s, %s) gave %.4f, but it should be %.4f.' % (u, v, got, want)
+_t([3, 4], [4, 3], 0.96, 'Divide the dot product by both lengths.')
+_t([1, 0], [0, 5], 0.0, 'Perpendicular vectors have similarity 0.')
+_t([1, 2, 2], [2, 4, 4], 1.0, 'Vectors in the same direction have similarity 1, whatever their lengths.')
+_t([1, 1], [-1, -1], -1.0, 'Opposite vectors have similarity -1.')
+</script>
+</div>
+<div class="pylab lv4" id="lab-ex-3" data-packages="numpy">
+<h3><span class="lv-tag">Level 4 &middot; Transfer</span>Who shares your taste in films?</h3>
+<div class="pylab-task"><p>A streaming service stores each person's ratings as a vector. Use cosine similarity to find the person whose ratings point in the direction closest to yours. This is the idea behind many recommender systems.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Who shares your taste in films?" rows="16">import numpy as np
+
+# Each row is one person&#x27;s ratings of the same five films (1 to 5).
+names = [&#x27;Aisha&#x27;, &#x27;Ben&#x27;, &#x27;Chen&#x27;, &#x27;Devi&#x27;]
+ratings = np.array([
+    [5, 4, 1, 1, 2],
+    [1, 2, 5, 4, 5],
+    [4, 5, 1, 2, 1],
+    [3, 3, 3, 3, 3],
+])
+you = np.array([5, 5, 1, 2, 1])
+
+best = None    # work out the name of the person most similar to you
+
+print(best)</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import numpy as np
+
+names = ['Aisha', 'Ben', 'Chen', 'Devi']
+ratings = np.array([
+    [5, 4, 1, 1, 2],
+    [1, 2, 5, 4, 5],
+    [4, 5, 1, 2, 1],
+    [3, 3, 3, 3, 3],
+])
+you = np.array([5, 5, 1, 2, 1])
+
+lengths = np.sqrt((ratings ** 2).sum(axis=1))          <span class="c"># one length per person</span>
+sims = (ratings @ you) / (lengths * np.sqrt(you @ you))
+print(np.round(sims, 3))
+best = names[int(np.argmax(sims))]
+
+print(best)</pre></details>
+<script type="text/x-python" class="pylab-check">
+assert best is not None, 'Set best to the name of the most similar person.'
+assert best == 'Chen', 'Compute the cosine similarity between you and each row, then take the largest. np.argmax gives its position. You answered %r.' % (best,)
+</script>
+</div>
+<p class="pylab-hint">Drawing helpers on this page: <code>plot(x, y, label)</code>, <code>scatter(x, y, label)</code>, <code>bars(labels, values, title)</code>, <code>show_grid(rows, title)</code> and <code>axes(xlabel, ylabel, title)</code>. They are provided by this site and are not part of Python.</p>
+</section>
+<section class="levelup" id="level-up"><h2>Level up: Apply, Solve, Transfer</h2>
+<p class="levelup-intro">The sections above are <strong>Level 1: Learn</strong>. These three problems climb the next levels: <strong>apply</strong> an idea to real numbers, <strong>solve</strong> a problem by reasoning from first principles, then <strong>transfer</strong> the idea to a new situation. Try each one on paper before you open its solution.</p>
+<div class="challenge lv2"><h3><span class="lv-tag">Level 2 &middot; Apply</span>Grade a whole class with one multiplication</h3>
+<p>Three students have (test, project) marks stored as the rows of X = [[80, 60], [50, 90], [70, 70]]. The final grade uses weights w = [0.6, 0.4]. Work out X @ w by hand.</p>
+<details><summary>Show worked solution</summary><div class="solution"><p>Each row of X is dotted with w:</p><ul><li>0.6 × 80 + 0.4 × 60 = 48 + 24 = <strong>72</strong></li><li>0.6 × 50 + 0.4 × 90 = 30 + 36 = <strong>66</strong></li><li>0.6 × 70 + 0.4 × 70 = 42 + 28 = <strong>70</strong></li></ul><p>Shapes: (3, 2) @ (2,) gives (3,), one grade per student. This is exactly what a single neuron does to a batch of inputs.</p></div></details></div>
+<div class="challenge lv3"><h3><span class="lv-tag">Level 3 &middot; Solve</span>Repair a network whose shapes do not fit</h3>
+<p>A network takes an input x with 4 numbers. Its first layer has W1 of shape (3, 4). A student gives the second layer W2 the shape (3, 2), and <code>W2 @ (W1 @ x)</code> crashes. Without running any code, work out why, fix it so that the network gives 2 outputs, and count the weights.</p>
+<details><summary>Show worked solution</summary><div class="solution"><ol><li><strong>Follow the shapes.</strong> W1 @ x is (3, 4) @ (4,), which gives a vector of 3 numbers.</li><li><strong>Check the rule.</strong> A matrix can only multiply a vector whose length equals the matrix's number of columns. W2 has 2 columns but is given 3 numbers, so it fails.</li><li><strong>Fix it.</strong> To turn 3 numbers into 2 outputs, W2 needs 2 rows and 3 columns: shape (2, 3). The student wrote the shape backwards.</li><li><strong>Count.</strong> W1 has 3 × 4 = 12 weights and W2 has 2 × 3 = 6, so 18 in total.</li></ol><p>The habit to keep: write the shape beside every line. Most deep learning bugs are shape bugs.</p></div></details></div>
+<div class="challenge lv4"><h3><span class="lv-tag">Level 4 &middot; Transfer</span>When the dot product picks the wrong match</h3>
+<p>A recommender compares a user's taste vector t = [1, 2, 2] with three items: a = [2, 4, 4], c = [2, 2, 1] and d = [10, 0, 10]. Rank the items by dot product, then by cosine similarity. Why do the rankings differ, and which should a recommender trust?</p>
+<details><summary>Show worked solution</summary><div class="solution"><p><strong>Dot products:</strong> t · a = 2 + 8 + 8 = 18, t · c = 2 + 4 + 2 = 8, t · d = 10 + 0 + 20 = 30. So d wins.</p><p><strong>Lengths:</strong> |t| = 3, |a| = 6, |c| = 3, |d| = √200 ≈ 14.1.</p><p><strong>Cosine similarity</strong> (dot product divided by both lengths): a = 18 / (3 × 6) = 1.00, c = 8 / 9 ≈ 0.89, d = 30 / (3 × 14.1) ≈ 0.71. So a wins and d comes last.</p><p>Item a points in exactly the same direction as t; it is simply twice as long. Item d only wins on dot product because its numbers are big. In real systems a long vector can come from a long document or a very active user, not from a better match, so comparing <em>direction</em> with cosine similarity is usually the fairer test.</p></div></details></div>
+</section>
+        </article>
+
+        <div class="quiz-cta">
+            <a href="linear-algebra-mcq.html" class="quiz-btn">
+                <i class="fas fa-clipboard-check"></i> Take Practice Quiz
+            </a>
+        </div>
+        <!--nav:pager--><nav class="pager" aria-label="Continue"><a class="pg prev" href="../index.html"><small><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to</small><strong>Home page</strong></a><a class="pg up" href="../index.html#area-mathematics"><small><i class="fas fa-arrow-up" aria-hidden="true"></i> Up to</small><strong>Mathematics topics</strong></a><a class="pg next" href="../mathematics/calculus.html"><small>Next topic <i class="fas fa-arrow-right" aria-hidden="true"></i></small><strong>Calculus</strong></a></nav><!--/nav:pager-->
+    </div>
+<footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p></footer>
+<script src="../static/pyhighlight.js?v=1" defer></script>
+<script src="../static/pylab.js?v=3" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"aaf42988dfbe4a7db5f2a587be5d8792","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="../static/nav.js?v=1" defer></script>
+</body>
+</html>

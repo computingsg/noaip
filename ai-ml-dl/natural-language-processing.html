@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natural Language Processing - NOAI 2027 Prelim Prep</title>
+    <meta name="description" content="Turning human language into numbers a model can learn from: a short study guide with worked examples, for NOAI 2027 preparation.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="../static/mark.png">
+    <link rel="stylesheet" href="../static/site.css?v=12">
+</head>
+<body class="area-ai-ml-dl">
+    <header class="sitebar"><div class="sitebar-inner">
+        <a class="brand" href="../index.html" title="Home"><img src="../static/mark.png" alt=""><span>SG NOAI Prep<small>a ComputingSG community project</small></span></a>
+        <span class="sitebar-tag">Free practice for SG NOAI 2027 &middot; supporting Singapore as host of IOAI 2027</span>
+        <nav class="sitenav" aria-label="Main">
+            <details class="sitenav-topics" data-here="1">
+                <summary><i class="fas fa-book-open" aria-hidden="true"></i><span>Topics</span><i class="fas fa-chevron-down tm-caret" aria-hidden="true"></i></summary>
+                <div class="topics-menu"><div class="tm-col tm-mathematics"><h3><a href="../index.html#area-mathematics"><i class="fas fa-square-root-variable" aria-hidden="true"></i>Mathematics</a></h3><ul><li><a href="../mathematics/linear-algebra.html">Linear Algebra</a><a class="tm-quiz" href="../mathematics/linear-algebra-mcq.html" aria-label="Linear Algebra practice quiz">Quiz</a></li><li><a href="../mathematics/calculus.html">Calculus</a><a class="tm-quiz" href="../mathematics/calculus-mcq.html" aria-label="Calculus practice quiz">Quiz</a></li><li><a href="../mathematics/probability.html">Probability</a><a class="tm-quiz" href="../mathematics/probability-mcq.html" aria-label="Probability practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-programming"><h3><a href="../index.html#area-programming"><i class="fas fa-code" aria-hidden="true"></i>Computing</a></h3><ul><li><a href="../programming/python.html">Python</a><a class="tm-quiz" href="../programming/python-mcq.html" aria-label="Python practice quiz">Quiz</a></li><li><a href="../programming/numpy.html">NumPy</a><a class="tm-quiz" href="../programming/numpy-mcq.html" aria-label="NumPy practice quiz">Quiz</a></li><li><a href="../programming/pandas.html">Pandas</a><a class="tm-quiz" href="../programming/pandas-mcq.html" aria-label="Pandas practice quiz">Quiz</a></li><li><a href="../programming/pytorch.html">PyTorch</a><a class="tm-quiz" href="../programming/pytorch-mcq.html" aria-label="PyTorch practice quiz">Quiz</a></li><li><a href="../programming/debugging.html">Debugging</a><a class="tm-quiz" href="../programming/debugging-mcq.html" aria-label="Debugging practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-ai-ml-dl"><h3><a href="../index.html#area-ai-ml-dl"><i class="fas fa-brain" aria-hidden="true"></i>AI-ML-DL</a></h3><ul><li><a href="../ai-ml-dl/classical-ml.html">Classical ML</a><a class="tm-quiz" href="../ai-ml-dl/classical-ml-mcq.html" aria-label="Classical ML practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/neural-networks.html">Neural Networks</a><a class="tm-quiz" href="../ai-ml-dl/neural-networks-mcq.html" aria-label="Neural Networks practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/computer-vision.html">Computer Vision</a><a class="tm-quiz" href="../ai-ml-dl/computer-vision-mcq.html" aria-label="Computer Vision practice quiz">Quiz</a></li><li class="here"><a href="../ai-ml-dl/natural-language-processing.html" aria-current="page">Natural Language Processing</a><a class="tm-quiz" href="../ai-ml-dl/natural-language-processing-mcq.html" aria-label="Natural Language Processing practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/generative-ai.html">Generative AI</a><a class="tm-quiz" href="../ai-ml-dl/generative-ai-mcq.html" aria-label="Generative AI practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-problem-solving"><h3><a href="../index.html#area-problem-solving"><i class="fas fa-puzzle-piece" aria-hidden="true"></i>Problem Solving</a></h3><ul><li><a href="../problem-solving/algorithm-design.html">Algorithm Design</a><a class="tm-quiz" href="../problem-solving/algorithm-design-mcq.html" aria-label="Algorithm Design practice quiz">Quiz</a></li><li><a href="../problem-solving/optimisation.html">Optimisation</a><a class="tm-quiz" href="../problem-solving/optimisation-mcq.html" aria-label="Optimisation practice quiz">Quiz</a></li><li><a href="../problem-solving/system-design.html">System Design</a><a class="tm-quiz" href="../problem-solving/system-design-mcq.html" aria-label="System Design practice quiz">Quiz</a></li></ul></div><a class="tm-all" href="../index.html#topics">See all 16 topics on the home page <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+            </details>
+        </nav>
+    </div></header>
+    <nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i>Home</a></li><li><a href="../index.html#area-ai-ml-dl">AI-ML-DL</a></li><li aria-current="page"><span>Natural Language Processing</span></li></ol></nav>
+    <div class="container">
+        <!--nav:tabs--><div class="topic-nav"><div class="topic-tabs" role="navigation" aria-label="Natural Language Processing"><a href="natural-language-processing.html" class="on" aria-current="page"><i class="fas fa-book-open" aria-hidden="true"></i>Study guide</a><a href="natural-language-processing-mcq.html"><i class="fas fa-clipboard-check" aria-hidden="true"></i>Practice quiz</a></div><span class="topic-pos">Topic 12 of 16</span></div><!--/nav:tabs-->
+
+        <div class="header">
+            <h1><i class="fas fa-language"></i>Natural Language Processing</h1>
+            <p>Turning human language into numbers a model can learn from</p>
+            <div class="lesson-meta"><span><i class="fas fa-clock"></i>12 min read</span><span><i class="fas fa-layer-group"></i>7 short sections</span><span><i class="fas fa-play"></i>Python lab you can run</span><span><i class="fas fa-stairs"></i>3 level-up problems</span><span><i class="fas fa-clipboard-check"></i>31-question quiz in 4 levels</span></div>
+        </div>
+
+        <nav class="toc"><h2>On this page</h2><ol><li><a href="#pipeline">The NLP pipeline</a></li><li><a href="#preprocess">Cleaning and tokenising text</a></li><li><a href="#bow">Bag of words and TF-IDF</a></li><li><a href="#embeddings">Word embeddings</a></li><li><a href="#models">Sequence models and transformers</a></li><li><a href="#tasks">Common NLP tasks</a></li><li><a href="#higher-levels">Ideas for the higher levels</a></li><li><a href="#recap">Quick recap</a></li><li><a href="#python-lab">Python lab: simulate and practise</a></li><li><a href="#level-up">Level up: Apply, Solve, Transfer</a></li></ol></nav>
+
+        <article class="lesson">
+<section id="pipeline"><h2><span class="num">1.</span>The NLP pipeline</h2>
+
+<p>Models only understand numbers, so text goes through a pipeline: split it into <strong>tokens</strong>, turn each token into a <strong>vector</strong>, then feed the vectors to a model.</p>
+<figure class="figure"><a href="../static/lessons/natural-language-processing.jpg" target="_blank" rel="noopener" title="Open full-size diagram"><img src="../static/lessons/natural-language-processing.jpg" alt="A sentence split into tokens, tokens turned into number vectors, vectors fed to a model that outputs Positive" loading="lazy"></a><figcaption>Text → tokens → vectors → model → prediction. <span class="zoom-hint">Tap the diagram to enlarge it.</span></figcaption></figure>
+</section>
+<section id="preprocess"><h2><span class="num">2.</span>Cleaning and tokenising text</h2>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Basic preprocessing</div><pre>text = "The movies were GREAT, really great!"
+tokens = text.lower().replace(",", "").replace("!", "").split()
+print(tokens)
+stop = {"the", "were", "really"}
+print([t for t in tokens if t not in stop])</pre><div class="output">['the', 'movies', 'were', 'great', 'really', 'great']
+['movies', 'great', 'great']</div></div><div class="table-wrap"><table><thead><tr><th>Step</th><th>What it does</th><th>Example</th></tr></thead><tbody><tr><td>Tokenisation</td><td>Splits text into units</td><td>“I love AI” → [I, love, AI]</td></tr><tr><td>Lowercasing</td><td>Treats “Great” and “great” as the same</td><td></td></tr><tr><td>Stop-word removal</td><td>Drops very common words</td><td>the, is, a</td></tr><tr><td>Stemming</td><td>Chops word endings by rule</td><td>studies → studi</td></tr><tr><td>Lemmatisation</td><td>Reduces to the dictionary form</td><td>studies → study, better → good</td></tr></tbody></table></div><div class="callout tip"><strong class="label">Exam tip</strong><p>Modern models use <strong>subword tokens</strong>, so a rare word such as “unhappiness” becomes pieces like “un”, “happi”, “ness”.</p></div>
+</section>
+<section id="bow"><h2><span class="num">3.</span>Bag of words and TF-IDF</h2>
+
+<p>The simplest way to turn a document into a vector is to count each word. <strong>Bag of words</strong> ignores word order.</p>
+<div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Bag of words</div><div class="worked">
+Vocabulary: [AI, fun, is, hard]<br>
+“AI is fun” → <span class="math">[1, 1, 1, 0]</span> &nbsp; “AI is hard, AI is fun” → <span class="math">[2, 1, 2, 1]</span></div></div>
+<p><strong>TF-IDF</strong> improves on this by giving less weight to words that appear in almost every document (like “is”) and more to words that are distinctive.</p>
+</section>
+<section id="embeddings"><h2><span class="num">4.</span>Word embeddings</h2>
+
+<p>An <strong>embedding</strong> represents each word as a dense vector of, say, 300 numbers, learned so that words used in similar contexts get similar vectors. Similarity is measured with <strong>cosine similarity</strong>.</p>
+<div class="callout key"><strong class="label">Key idea</strong><p>Embeddings capture meaning as directions: <span class="math">king − man + woman ≈ queen</span>. Bag of words cannot do this, because every word is just a separate count.</p></div><div class="example"><div class="example-title"><i class="fas fa-code"></i>Cosine similarity</div><pre>import numpy as np
+def cosine(a, b):
+    return a @ b / (np.linalg.norm(a) * np.linalg.norm(b))
+cat, dog, car = np.array([0.9, 0.8, 0.1]), np.array([0.8, 0.9, 0.2]), np.array([0.1, 0.2, 0.9])
+print(round(cosine(cat, dog), 2), round(cosine(cat, car), 2))</pre><div class="output">0.99 0.3</div></div>
+</section>
+<section id="models"><h2><span class="num">5.</span>Sequence models and transformers</h2>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Idea</th><th>Weakness</th></tr></thead><tbody><tr><td>RNN</td><td>Reads tokens one by one, carrying a memory forward</td><td>Forgets early words in long text; slow to train</td></tr><tr><td>LSTM / GRU</td><td>Adds gates that decide what to keep or forget</td><td>Still processes one token at a time</td></tr><tr><td>Transformer</td><td>Uses <strong>attention</strong> so every token can look at every other token at once</td><td>Cost grows with the square of the text length</td></tr></tbody></table></div><div class="callout key"><strong class="label">Key idea</strong><p><strong>Attention</strong> lets the model decide which other words matter for each word. In “The animal didn't cross the road because <em>it</em> was tired”, attention links “it” to “animal”.</p></div>
+</section>
+<section id="tasks"><h2><span class="num">6.</span>Common NLP tasks</h2>
+<div class="table-wrap"><table><thead><tr><th>Task</th><th>Example</th></tr></thead><tbody><tr><td>Sentiment analysis</td><td>“This film was brilliant” → positive</td></tr><tr><td>Named entity recognition</td><td>“Mei flew to Tokyo” → Mei = person, Tokyo = place</td></tr><tr><td>Machine translation</td><td>English → Malay</td></tr><tr><td>Text summarisation</td><td>A long article → three sentences</td></tr><tr><td>Question answering</td><td>Find the answer to a question in a passage</td></tr></tbody></table></div>
+</section>
+<section id="higher-levels"><h2><span class="num">7.</span>Ideas for the higher levels</h2>
+<p>These extra ideas link the pipeline above to the kinds of problem the higher levels set.</p>
+<div class="table-wrap"><table><thead><tr><th>Idea</th><th>What to remember</th><th>Example</th></tr></thead><tbody><tr><td>Stop words</td><td>Very common words such as 'the' and 'and' are often removed. Be careful: 'not' is on many stop-word lists, and it changes the meaning.</td><td>'not good' must not become 'good'</td></tr><tr><td>Bigrams and n-grams</td><td>Pairs (or longer runs) of neighbouring words keep a little word order. n words give n - 1 bigrams.</td><td>'not good' as one feature</td></tr><tr><td>One-hot vectors</td><td>One position per vocabulary word, with a single 1. Any two different words have dot product 0, so no word looks similar to any other.</td><td>10,000 words give vectors of length 10,000</td></tr><tr><td>Embeddings</td><td>Short dense vectors in which similar meanings lie close together, so meaning can be compared with cosine similarity.</td><td>king - man + woman ≈ queen</td></tr><tr><td>Multilingual embeddings</td><td>Trained so that the same meaning in different languages lands in nearly the same place.</td><td>'kereta' and 'car'</td></tr><tr><td>Attention</td><td>Lets the model use the other words in a sentence to work out what each word means there.</td><td>What 'it' refers to</td></tr><tr><td>Spot the task</td><td>One label per text is classification. Finding names, places and IDs is named entity recognition.</td><td>Routing messages; hiding patient names</td></tr><tr><td>Fair testing</td><td>Text from the same source in both training and test sets inflates the score. Split by document or source.</td><td>Sentences from the same article</td></tr><tr><td>Unknown and padding tokens</td><td>A word outside the vocabulary becomes a special unknown token. Shorter sentences in a batch are filled with padding tokens that the model ignores.</td><td>'i like maths' becomes [1, 2, 0]</td></tr><tr><td>Words are not the whole meaning</td><td>Sarcasm and negation depend on how words combine, which word counts cannot see.</td><td>'Great, another delay.'</td></tr></tbody></table></div>
+</section>
+            <section class="recap" id="recap"><h2>Quick recap</h2><ul><li>Text → tokens → vectors → model.</li><li>Stemming chops endings; lemmatisation finds the dictionary form.</li><li>Bag of words counts words and ignores order; TF-IDF down-weights common words.</li><li>Embeddings place similar words close together; compare them with cosine similarity.</li><li>Transformers use attention to relate every token to every other token.</li></ul></section>
+<section class="pylabs" id="python-lab"><h2>Python lab: simulate and practise</h2>
+<p class="pylab-intro">These boxes run real Python inside your browser, on your own device. Nothing needs installing. Press <strong>Run</strong> to start; the first run takes a few seconds while Python loads. Change any of the code and run it again: you cannot break anything, and <strong>Reset</strong> brings the original back. Start with the simulation, then climb the three exercises. <strong>Check answer</strong> tests your code and gives a hint if it is not right yet.</p>
+
+<div class="pylab sim" id="lab-sim" data-packages="">
+<h3><span class="lv-tag">Simulation</span>A tiny language model</h3>
+<div class="pylab-task"><p>This model has read six short sentences. To write, it looks at the last <code>n</code> words and picks a next word that followed them in its data. Large language models do the same job with far more data and context.</p><ul><li>Compare the text with 1 word of context and with 3. Which reads better, and why?</li><li>With 3 words of context, how often does it copy a training sentence exactly?</li></ul></div>
+<div class="pylab-params"><label>Words of context <output>1</output><input type="range" data-name="n" min="1" max="3" step="1" value="1" data-default="1"></label><label>Random seed <output>0</output><input type="range" data-name="seed" min="0" max="20" step="1" value="0" data-default="0"></label><label>Words to write <output>20</output><input type="range" data-name="length" min="5" max="40" step="1" value="20" data-default="20"></label></div>
+<div class="pylab-bar"><button type="button" class="pylab-run primary">Run</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<p class="pylab-codecap">The code behind the simulation. Change it and press Run to see what happens.</p>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: A tiny language model" rows="30"># n, seed and length come from the sliders above.
+import random
+
+text = (&#x27;the cat sat on the mat . the dog sat on the log . the cat saw the dog . &#x27;
+        &#x27;the dog saw the cat on the mat . the cat ran to the log . the dog ran to the mat .&#x27;)
+words = text.split()
+n = int(n)
+
+# For every run of n words, remember which words came next.
+follows = {}
+for i in range(len(words) - n):
+    context = tuple(words[i:i + n])
+    follows.setdefault(context, []).append(words[i + n])
+
+random.seed(int(seed))
+out = list(words[:n])                              # start with the first n words
+for _ in range(int(length)):
+    context = tuple(out[-n:])
+    if context not in follows:
+        break
+    out.append(random.choice(follows[context]))    # pick a next word seen in the data
+
+print(&#x27; &#x27;.join(out))
+print()
+
+start = tuple(words[:n])
+options = sorted(set(follows[start]))
+bars(options, [follows[start].count(w) for w in options], &#x27;Words seen after &quot;&#x27; + &#x27; &#x27;.join(start) + &#x27;&quot;&#x27;)
+print(&#x27;Different contexts learnt:&#x27;, len(follows))</textarea>
+</div>
+<div class="pylab lv2" id="lab-ex-1" data-packages="">
+<h3><span class="lv-tag">Level 2 &middot; Apply</span>Tokenise a sentence</h3>
+<div class="pylab-task"><p>Write the first step of every NLP pipeline: lower-case the text, remove the punctuation and split it into words.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Tokenise a sentence" rows="6">def tokenise(text):
+    &quot;&quot;&quot;Lower-case the text, remove punctuation and return the list of words.&quot;&quot;&quot;
+    return []   # replace this line
+
+print(tokenise(&#x27;Great, another delay!&#x27;))    # [&#x27;great&#x27;, &#x27;another&#x27;, &#x27;delay&#x27;]</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">def tokenise(text):
+    cleaned = ''
+    for ch in text.lower():
+        cleaned += ch if ch.isalnum() or ch.isspace() else ' '
+    return cleaned.split()
+
+print(tokenise('Great, another delay!'))</pre></details>
+<script type="text/x-python" class="pylab-check">
+def _t(s, want):
+    got = tokenise(s)
+    assert got == want, 'tokenise(%r) should be %s, but you returned %s. Replace every character that is not a letter, digit or space with a space, then split.' % (s, want, got)
+_t('Great, another delay!', ['great', 'another', 'delay'])
+_t('Hello, World!', ['hello', 'world'])
+_t('AI is fun. AI is hard?', ['ai', 'is', 'fun', 'ai', 'is', 'hard'])
+_t('', [])
+</script>
+</div>
+<div class="pylab lv3" id="lab-ex-2" data-packages="">
+<h3><span class="lv-tag">Level 3 &middot; Solve</span>Bag of words</h3>
+<div class="pylab-task"><p>Turn a list of tokens into a vector of counts, one position for each word in the vocabulary. Words outside the vocabulary are ignored.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Bag of words" rows="8">vocab = [&#x27;ai&#x27;, &#x27;is&#x27;, &#x27;fun&#x27;, &#x27;hard&#x27;, &#x27;not&#x27;]
+
+def bag_of_words(tokens):
+    &quot;&quot;&quot;Return a list with one count for each word in vocab, in the same order.&quot;&quot;&quot;
+    return []   # replace this line
+
+print(bag_of_words([&#x27;ai&#x27;, &#x27;is&#x27;, &#x27;fun&#x27;, &#x27;fun&#x27;, &#x27;today&#x27;]))    # [1, 1, 2, 0, 0]</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">vocab = ['ai', 'is', 'fun', 'hard', 'not']
+
+def bag_of_words(tokens):
+    return [tokens.count(word) for word in vocab]
+
+print(bag_of_words(['ai', 'is', 'fun', 'fun', 'today']))</pre></details>
+<script type="text/x-python" class="pylab-check">
+def _t(tokens, want):
+    got = list(bag_of_words(tokens))
+    assert got == want, 'bag_of_words(%s) should be %s, but you returned %s. Count how often each vocabulary word appears in the tokens.' % (tokens, want, got)
+_t(['ai', 'is', 'fun', 'fun', 'today'], [1, 1, 2, 0, 0])
+_t(['ai', 'is', 'not', 'hard'], [1, 1, 0, 1, 1])
+_t([], [0, 0, 0, 0, 0])
+</script>
+</div>
+<div class="pylab lv4" id="lab-ex-3" data-packages="">
+<h3><span class="lv-tag">Level 4 &middot; Transfer</span>A tiny search engine</h3>
+<div class="pylab-task"><p>Search engines turn the query and every document into vectors and return the closest match. The helper functions are written for you. Complete <code>search</code>.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: A tiny search engine" rows="25">import math
+
+docs = [
+    &#x27;how to train a neural network&#x27;,
+    &#x27;best chicken rice in singapore&#x27;,
+    &#x27;train times from jurong to changi&#x27;,
+    &#x27;neural network training tips and tricks&#x27;,
+]
+
+def vector(text, vocab):
+    words = text.lower().split()
+    return [words.count(w) for w in vocab]
+
+def cosine(u, v):
+    dot = sum(a * b for a, b in zip(u, v))
+    lu = math.sqrt(sum(a * a for a in u))
+    lv = math.sqrt(sum(b * b for b in v))
+    return dot / (lu * lv) if lu and lv else 0.0
+
+def search(query):
+    &quot;&quot;&quot;Return the position in docs of the document most similar to the query.&quot;&quot;&quot;
+    return 0   # replace this line
+
+print(docs[search(&#x27;neural network tips&#x27;)])</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import math
+
+docs = [
+    'how to train a neural network',
+    'best chicken rice in singapore',
+    'train times from jurong to changi',
+    'neural network training tips and tricks',
+]
+
+def vector(text, vocab):
+    words = text.lower().split()
+    return [words.count(w) for w in vocab]
+
+def cosine(u, v):
+    dot = sum(a * b for a, b in zip(u, v))
+    lu = math.sqrt(sum(a * a for a in u))
+    lv = math.sqrt(sum(b * b for b in v))
+    return dot / (lu * lv) if lu and lv else 0.0
+
+def search(query):
+    vocab = sorted(set(' '.join(docs + [query]).lower().split()))
+    q = vector(query, vocab)
+    scores = [cosine(q, vector(d, vocab)) for d in docs]
+    return scores.index(max(scores))
+
+print(docs[search('neural network tips')])</pre></details>
+<script type="text/x-python" class="pylab-check">
+def _t(q, want):
+    got = search(q)
+    assert got == want, 'search(%r) should return %d (%r), but you returned %r. Build a vocabulary from all the words, turn the query and each document into vectors, and take the highest cosine.' % (q, want, docs[want], got)
+_t('neural network tips', 3)
+_t('train from changi', 2)
+_t('chicken rice', 1)
+</script>
+</div>
+<p class="pylab-hint">Drawing helpers on this page: <code>plot(x, y, label)</code>, <code>scatter(x, y, label)</code>, <code>bars(labels, values, title)</code>, <code>show_grid(rows, title)</code> and <code>axes(xlabel, ylabel, title)</code>. They are provided by this site and are not part of Python.</p>
+</section>
+<section class="levelup" id="level-up"><h2>Level up: Apply, Solve, Transfer</h2>
+<p class="levelup-intro">The sections above are <strong>Level 1: Learn</strong>. These three problems climb the next levels: <strong>apply</strong> an idea to real numbers, <strong>solve</strong> a problem by reasoning from first principles, then <strong>transfer</strong> the idea to a new situation. Try each one on paper before you open its solution.</p>
+<div class="challenge lv2"><h3><span class="lv-tag">Level 2 &middot; Apply</span>Compute TF-IDF by hand</h3>
+<p>Three tiny documents: D1 = 'cat sat', D2 = 'cat ran', D3 = 'dog ran fast'. Using tf = count ÷ words in the document, and idf = log₁₀(number of documents ÷ documents containing the word), find the TF-IDF of 'cat' and of 'sat' in D1. (log₁₀ 1.5 ≈ 0.18, log₁₀ 3 ≈ 0.48)</p>
+<details><summary>Show worked solution</summary><div class="solution"><ul><li><strong>'cat' in D1:</strong> tf = 1 / 2 = 0.5. It appears in 2 of 3 documents, so idf = log₁₀(1.5) ≈ 0.18. TF-IDF ≈ <strong>0.09</strong>.</li><li><strong>'sat' in D1:</strong> tf = 0.5. It appears in 1 of 3 documents, so idf = log₁₀(3) ≈ 0.48. TF-IDF ≈ <strong>0.24</strong>.</li></ul><p>Both words appear once in D1, yet 'sat' scores nearly three times higher, because it is what makes D1 different from the other documents. That is the whole idea of TF-IDF: common words are quiet and distinctive words are loud.</p></div></details></div>
+<div class="challenge lv3"><h3><span class="lv-tag">Level 3 &middot; Solve</span>Why is splitting on spaces not enough?</h3>
+<p><code>"Hello, world! Don't stop.".split()</code> gives <code>['Hello,', 'world!', "Don't", 'stop.']</code>. List the problems this would cause for a model, propose fixes, and say what each fix costs.</p>
+<details><summary>Show worked solution</summary><div class="solution"><ul><li><strong>Problem:</strong> 'world!' and 'world' become different tokens, and so do 'Hello,' and 'hello'. The vocabulary fills up with near-duplicates and each one is seen too rarely to learn well.</li><li><strong>Fix 1: lowercase everything.</strong> Cost: 'US' (the country) and 'us' become the same token.</li><li><strong>Fix 2: split off punctuation.</strong> Cost: you must decide what to do with "Don't", 'e-mail' and '3.14', and every rule has exceptions.</li><li><strong>Problem that remains:</strong> a word never seen in training, such as a new name or a misspelling, has no token at all.</li></ul><p><strong>Following the reasoning to its end:</strong> every word-level rule either loses information or leaves unknown words. That is why modern models use <em>subword</em> tokens: common words stay whole, and rare words are broken into smaller known pieces, so nothing is ever completely unknown. A design often makes sense once you see the problems it was built to solve.</p></div></details></div>
+<div class="challenge lv4"><h3><span class="lv-tag">Level 4 &middot; Transfer</span>Do arithmetic with meaning</h3>
+<p>In a toy 2-number embedding, man = [1, 0], woman = [1, 1], king = [3, 0] and queen = [3, 1]. Compute king − man + woman. Then, given France = [0, 2], Paris = [1, 2] and Japan = [0, 5], predict the vector for Tokyo. What does each direction in this space mean?</p>
+<details><summary>Show worked solution</summary><div class="solution"><p><strong>First:</strong> king − man + woman = [3 − 1 + 1, 0 − 0 + 1] = [3, 1], which is exactly <strong>queen</strong>.</p><p><strong>Why:</strong> woman − man = [0, 1]. That direction means 'female'. Adding it to king moves along the same direction and lands on queen.</p><p><strong>Transfer:</strong> Paris − France = [1, 0], which is the 'capital of' direction. Tokyo should be Japan + [1, 0] = <strong>[1, 5]</strong>.</p><p>In real embeddings, with hundreds of numbers per word, these relationships hold only roughly, and nobody designs them: they emerge from training on text. The lesson that carries over is that meaning becomes geometry, so questions about meaning become calculations with vectors.</p></div></details></div>
+</section>
+        </article>
+
+        <div class="quiz-cta">
+            <a href="natural-language-processing-mcq.html" class="quiz-btn">
+                <i class="fas fa-clipboard-check"></i> Take Practice Quiz
+            </a>
+        </div>
+        <!--nav:pager--><nav class="pager" aria-label="Continue"><a class="pg prev" href="../ai-ml-dl/computer-vision.html"><small><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous topic</small><strong>Computer Vision</strong></a><a class="pg up" href="../index.html#area-ai-ml-dl"><small><i class="fas fa-arrow-up" aria-hidden="true"></i> Up to</small><strong>AI-ML-DL topics</strong></a><a class="pg next" href="../ai-ml-dl/generative-ai.html"><small>Next topic <i class="fas fa-arrow-right" aria-hidden="true"></i></small><strong>Generative AI</strong></a></nav><!--/nav:pager-->
+    </div>
+<footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p></footer>
+<script src="../static/pyhighlight.js?v=1" defer></script>
+<script src="../static/pylab.js?v=3" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"aaf42988dfbe4a7db5f2a587be5d8792","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="../static/nav.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Networks - NOAI 2027 Prelim Prep</title>
+    <meta name="description" content="Layers of simple neurons that learn complex patterns: a short study guide with worked examples, for NOAI 2027 preparation.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="../static/mark.png">
+    <link rel="stylesheet" href="../static/site.css?v=12">
+</head>
+<body class="area-ai-ml-dl">
+    <header class="sitebar"><div class="sitebar-inner">
+        <a class="brand" href="../index.html" title="Home"><img src="../static/mark.png" alt=""><span>SG NOAI Prep<small>a ComputingSG community project</small></span></a>
+        <span class="sitebar-tag">Free practice for SG NOAI 2027 &middot; supporting Singapore as host of IOAI 2027</span>
+        <nav class="sitenav" aria-label="Main">
+            <details class="sitenav-topics" data-here="1">
+                <summary><i class="fas fa-book-open" aria-hidden="true"></i><span>Topics</span><i class="fas fa-chevron-down tm-caret" aria-hidden="true"></i></summary>
+                <div class="topics-menu"><div class="tm-col tm-mathematics"><h3><a href="../index.html#area-mathematics"><i class="fas fa-square-root-variable" aria-hidden="true"></i>Mathematics</a></h3><ul><li><a href="../mathematics/linear-algebra.html">Linear Algebra</a><a class="tm-quiz" href="../mathematics/linear-algebra-mcq.html" aria-label="Linear Algebra practice quiz">Quiz</a></li><li><a href="../mathematics/calculus.html">Calculus</a><a class="tm-quiz" href="../mathematics/calculus-mcq.html" aria-label="Calculus practice quiz">Quiz</a></li><li><a href="../mathematics/probability.html">Probability</a><a class="tm-quiz" href="../mathematics/probability-mcq.html" aria-label="Probability practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-programming"><h3><a href="../index.html#area-programming"><i class="fas fa-code" aria-hidden="true"></i>Computing</a></h3><ul><li><a href="../programming/python.html">Python</a><a class="tm-quiz" href="../programming/python-mcq.html" aria-label="Python practice quiz">Quiz</a></li><li><a href="../programming/numpy.html">NumPy</a><a class="tm-quiz" href="../programming/numpy-mcq.html" aria-label="NumPy practice quiz">Quiz</a></li><li><a href="../programming/pandas.html">Pandas</a><a class="tm-quiz" href="../programming/pandas-mcq.html" aria-label="Pandas practice quiz">Quiz</a></li><li><a href="../programming/pytorch.html">PyTorch</a><a class="tm-quiz" href="../programming/pytorch-mcq.html" aria-label="PyTorch practice quiz">Quiz</a></li><li><a href="../programming/debugging.html">Debugging</a><a class="tm-quiz" href="../programming/debugging-mcq.html" aria-label="Debugging practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-ai-ml-dl"><h3><a href="../index.html#area-ai-ml-dl"><i class="fas fa-brain" aria-hidden="true"></i>AI-ML-DL</a></h3><ul><li><a href="../ai-ml-dl/classical-ml.html">Classical ML</a><a class="tm-quiz" href="../ai-ml-dl/classical-ml-mcq.html" aria-label="Classical ML practice quiz">Quiz</a></li><li class="here"><a href="../ai-ml-dl/neural-networks.html" aria-current="page">Neural Networks</a><a class="tm-quiz" href="../ai-ml-dl/neural-networks-mcq.html" aria-label="Neural Networks practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/computer-vision.html">Computer Vision</a><a class="tm-quiz" href="../ai-ml-dl/computer-vision-mcq.html" aria-label="Computer Vision practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/natural-language-processing.html">Natural Language Processing</a><a class="tm-quiz" href="../ai-ml-dl/natural-language-processing-mcq.html" aria-label="Natural Language Processing practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/generative-ai.html">Generative AI</a><a class="tm-quiz" href="../ai-ml-dl/generative-ai-mcq.html" aria-label="Generative AI practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-problem-solving"><h3><a href="../index.html#area-problem-solving"><i class="fas fa-puzzle-piece" aria-hidden="true"></i>Problem Solving</a></h3><ul><li><a href="../problem-solving/algorithm-design.html">Algorithm Design</a><a class="tm-quiz" href="../problem-solving/algorithm-design-mcq.html" aria-label="Algorithm Design practice quiz">Quiz</a></li><li><a href="../problem-solving/optimisation.html">Optimisation</a><a class="tm-quiz" href="../problem-solving/optimisation-mcq.html" aria-label="Optimisation practice quiz">Quiz</a></li><li><a href="../problem-solving/system-design.html">System Design</a><a class="tm-quiz" href="../problem-solving/system-design-mcq.html" aria-label="System Design practice quiz">Quiz</a></li></ul></div><a class="tm-all" href="../index.html#topics">See all 16 topics on the home page <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+            </details>
+        </nav>
+    </div></header>
+    <nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i>Home</a></li><li><a href="../index.html#area-ai-ml-dl">AI-ML-DL</a></li><li aria-current="page"><span>Neural Networks</span></li></ol></nav>
+    <div class="container">
+        <!--nav:tabs--><div class="topic-nav"><div class="topic-tabs" role="navigation" aria-label="Neural Networks"><a href="neural-networks.html" class="on" aria-current="page"><i class="fas fa-book-open" aria-hidden="true"></i>Study guide</a><a href="neural-networks-mcq.html"><i class="fas fa-clipboard-check" aria-hidden="true"></i>Practice quiz</a></div><span class="topic-pos">Topic 10 of 16</span></div><!--/nav:tabs-->
+
+        <div class="header">
+            <h1><i class="fas fa-project-diagram"></i>Neural Networks</h1>
+            <p>Layers of simple neurons that learn complex patterns</p>
+            <div class="lesson-meta"><span><i class="fas fa-clock"></i>13 min read</span><span><i class="fas fa-layer-group"></i>6 short sections</span><span><i class="fas fa-play"></i>Python lab you can run</span><span><i class="fas fa-stairs"></i>3 level-up problems</span><span><i class="fas fa-clipboard-check"></i>31-question quiz in 4 levels</span></div>
+        </div>
+
+        <nav class="toc"><h2>On this page</h2><ol><li><a href="#neuron">A single neuron</a></li><li><a href="#layers">Layers and networks</a></li><li><a href="#activations">Activation functions</a></li><li><a href="#training">How a network learns</a></li><li><a href="#overfitting">Fighting overfitting</a></li><li><a href="#higher-levels">Ideas for the higher levels</a></li><li><a href="#recap">Quick recap</a></li><li><a href="#python-lab">Python lab: simulate and practise</a></li><li><a href="#level-up">Level up: Apply, Solve, Transfer</a></li></ol></nav>
+
+        <article class="lesson">
+<section id="neuron"><h2><span class="num">1.</span>A single neuron</h2>
+
+<p>A neuron multiplies each input by a <strong>weight</strong>, adds them up with a <strong>bias</strong>, then passes the total through an <strong>activation function</strong>:</p>
+<p class="math" style="text-align:center">output = activation(w₁x₁ + w₂x₂ + … + b)</p>
+<div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Worked example</div><div class="worked">
+Inputs <span class="math">x = [2, 3]</span>, weights <span class="math">w = [0.5, −1]</span>, bias <span class="math">b = 1</span><br>
+Weighted sum: <span class="math">0.5×2 + (−1)×3 + 1 = 1 − 3 + 1 = −1</span><br>
+With ReLU: <span class="math">max(0, −1) = 0</span>. &nbsp; With sigmoid: <span class="math">1 ÷ (1 + e¹) ≈ 0.27</span></div></div>
+</section>
+<section id="layers"><h2><span class="num">2.</span>Layers and networks</h2>
+
+<p>Neurons are arranged in layers. The <strong>input layer</strong> takes the features, <strong>hidden layers</strong> learn intermediate patterns, and the <strong>output layer</strong> gives the prediction. A network with many hidden layers is a <em>deep</em> network.</p>
+<figure class="figure"><a href="../static/lessons/neural-networks.jpg" target="_blank" rel="noopener" title="Open full-size diagram"><img src="../static/lessons/neural-networks.jpg" alt="A network of 3 input nodes, two hidden layers of 4 nodes and 1 output node, with an inset of one neuron summing weighted inputs and applying an activation" loading="lazy"></a><figcaption>Every node connects to every node in the next layer. The inset shows one neuron. <span class="zoom-hint">Tap the diagram to enlarge it.</span></figcaption></figure><div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Counting parameters</div><div class="worked">
+A layer from 3 inputs to 4 neurons has <span class="math">3 × 4 = 12</span> weights plus 4 biases = <strong>16 parameters</strong>.<br>
+For the network 3 → 4 → 4 → 1: <span class="math">16 + (4×4 + 4) + (4×1 + 1) = 16 + 20 + 5 = 41</span> parameters.</div></div>
+</section>
+<section id="activations"><h2><span class="num">3.</span>Activation functions</h2>
+
+<p>Without an activation function, stacking layers would still only make a straight-line model. Activations add the <strong>non-linearity</strong> that lets networks learn curves.</p>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Formula</th><th>Output range</th><th>Typical use</th></tr></thead><tbody><tr><td>ReLU</td><td><span class="math">max(0, x)</span></td><td>0 to ∞</td><td>Hidden layers (default choice)</td></tr><tr><td>Sigmoid</td><td><span class="math">1 ÷ (1 + e⁻ˣ)</span></td><td>0 to 1</td><td>Output for yes/no (binary) problems</td></tr><tr><td>Tanh</td><td><span class="math">(eˣ − e⁻ˣ) ÷ (eˣ + e⁻ˣ)</span></td><td>−1 to 1</td><td>Hidden layers, older RNNs</td></tr><tr><td>Softmax</td><td><span class="math">eˣⁱ ÷ Σ eˣʲ</span></td><td>0 to 1, summing to 1</td><td>Output for multi-class problems</td></tr></tbody></table></div><div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Softmax by hand</div><div class="worked">
+Scores <span class="math">[2, 1, 0]</span> → <span class="math">e² ≈ 7.39, e¹ ≈ 2.72, e⁰ = 1</span>, total ≈ 11.11<br>
+Probabilities ≈ <span class="math">[0.67, 0.24, 0.09]</span></div></div>
+</section>
+<section id="training"><h2><span class="num">4.</span>How a network learns</h2>
+
+<ol><li><strong>Forward pass</strong>: feed inputs through the layers to get a prediction.</li>
+<li><strong>Loss</strong>: measure how wrong it is. Mean squared error for regression, cross-entropy for classification.</li>
+<li><strong>Backpropagation</strong>: use the chain rule to find how much each weight contributed to the loss.</li>
+<li><strong>Update</strong>: nudge each weight against its gradient, <span class="math">w ← w − η · ∂L/∂w</span>.</li></ol>
+<div class="callout key"><strong class="label">Key idea</strong><p>One pass over the whole training set is an <strong>epoch</strong>. The data is usually fed in small groups called <strong>batches</strong>; one weight update per batch is an <strong>iteration</strong>.</p></div><p>See <a href="../programming/pytorch.html">PyTorch</a> for the code version of this loop.</p>
+</section>
+<section id="overfitting"><h2><span class="num">5.</span>Fighting overfitting</h2>
+<div class="table-wrap"><table><thead><tr><th>Technique</th><th>How it helps</th></tr></thead><tbody><tr><td>More data / data augmentation</td><td>Gives more varied examples, so memorising is harder</td></tr><tr><td>Dropout</td><td>Randomly switches off neurons during training, so no single neuron is relied on</td></tr><tr><td>Early stopping</td><td>Stops training when validation loss starts to rise</td></tr><tr><td>L2 regularisation (weight decay)</td><td>Penalises large weights, keeping the model simpler</td></tr><tr><td>Smaller network</td><td>Fewer parameters means less capacity to memorise</td></tr></tbody></table></div><div class="callout tip"><strong class="label">Exam tip</strong><p><strong>Vanishing gradients</strong>: with sigmoid in many layers, gradients shrink towards zero and early layers stop learning. ReLU helps avoid this.</p></div>
+</section>
+<section id="higher-levels"><h2><span class="num">6.</span>Ideas for the higher levels</h2>
+<p>These ideas explain why networks are built the way they are, which is what the Solve and Transfer questions ask.</p>
+<div class="table-wrap"><table><thead><tr><th>Idea</th><th>What to remember</th><th>Example</th></tr></thead><tbody><tr><td>Why hidden layers are needed</td><td>One neuron draws one straight boundary. XOR (output 1 when exactly one input is 1) needs two, so it needs a hidden layer.</td><td>h1 = ReLU(x1 + x2), h2 = ReLU(x1 + x2 - 1), y = h1 - 2h2</td></tr><tr><td>Why activations are needed</td><td>Without them, stacked layers collapse into a single linear layer.</td><td>W2(W1x) = (W2W1)x</td></tr><tr><td>Why weights start random</td><td>If every weight starts equal, every neuron in a layer gets the same update and they never become different.</td><td>Small random starting values</td></tr><tr><td>Why ReLU replaced sigmoid</td><td>Sigmoid's slope is at most 0.25, and many small slopes multiplied together vanish. A step function has slope 0, so nothing can be learnt through it.</td><td>0.25¹⁰ is about a millionth</td></tr><tr><td>Counting parameters</td><td>Each layer has inputs × outputs weights, plus one bias per output.</td><td>4 → 6 → 6 → 2 has 72 + 14 = 86</td></tr><tr><td>Early stopping and dropout</td><td>Keep the weights from the epoch with the lowest validation loss. Dropout switches off random neurons during training only.</td><td>Best validation loss at epoch 12</td></tr><tr><td>Training cost and prediction cost</td><td>Epochs and learning rate affect training. The speed of one prediction depends only on the size of the network.</td><td>A smaller network for a tiny chip</td></tr><tr><td>The loss of a pure guess</td><td>With c equally likely classes, guessing gives a cross-entropy of ln(c).</td><td>2 classes: 0.69; 4 classes: 1.39</td></tr><tr><td>Reading a slow loss curve</td><td>Falling smoothly but very slowly: steps too small. Jumping or exploding: steps too large.</td><td>2.30, 2.29, 2.29, 2.28</td></tr><tr><td>Prefer the simpler model</td><td>If two models score the same on validation data, take the smaller one.</td><td>10,000 parameters against 10 million</td></tr></tbody></table></div>
+</section>
+            <section class="recap" id="recap"><h2>Quick recap</h2><ul><li>A neuron computes activation(weights · inputs + bias).</li><li>Parameters per dense layer = inputs × outputs + outputs.</li><li>ReLU for hidden layers; sigmoid for binary output; softmax for multi-class output.</li><li>Training: forward → loss → backpropagate → update weights.</li><li>Dropout, early stopping, augmentation and weight decay reduce overfitting.</li></ul></section>
+<section class="pylabs" id="python-lab"><h2>Python lab: simulate and practise</h2>
+<p class="pylab-intro">These boxes run real Python inside your browser, on your own device. Nothing needs installing. Press <strong>Run</strong> to start; the first run takes a few seconds while Python loads. Change any of the code and run it again: you cannot break anything, and <strong>Reset</strong> brings the original back. Start with the simulation, then climb the three exercises. <strong>Check answer</strong> tests your code and gives a hint if it is not right yet.</p>
+
+<div class="pylab sim" id="lab-sim" data-packages="numpy">
+<h3><span class="lv-tag">Simulation</span>Train a network on XOR</h3>
+<div class="pylab-task"><p>A small network learns XOR by backpropagation. The random seed changes its starting weights.</p><ul><li>Can one hidden neuron ever solve XOR? Try several seeds.</li><li>With 2 hidden neurons, do all seeds succeed? What about 4?</li><li>What does the loss curve look like when the learning rate is too small?</li></ul></div>
+<div class="pylab-params"><label>Hidden neurons <output>3</output><input type="range" data-name="hidden" min="1" max="8" step="1" value="3" data-default="3"></label><label>Learning rate <output>1</output><input type="range" data-name="learning_rate" min="0.1" max="3" step="0.1" value="1" data-default="1"></label><label>Random start (seed) <output>0</output><input type="range" data-name="seed" min="0" max="9" step="1" value="0" data-default="0"></label></div>
+<div class="pylab-bar"><button type="button" class="pylab-run primary">Run</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<p class="pylab-codecap">The code behind the simulation. Change it and press Run to see what happens.</p>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Train a network on XOR" rows="34"># hidden, learning_rate and seed come from the sliders above.
+import numpy as np
+
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
+y = np.array([[0], [1], [1], [0]], dtype=float)           # XOR
+
+hidden = int(hidden)
+rng = np.random.default_rng(int(seed))
+W1 = rng.normal(0, 1, (2, hidden))                        # small random starting weights
+b1 = np.zeros(hidden)
+W2 = rng.normal(0, 1, (hidden, 1))
+b2 = np.zeros(1)
+
+def sigmoid(z):
+    return 1 / (1 + np.exp(-z))
+
+losses = []
+for epoch in range(3000):
+    h = np.tanh(X @ W1 + b1)                  # forward pass: hidden layer
+    out = sigmoid(h @ W2 + b2)                # forward pass: output
+    losses.append(((out - y) ** 2).mean())
+    d_out = (out - y) * out * (1 - out)       # backward pass: the chain rule, layer by layer
+    d_h = (d_out @ W2.T) * (1 - h ** 2)
+    W2 -= learning_rate * h.T @ d_out
+    b2 -= learning_rate * d_out.sum(axis=0)
+    W1 -= learning_rate * X.T @ d_h
+    b1 -= learning_rate * d_h.sum(axis=0)
+
+plot(losses, label=&#x27;loss&#x27;)
+axes(xlabel=&#x27;epoch&#x27;, ylabel=&#x27;loss&#x27;)
+print(&#x27;Outputs for inputs 00, 01, 10, 11:&#x27;, np.round(out.ravel(), 2))
+solved = ((out &gt; 0.5) == (y &gt; 0.5)).all()
+print(&#x27;Solved XOR.&#x27; if solved else &#x27;Not solved. Try another seed or more hidden neurons.&#x27;)</textarea>
+</div>
+<div class="pylab lv2" id="lab-ex-1" data-packages="numpy">
+<h3><span class="lv-tag">Level 2 &middot; Apply</span>One neuron by hand</h3>
+<div class="pylab-task"><p>Compute a single neuron: the weighted sum plus the bias, then ReLU.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: One neuron by hand" rows="11">import numpy as np
+
+x = np.array([2.0, -1.0, 0.5])     # inputs
+w = np.array([0.5, 1.0, -2.0])     # weights
+b = 0.5                            # bias
+
+z = None    # the weighted sum of the inputs, plus the bias
+a = None    # the output after ReLU
+
+print(z, a)</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import numpy as np
+
+x = np.array([2.0, -1.0, 0.5])
+w = np.array([0.5, 1.0, -2.0])
+b = 0.5
+
+z = w @ x + b        <span class="c"># 1 - 1 - 1 + 0.5 = -0.5</span>
+a = max(0.0, z)      <span class="c"># ReLU: negative becomes 0</span>
+
+print(z, a)</pre></details>
+<script type="text/x-python" class="pylab-check">
+assert z is not None and a is not None, 'Replace each None with a calculation.'
+assert abs(float(z) + 0.5) < 1e-9, 'z = w @ x + b = 1 - 1 - 1 + 0.5 = -0.5. You have %s.' % (z,)
+assert abs(float(a)) < 1e-9, 'ReLU turns a negative number into 0, so a should be 0. Use max(0.0, z).'
+</script>
+</div>
+<div class="pylab lv3" id="lab-ex-2" data-packages="numpy">
+<h3><span class="lv-tag">Level 3 &middot; Solve</span>Count the parameters</h3>
+<div class="pylab-task"><p>Write a function that works for a fully connected network of any depth. Each layer has one weight for every input-output pair, and one bias for every output.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Count the parameters" rows="8">def count_params(sizes):
+    &quot;&quot;&quot;sizes lists the number of neurons in each layer, input layer first.
+    Return the total number of weights and biases.&quot;&quot;&quot;
+    return 0   # replace this line
+
+print(count_params([4, 6, 6, 2]))      # should print 86
+print(count_params([784, 128, 10]))    # should print 101770</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">def count_params(sizes):
+    total = 0
+    for inputs, outputs in zip(sizes, sizes[1:]):    <span class="c"># each pair of neighbouring layers</span>
+        total += inputs * outputs + outputs          <span class="c"># weights, then biases</span>
+    return total
+
+print(count_params([4, 6, 6, 2]))
+print(count_params([784, 128, 10]))</pre></details>
+<script type="text/x-python" class="pylab-check">
+def _t(sizes, want):
+    got = count_params(sizes)
+    assert got == want, 'count_params(%s) should be %d, but you returned %s. Each pair of neighbouring layers adds inputs * outputs weights and outputs biases.' % (sizes, want, got)
+_t([4, 6, 6, 2], 86)
+_t([784, 128, 10], 101770)
+_t([3, 1], 4)
+_t([10], 0)
+</script>
+</div>
+<div class="pylab lv4" id="lab-ex-3" data-packages="numpy">
+<h3><span class="lv-tag">Level 4 &middot; Transfer</span>Build XOR without training</h3>
+<div class="pylab-task"><p>Training is one way to find weights. Here you choose them yourself. Pick the numbers so that the network outputs 0, 1, 1, 0. The guide gives one recipe: <code>h1 = ReLU(x1 + x2)</code>, <code>h2 = ReLU(x1 + x2 - 1)</code>, <code>y = h1 - 2 h2</code>.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Build XOR without training" rows="19">import numpy as np
+
+def relu(z):
+    return np.maximum(0, z)
+
+# 2 inputs, 2 hidden ReLU neurons, 1 output.
+W1 = np.array([[0.0, 0.0],      # weights into hidden neuron 1
+               [0.0, 0.0]])     # weights into hidden neuron 2
+b1 = np.array([0.0, 0.0])       # biases of the two hidden neurons
+W2 = np.array([0.0, 0.0])       # weights from the hidden neurons to the output
+b2 = 0.0
+
+def network(x):
+    h = relu(W1 @ x + b1)
+    return W2 @ h + b2
+
+for x in [[0, 0], [0, 1], [1, 0], [1, 1]]:
+    print(x, &#x27;-&gt;&#x27;, network(np.array(x, dtype=float)))</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import numpy as np
+
+def relu(z):
+    return np.maximum(0, z)
+
+W1 = np.array([[1.0, 1.0],      <span class="c"># h1 = ReLU(x1 + x2)</span>
+               [1.0, 1.0]])     <span class="c"># h2 = ReLU(x1 + x2 - 1)</span>
+b1 = np.array([0.0, -1.0])
+W2 = np.array([1.0, -2.0])      <span class="c"># y = h1 - 2 * h2</span>
+b2 = 0.0
+
+def network(x):
+    h = relu(W1 @ x + b1)
+    return W2 @ h + b2
+
+for x in [[0, 0], [0, 1], [1, 0], [1, 1]]:
+    print(x, '-&gt;', network(np.array(x, dtype=float)))</pre></details>
+<script type="text/x-python" class="pylab-check">
+import numpy as _np
+_got = [float(network(_np.array(x, dtype=float))) for x in [[0, 0], [0, 1], [1, 0], [1, 1]]]
+assert all(abs(g - w) < 1e-6 for g, w in zip(_got, [0, 1, 1, 0])), 'The outputs should be 0, 1, 1, 0, but they are %s. Try W1 = all ones, b1 = [0, -1] and W2 = [1, -2].' % [round(g, 3) for g in _got]
+</script>
+</div>
+<p class="pylab-hint">Drawing helpers on this page: <code>plot(x, y, label)</code>, <code>scatter(x, y, label)</code>, <code>bars(labels, values, title)</code>, <code>show_grid(rows, title)</code> and <code>axes(xlabel, ylabel, title)</code>. They are provided by this site and are not part of Python.</p>
+</section>
+<section class="levelup" id="level-up"><h2>Level up: Apply, Solve, Transfer</h2>
+<p class="levelup-intro">The sections above are <strong>Level 1: Learn</strong>. These three problems climb the next levels: <strong>apply</strong> an idea to real numbers, <strong>solve</strong> a problem by reasoning from first principles, then <strong>transfer</strong> the idea to a new situation. Try each one on paper before you open its solution.</p>
+<div class="challenge lv2"><h3><span class="lv-tag">Level 2 &middot; Apply</span>Run a forward pass by hand</h3>
+<p>Input x = [1, 2]. The hidden layer has two ReLU neurons with weights W1 = [[1, −1], [0.5, 0.5]] and biases b1 = [0, −1]. The output neuron has weights [2, 1] and bias 0.5, with no activation. What is the output?</p>
+<details><summary>Show worked solution</summary><div class="solution"><ol><li><strong>Hidden sums:</strong> neuron 1: 1 × 1 + (−1) × 2 + 0 = −1. Neuron 2: 0.5 × 1 + 0.5 × 2 − 1 = 0.5.</li><li><strong>ReLU:</strong> [−1, 0.5] becomes [0, 0.5].</li><li><strong>Output:</strong> 2 × 0 + 1 × 0.5 + 0.5 = <strong>1.0</strong>.</li></ol><p>Notice that neuron 1 is 'switched off' for this input, so it adds nothing. Which neurons switch on depends on the input, and that is what lets a network behave differently in different regions.</p></div></details></div>
+<div class="challenge lv3"><h3><span class="lv-tag">Level 3 &middot; Solve</span>Build XOR out of two neurons</h3>
+<p>A single neuron cannot compute XOR. Show that a network with two hidden ReLU neurons can. Use h1 = ReLU(x1 + x2), h2 = ReLU(x1 + x2 − 1) and y = h1 − 2 × h2, and check all four inputs.</p>
+<details><summary>Show worked solution</summary><div class="solution"><ul><li>(0, 0): h1 = 0, h2 = 0, so y = <strong>0</strong></li><li>(0, 1): h1 = 1, h2 = 0, so y = <strong>1</strong></li><li>(1, 0): h1 = 1, h2 = 0, so y = <strong>1</strong></li><li>(1, 1): h1 = 2, h2 = 1, so y = 2 − 2 = <strong>0</strong></li></ul><p><strong>Why it works:</strong> h1 counts how many inputs are on. h2 only switches on when both are on, and the output uses it to cancel that case. Each hidden neuron contributes one 'bend', and the output combines the bends.</p><p>This is the first-principles reason that depth and non-linear activations matter. Without the ReLU, h1 − 2 × h2 would simplify to a single straight-line formula, and XOR would be out of reach again.</p></div></details></div>
+<div class="challenge lv4"><h3><span class="lv-tag">Level 4 &middot; Transfer</span>Work out what a model will cost before you build it</h3>
+<p>You plan a fully connected network for 32 × 32 colour images: flatten, then 512 hidden neurons, then 10 outputs. How many parameters is that, and how much memory do they need as 32-bit floats? What does the answer tell you about design?</p>
+<details><summary>Show worked solution</summary><div class="solution"><ol><li><strong>Inputs:</strong> 32 × 32 × 3 = 3,072 numbers per image.</li><li><strong>First layer:</strong> 3,072 × 512 + 512 = 1,573,376 parameters.</li><li><strong>Second layer:</strong> 512 × 10 + 10 = 5,130.</li><li><strong>Total:</strong> 1,578,506 parameters. At 4 bytes each, that is about <strong>6.3 MB</strong>.</li></ol><p>Over 99% of the parameters sit in the first layer, and they exist only because every pixel is wired to every neuron. That one observation motivates convolutional networks, which reuse a small filter across the image (Computer Vision), and it matters when fitting a model onto a phone (System Design). Counting parameters before training is a habit that saves hours.</p></div></details></div>
+</section>
+        </article>
+
+        <div class="quiz-cta">
+            <a href="neural-networks-mcq.html" class="quiz-btn">
+                <i class="fas fa-clipboard-check"></i> Take Practice Quiz
+            </a>
+        </div>
+        <!--nav:pager--><nav class="pager" aria-label="Continue"><a class="pg prev" href="../ai-ml-dl/classical-ml.html"><small><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous topic</small><strong>Classical ML</strong></a><a class="pg up" href="../index.html#area-ai-ml-dl"><small><i class="fas fa-arrow-up" aria-hidden="true"></i> Up to</small><strong>AI-ML-DL topics</strong></a><a class="pg next" href="../ai-ml-dl/computer-vision.html"><small>Next topic <i class="fas fa-arrow-right" aria-hidden="true"></i></small><strong>Computer Vision</strong></a></nav><!--/nav:pager-->
+    </div>
+<footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p></footer>
+<script src="../static/pyhighlight.js?v=1" defer></script>
+<script src="../static/pylab.js?v=3" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"aaf42988dfbe4a7db5f2a587be5d8792","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="../static/nav.js?v=1" defer></script>
+</body>
+</html>

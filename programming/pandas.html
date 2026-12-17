@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandas - NOAI 2027 Prelim Prep</title>
+    <meta name="description" content="Loading, cleaning and summarising tables of data: a short study guide with worked examples, for NOAI 2027 preparation.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="../static/mark.png">
+    <link rel="stylesheet" href="../static/site.css?v=12">
+</head>
+<body class="area-programming">
+    <header class="sitebar"><div class="sitebar-inner">
+        <a class="brand" href="../index.html" title="Home"><img src="../static/mark.png" alt=""><span>SG NOAI Prep<small>a ComputingSG community project</small></span></a>
+        <span class="sitebar-tag">Free practice for SG NOAI 2027 &middot; supporting Singapore as host of IOAI 2027</span>
+        <nav class="sitenav" aria-label="Main">
+            <details class="sitenav-topics" data-here="1">
+                <summary><i class="fas fa-book-open" aria-hidden="true"></i><span>Topics</span><i class="fas fa-chevron-down tm-caret" aria-hidden="true"></i></summary>
+                <div class="topics-menu"><div class="tm-col tm-mathematics"><h3><a href="../index.html#area-mathematics"><i class="fas fa-square-root-variable" aria-hidden="true"></i>Mathematics</a></h3><ul><li><a href="../mathematics/linear-algebra.html">Linear Algebra</a><a class="tm-quiz" href="../mathematics/linear-algebra-mcq.html" aria-label="Linear Algebra practice quiz">Quiz</a></li><li><a href="../mathematics/calculus.html">Calculus</a><a class="tm-quiz" href="../mathematics/calculus-mcq.html" aria-label="Calculus practice quiz">Quiz</a></li><li><a href="../mathematics/probability.html">Probability</a><a class="tm-quiz" href="../mathematics/probability-mcq.html" aria-label="Probability practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-programming"><h3><a href="../index.html#area-programming"><i class="fas fa-code" aria-hidden="true"></i>Computing</a></h3><ul><li><a href="../programming/python.html">Python</a><a class="tm-quiz" href="../programming/python-mcq.html" aria-label="Python practice quiz">Quiz</a></li><li><a href="../programming/numpy.html">NumPy</a><a class="tm-quiz" href="../programming/numpy-mcq.html" aria-label="NumPy practice quiz">Quiz</a></li><li class="here"><a href="../programming/pandas.html" aria-current="page">Pandas</a><a class="tm-quiz" href="../programming/pandas-mcq.html" aria-label="Pandas practice quiz">Quiz</a></li><li><a href="../programming/pytorch.html">PyTorch</a><a class="tm-quiz" href="../programming/pytorch-mcq.html" aria-label="PyTorch practice quiz">Quiz</a></li><li><a href="../programming/debugging.html">Debugging</a><a class="tm-quiz" href="../programming/debugging-mcq.html" aria-label="Debugging practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-ai-ml-dl"><h3><a href="../index.html#area-ai-ml-dl"><i class="fas fa-brain" aria-hidden="true"></i>AI-ML-DL</a></h3><ul><li><a href="../ai-ml-dl/classical-ml.html">Classical ML</a><a class="tm-quiz" href="../ai-ml-dl/classical-ml-mcq.html" aria-label="Classical ML practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/neural-networks.html">Neural Networks</a><a class="tm-quiz" href="../ai-ml-dl/neural-networks-mcq.html" aria-label="Neural Networks practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/computer-vision.html">Computer Vision</a><a class="tm-quiz" href="../ai-ml-dl/computer-vision-mcq.html" aria-label="Computer Vision practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/natural-language-processing.html">Natural Language Processing</a><a class="tm-quiz" href="../ai-ml-dl/natural-language-processing-mcq.html" aria-label="Natural Language Processing practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/generative-ai.html">Generative AI</a><a class="tm-quiz" href="../ai-ml-dl/generative-ai-mcq.html" aria-label="Generative AI practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-problem-solving"><h3><a href="../index.html#area-problem-solving"><i class="fas fa-puzzle-piece" aria-hidden="true"></i>Problem Solving</a></h3><ul><li><a href="../problem-solving/algorithm-design.html">Algorithm Design</a><a class="tm-quiz" href="../problem-solving/algorithm-design-mcq.html" aria-label="Algorithm Design practice quiz">Quiz</a></li><li><a href="../problem-solving/optimisation.html">Optimisation</a><a class="tm-quiz" href="../problem-solving/optimisation-mcq.html" aria-label="Optimisation practice quiz">Quiz</a></li><li><a href="../problem-solving/system-design.html">System Design</a><a class="tm-quiz" href="../problem-solving/system-design-mcq.html" aria-label="System Design practice quiz">Quiz</a></li></ul></div><a class="tm-all" href="../index.html#topics">See all 16 topics on the home page <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+            </details>
+        </nav>
+    </div></header>
+    <nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i>Home</a></li><li><a href="../index.html#area-programming">Computing</a></li><li aria-current="page"><span>Pandas</span></li></ol></nav>
+    <div class="container">
+        <!--nav:tabs--><div class="topic-nav"><div class="topic-tabs" role="navigation" aria-label="Pandas"><a href="pandas.html" class="on" aria-current="page"><i class="fas fa-book-open" aria-hidden="true"></i>Study guide</a><a href="pandas-mcq.html"><i class="fas fa-clipboard-check" aria-hidden="true"></i>Practice quiz</a></div><span class="topic-pos">Topic 6 of 16</span></div><!--/nav:tabs-->
+
+        <div class="header">
+            <h1><i class="fas fa-table"></i>Pandas</h1>
+            <p>Loading, cleaning and summarising tables of data</p>
+            <div class="lesson-meta"><span><i class="fas fa-clock"></i>13 min read</span><span><i class="fas fa-layer-group"></i>8 short sections</span><span><i class="fas fa-play"></i>Python lab you can run</span><span><i class="fas fa-stairs"></i>3 level-up problems</span><span><i class="fas fa-clipboard-check"></i>31-question quiz in 4 levels</span></div>
+        </div>
+
+        <nav class="toc"><h2>On this page</h2><ol><li><a href="#structures">Series and DataFrame</a></li><li><a href="#explore">Exploring data</a></li><li><a href="#select">Selecting rows and columns</a></li><li><a href="#filter">Filtering with conditions</a></li><li><a href="#missing">Handling missing values</a></li><li><a href="#group">Grouping and summarising</a></li><li><a href="#transform">Adding and sorting columns</a></li><li><a href="#higher-levels">Ideas for the higher levels</a></li><li><a href="#recap">Quick recap</a></li><li><a href="#python-lab">Python lab: simulate and practise</a></li><li><a href="#level-up">Level up: Apply, Solve, Transfer</a></li></ol></nav>
+
+        <article class="lesson">
+<section id="structures"><h2><span class="num">1.</span>Series and DataFrame</h2>
+
+<p>Pandas has two main structures. A <strong>Series</strong> is one labelled column. A <strong>DataFrame</strong> is a table: rows have an <strong>index</strong> and columns have names.</p>
+<figure class="figure"><a href="../static/lessons/pandas.jpg" target="_blank" rel="noopener" title="Open full-size diagram"><img src="../static/lessons/pandas.jpg" alt="A table with column names across the top, row index labels down the left, and one column highlighted as a Series" loading="lazy"></a><figcaption>A DataFrame: column names on top, the index on the left, and each column is a Series. <span class="zoom-hint">Tap the diagram to enlarge it.</span></figcaption></figure><div class="example"><div class="example-title"><i class="fas fa-code"></i>Building a DataFrame</div><pre>import pandas as pd
+df = pd.DataFrame({
+    "name":  ["Ali", "Bea", "Chen", "Dev"],
+    "age":   [15, 16, 15, 17],
+    "score": [88, 92, None, 75],
+})
+print(df.shape)
+print(df.head(2))</pre><div class="output">(4, 3)
+  name  age  score
+0  Ali   15   88.0
+1  Bea   16   92.0</div></div>
+</section>
+<section id="explore"><h2><span class="num">2.</span>Exploring data</h2>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>First look at a dataset</div><pre>df = pd.read_csv("students.csv")   <span class="c"># load from a file</span>
+df.info()          <span class="c"># columns, types and missing counts</span>
+df.describe()      <span class="c"># count, mean, std, min, max for number columns</span>
+df["age"].value_counts()   <span class="c"># how often each value appears</span></pre></div><div class="callout tip"><strong class="label">Exam tip</strong><p><code>head()</code> shows the first 5 rows, <code>tail()</code> the last 5, and <code>shape</code> gives (rows, columns) with no brackets because it is an attribute, not a method.</p></div>
+</section>
+<section id="select"><h2><span class="num">3.</span>Selecting rows and columns</h2>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Columns, loc and iloc</div><pre>print(df["name"].tolist())          <span class="c"># one column (a Series)</span>
+print(df[["name", "score"]].shape)  <span class="c"># several columns (a DataFrame)</span>
+print(df.loc[1, "name"])            <span class="c"># by label</span>
+print(df.iloc[0, 2])                <span class="c"># by position</span></pre><div class="output">['Ali', 'Bea', 'Chen', 'Dev']
+(4, 2)
+Bea
+88.0</div></div><div class="table-wrap"><table><thead><tr><th>Tool</th><th>Selects by</th><th>Slice end</th></tr></thead><tbody><tr><td><code>df.loc[...]</code></td><td>Labels (index and column names)</td><td>Included</td></tr><tr><td><code>df.iloc[...]</code></td><td>Integer positions</td><td>Excluded</td></tr></tbody></table></div>
+</section>
+<section id="filter"><h2><span class="num">4.</span>Filtering with conditions</h2>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Keep rows that match</div><pre>print(df[df["age"] &gt;= 16]["name"].tolist())
+print(df[(df["age"] == 15) &amp; (df["score"] &gt; 80)]["name"].tolist())</pre><div class="output">['Bea', 'Dev']
+['Ali']</div></div><div class="callout warn"><strong class="label">Common mistake</strong><p>Combine conditions with <code>&amp;</code> (and) and <code>|</code> (or), and wrap each condition in brackets. The Python words <code>and</code> / <code>or</code> raise an error here.</p></div>
+</section>
+<section id="missing"><h2><span class="num">5.</span>Handling missing values</h2>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>Find and fix missing data</div><pre>print(df["score"].isna().sum())     <span class="c"># how many are missing</span>
+filled = df["score"].fillna(df["score"].mean())
+print(filled.round(1).tolist())
+print(len(df.dropna()))             <span class="c"># rows left after dropping any with gaps</span></pre><div class="output">1
+[88.0, 92.0, 85.0, 75.0]
+3</div></div><div class="callout key"><strong class="label">Key idea</strong><p>Missing values appear as <code>NaN</code>. You can drop those rows, or fill the gaps with a value such as the mean or median. Which is better depends on how much data you can afford to lose.</p></div>
+</section>
+<section id="group"><h2><span class="num">6.</span>Grouping and summarising</h2>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>groupby: split, apply, combine</div><pre>print(df.groupby("age")["score"].mean())</pre><div class="output">age
+15    88.0
+16    92.0
+17    75.0
+Name: score, dtype: float64</div></div><p><code>groupby</code> splits the rows into groups, applies a function such as <code>mean</code>, <code>sum</code> or <code>count</code> to each, then combines the answers. Note that the missing score for age 15 is skipped by <code>mean</code>.</p>
+</section>
+<section id="transform"><h2><span class="num">7.</span>Adding and sorting columns</h2>
+<div class="example"><div class="example-title"><i class="fas fa-code"></i>New columns and sorting</div><pre>df["passed"] = df["score"] &gt;= 80
+df["grade"] = df["score"].apply(lambda s: "A" if s &gt;= 90 else "B")
+print(df.sort_values("score", ascending=False)["name"].tolist())</pre><div class="output">['Bea', 'Ali', 'Dev', 'Chen']</div></div><div class="callout tip"><strong class="label">Exam tip</strong><p>Use <code>pd.merge(left, right, on="id")</code> to join two tables on a shared column, like a database join.</p></div>
+</section>
+<section id="higher-levels"><h2><span class="num">8.</span>Ideas for the higher levels</h2>
+<p>Real tables are messy. These tools and habits are what the higher-level questions test.</p>
+<div class="table-wrap"><table><thead><tr><th>Idea</th><th>What to remember</th><th>Example</th></tr></thead><tbody><tr><td>Brackets around conditions</td><td><code>&amp;</code> is applied before <code>==</code> and <code>&gt;</code>, so each condition needs its own brackets.</td><td><code>df[(df['cls'] == 'X') &amp; (df['marks'] &gt; 70)]</code></td></tr><tr><td>Cleaning text</td><td>The <code>.str</code> methods apply a string operation to every value in a column.</td><td><code>df['name'].str.strip().str.lower()</code></td></tr><tr><td>Text to numbers</td><td><code>pd.to_numeric</code> converts a column. With <code>errors='coerce'</code>, anything that is not a number becomes NaN.</td><td><code>pd.to_numeric(df['temp'], errors='coerce')</code></td></tr><tr><td>Duplicates</td><td><code>drop_duplicates()</code> removes repeated rows. Standardise the text first, or near-copies will survive.</td><td><code>df = df.drop_duplicates()</code></td></tr><tr><td>Mean or median</td><td>One extreme value drags the mean a long way. The median, the middle value, barely moves.</td><td><code>df['income'].median()</code></td></tr><tr><td>Merging changes the row count</td><td>A merge makes one row for every matching pair, so a key that repeats multiplies rows. Check <code>len(df)</code> before and after.</td><td><code>students.merge(clubs, on='student_id')</code></td></tr><tr><td>What is one unit?</td><td>Decide whether you are counting rows, students, classes or days before you average or count.</td><td>Group by user first, then count users</td></tr><tr><td>Leakage</td><td>Split into training and test sets first. Compute fill values and other statistics from the training set only.</td><td>Fill both sets with the training mean</td></tr><tr><td>An average needs its count</td><td>A mean of one value proves little. Show how many values are behind each average.</td><td><code>.agg(['mean', 'count'])</code></td></tr></tbody></table></div>
+<div class="callout key"><strong class="label">Key idea</strong>No function can tell you why a value is missing or what a blank means. Find out how the data was collected before you decide how to clean it.</div>
+</section>
+            <section class="recap" id="recap"><h2>Quick recap</h2><ul><li>A DataFrame is a table; each column is a Series; rows have an index.</li><li><code>head</code>, <code>info</code>, <code>describe</code> and <code>value_counts</code> give a first look.</li><li><code>loc</code> uses labels, <code>iloc</code> uses positions.</li><li>Filter with <code>df[cond]</code>; combine with <code>&amp;</code> / <code>|</code> and brackets.</li><li><code>isna</code>, <code>fillna</code>, <code>dropna</code> handle gaps; <code>groupby</code> summarises by category.</li></ul></section>
+<section class="pylabs" id="python-lab"><h2>Python lab: simulate and practise</h2>
+<p class="pylab-intro">These boxes run real Python inside your browser, on your own device. Nothing needs installing. Press <strong>Run</strong> to start; the first run takes a few seconds while Python loads. Change any of the code and run it again: you cannot break anything, and <strong>Reset</strong> brings the original back. Start with the simulation, then climb the three exercises. <strong>Check answer</strong> tests your code and gives a hint if it is not right yet.</p>
+<p class="pylab-hint">This lab loads the Pandas library the first time you press Run, which can take a little longer than the other labs.</p>
+<div class="pylab sim" id="lab-sim" data-packages="pandas">
+<h3><span class="lv-tag">Simulation</span>Move the pass mark</h3>
+<div class="pylab-task"><p>A new True/False column records who passed, and <code>groupby</code> turns it into a pass rate for each class.</p><ul><li>At which pass mark does class Z fall below class X?</li><li>Why does the mean of a True/False column give a pass rate?</li></ul></div>
+<div class="pylab-params"><label>Pass mark <output>50</output><input type="range" data-name="pass_mark" min="30" max="90" step="1" value="50" data-default="50"></label></div>
+<div class="pylab-bar"><button type="button" class="pylab-run primary">Run</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<p class="pylab-codecap">The code behind the simulation. Change it and press Run to see what happens.</p>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Move the pass mark" rows="17"># pass_mark comes from the slider above.
+import pandas as pd
+
+df = pd.DataFrame({
+    &#x27;name&#x27;:  [&#x27;Ana&#x27;, &#x27;Ben&#x27;, &#x27;Cy&#x27;, &#x27;Dee&#x27;, &#x27;Eli&#x27;, &#x27;Fay&#x27;, &#x27;Gus&#x27;, &#x27;Hui&#x27;, &#x27;Ian&#x27;],
+    &#x27;cls&#x27;:   [&#x27;X&#x27;, &#x27;X&#x27;, &#x27;X&#x27;, &#x27;Y&#x27;, &#x27;Y&#x27;, &#x27;Y&#x27;, &#x27;Z&#x27;, &#x27;Z&#x27;, &#x27;Z&#x27;],
+    &#x27;marks&#x27;: [72, 45, 64, 91, 58, 49, 38, 83, 67],
+})
+
+df[&#x27;passed&#x27;] = df[&#x27;marks&#x27;] &gt;= pass_mark              # a new True/False column
+rate = df.groupby(&#x27;cls&#x27;)[&#x27;passed&#x27;].mean() * 100      # percentage passing in each class
+
+bars([&#x27;class &#x27; + c for c in rate.index], rate.values, f&#x27;Percentage passing when the pass mark is {pass_mark}&#x27;)
+print(df.sort_values(&#x27;marks&#x27;, ascending=False).to_string(index=False))
+print()
+print(&#x27;Passed:&#x27;, int(df[&#x27;passed&#x27;].sum()), &#x27;of&#x27;, len(df))</textarea>
+</div>
+<div class="pylab lv2" id="lab-ex-1" data-packages="pandas">
+<h3><span class="lv-tag">Level 2 &middot; Apply</span>Filter and sort</h3>
+<div class="pylab-task"><p>Combine two conditions and sort the result. Remember the brackets around each condition.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Filter and sort" rows="13">import pandas as pd
+
+df = pd.DataFrame({
+    &#x27;name&#x27;:  [&#x27;Ana&#x27;, &#x27;Ben&#x27;, &#x27;Cy&#x27;, &#x27;Dee&#x27;, &#x27;Eli&#x27;, &#x27;Fay&#x27;],
+    &#x27;cls&#x27;:   [&#x27;X&#x27;, &#x27;Y&#x27;, &#x27;X&#x27;, &#x27;Y&#x27;, &#x27;X&#x27;, &#x27;Y&#x27;],
+    &#x27;marks&#x27;: [72, 85, 64, 91, 88, 49],
+})
+
+# Keep the students in class X who scored more than 70, highest marks first.
+top_x = df
+
+print(top_x)</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import pandas as pd
+
+df = pd.DataFrame({
+    'name':  ['Ana', 'Ben', 'Cy', 'Dee', 'Eli', 'Fay'],
+    'cls':   ['X', 'Y', 'X', 'Y', 'X', 'Y'],
+    'marks': [72, 85, 64, 91, 88, 49],
+})
+
+top_x = df[(df['cls'] == 'X') &amp; (df['marks'] &gt; 70)].sort_values('marks', ascending=False)
+
+print(top_x)</pre></details>
+<script type="text/x-python" class="pylab-check">
+_names = list(top_x['name'])
+assert set(_names) == {'Eli', 'Ana'}, "The result should contain only Eli and Ana. Use df[(df['cls'] == 'X') & (df['marks'] > 70)]. You have %s." % _names
+assert _names == ['Eli', 'Ana'], "The rows are right. Now sort them with .sort_values('marks', ascending=False)."
+</script>
+</div>
+<div class="pylab lv3" id="lab-ex-2" data-packages="pandas">
+<h3><span class="lv-tag">Level 3 &middot; Solve</span>Clean a messy table</h3>
+<div class="pylab-task"><p>Real data arrives dirty. Follow the four steps in the comments, in order. Why would dropping duplicates first give the wrong answer?</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Clean a messy table" rows="15">import pandas as pd
+
+raw = pd.DataFrame({
+    &#x27;name&#x27;: [&#x27; Ana&#x27;, &#x27;ben &#x27;, &#x27;Cy&#x27;, &#x27;BEN&#x27;, &#x27;Dee&#x27;],
+    &#x27;temp&#x27;: [&#x27;36.5&#x27;, &#x27;37.1&#x27;, &#x27;n/a&#x27;, &#x27;37.1&#x27;, &#x27;38.0&#x27;],
+})
+
+clean = raw.copy()
+# 1. Remove the spaces around each name and make it lower case.
+# 2. Turn &#x27;temp&#x27; into numbers. Anything that is not a number becomes NaN.
+# 3. Fill the missing temperature with the median temperature.
+# 4. Remove duplicate rows.
+
+print(clean)</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import pandas as pd
+
+raw = pd.DataFrame({
+    'name': [' Ana', 'ben ', 'Cy', 'BEN', 'Dee'],
+    'temp': ['36.5', '37.1', 'n/a', '37.1', '38.0'],
+})
+
+clean = raw.copy()
+clean['name'] = clean['name'].str.strip().str.lower()
+clean['temp'] = pd.to_numeric(clean['temp'], errors='coerce')
+clean['temp'] = clean['temp'].fillna(clean['temp'].median())
+clean = clean.drop_duplicates()      <span class="c"># last, so that 'ben ' and 'BEN' already match</span>
+
+print(clean)</pre></details>
+<script type="text/x-python" class="pylab-check">
+import pandas as _pd
+assert list(clean['name']) == ['ana', 'ben', 'cy', 'dee'], "The names should be ['ana', 'ben', 'cy', 'dee']. Use .str.strip() and .str.lower(), and finish with drop_duplicates(). You have %s." % list(clean['name'])
+assert _pd.api.types.is_numeric_dtype(clean['temp']), "The temp column should hold numbers. Use pd.to_numeric(clean['temp'], errors='coerce')."
+assert not clean['temp'].isna().any(), 'One temperature is still missing. Fill it with the median of the column.'
+assert [round(float(t), 1) for t in clean['temp']] == [36.5, 37.1, 37.1, 38.0], 'The temperatures should be 36.5, 37.1, 37.1 and 38.0.'
+</script>
+</div>
+<div class="pylab lv4" id="lab-ex-3" data-packages="pandas">
+<h3><span class="lv-tag">Level 4 &middot; Transfer</span>Two tables, one question</h3>
+<div class="pylab-task"><p>A shop keeps its orders and its price list in separate tables. Which category earns the most? Join the tables, make a revenue column, then group.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Two tables, one question" rows="17">import pandas as pd
+
+orders = pd.DataFrame({
+    &#x27;item&#x27;: [&#x27;pen&#x27;, &#x27;bag&#x27;, &#x27;pen&#x27;, &#x27;book&#x27;, &#x27;bag&#x27;, &#x27;book&#x27;, &#x27;pen&#x27;],
+    &#x27;qty&#x27;:  [10, 1, 5, 2, 2, 3, 20],
+})
+products = pd.DataFrame({
+    &#x27;item&#x27;:     [&#x27;pen&#x27;, &#x27;book&#x27;, &#x27;bag&#x27;],
+    &#x27;category&#x27;: [&#x27;stationery&#x27;, &#x27;stationery&#x27;, &#x27;accessories&#x27;],
+    &#x27;price&#x27;:    [2, 8, 25],
+})
+
+# Work out the total revenue (qty x price) for each category.
+revenue = None    # a Series indexed by category
+
+print(revenue)</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import pandas as pd
+
+orders = pd.DataFrame({
+    'item': ['pen', 'bag', 'pen', 'book', 'bag', 'book', 'pen'],
+    'qty':  [10, 1, 5, 2, 2, 3, 20],
+})
+products = pd.DataFrame({
+    'item':     ['pen', 'book', 'bag'],
+    'category': ['stationery', 'stationery', 'accessories'],
+    'price':    [2, 8, 25],
+})
+
+both = orders.merge(products, on='item')          <span class="c"># add category and price to every order</span>
+both['revenue'] = both['qty'] * both['price']
+revenue = both.groupby('category')['revenue'].sum()
+
+print(revenue)</pre></details>
+<script type="text/x-python" class="pylab-check">
+assert revenue is not None, 'Set revenue to the total for each category.'
+try:
+    _s, _a = float(revenue['stationery']), float(revenue['accessories'])
+except Exception:
+    raise AssertionError("revenue should let you look up revenue['stationery'] and revenue['accessories']. Group by 'category' and sum.")
+assert abs(_s - 110) < 1e-9 and abs(_a - 75) < 1e-9, 'Stationery should total 110 and accessories 75. Merge on item, multiply qty by price, then group by category. You have %s and %s.' % (_s, _a)
+</script>
+</div>
+<p class="pylab-hint">Drawing helpers on this page: <code>plot(x, y, label)</code>, <code>scatter(x, y, label)</code>, <code>bars(labels, values, title)</code>, <code>show_grid(rows, title)</code> and <code>axes(xlabel, ylabel, title)</code>. They are provided by this site and are not part of Python.</p>
+</section>
+<section class="levelup" id="level-up"><h2>Level up: Apply, Solve, Transfer</h2>
+<p class="levelup-intro">The sections above are <strong>Level 1: Learn</strong>. These three problems climb the next levels: <strong>apply</strong> an idea to real numbers, <strong>solve</strong> a problem by reasoning from first principles, then <strong>transfer</strong> the idea to a new situation. Try each one on paper before you open its solution.</p>
+<div class="challenge lv2"><h3><span class="lv-tag">Level 2 &middot; Apply</span>Answer a business question with groupby</h3>
+<p>A table has one row per sale: shop A sold 2 items at $3.00 and 1 item at $5.00; shop B sold 4 items at $3.00 and 2 items at $5.00. Which shop earned more, and what code gives the answer?</p>
+<details><summary>Show worked solution</summary><div class="solution"><pre>df['revenue'] = df['qty'] * df['price']
+print(df.groupby('shop')['revenue'].sum())</pre><p>The new column is computed row by row: 6.00, 5.00, 12.00 and 10.00. Grouping by shop and summing gives <strong>A: 11.00</strong> and <strong>B: 22.00</strong>.</p><p>The pattern is 'make the column you need, then split, apply, combine'. Most data questions are some version of it.</p></div></details></div>
+<div class="challenge lv3"><h3><span class="lv-tag">Level 3 &middot; Solve</span>The average that misleads</h3>
+<p>Class X has 30 students with a mean score of 60. Class Y has 10 students with a mean of 80. One student reports 'the average score is 70'. Another says 65. Who is right, and which pandas line gives each number?</p>
+<details><summary>Show worked solution</summary><div class="solution"><p><strong>From first principles:</strong> an average is a total divided by a count. Total marks = 30 × 60 + 10 × 80 = 2,600. Students = 40. The average student scored 2,600 / 40 = <strong>65</strong>.</p><p>The figure 70 is the average of the two class averages. It treats a class of 10 as if it mattered as much as a class of 30.</p><pre>df['score'].mean()                           # 65: every student counts once
+df.groupby('class')['score'].mean().mean()   # 70: every class counts once</pre><p>Neither line is a bug. They answer different questions. Before computing any average, decide what one 'unit' is: a student or a class. The same trap appears when averaging accuracy over batches of different sizes.</p></div></details></div>
+<div class="challenge lv4"><h3><span class="lv-tag">Level 4 &middot; Transfer</span>Plan a cleaning job, and get the order right</h3>
+<p>A club's attendance file has names typed in different ways ('Ali ', 'ali', 'ALI'), some rows entered twice, and some missing dates. You must count how many sessions each member attended. Plan the cleaning steps. Does the order matter?</p>
+<details><summary>Show worked solution</summary><div class="solution"><ol><li><strong>Look first.</strong> <code>df.info()</code> and <code>df['name'].value_counts()</code> show the mess before you touch it.</li><li><strong>Standardise the text.</strong> <code>df['name'] = df['name'].str.strip().str.lower()</code>.</li><li><strong>Then remove duplicates.</strong> <code>df = df.drop_duplicates()</code>.</li><li><strong>Deal with missing dates.</strong> A row with no date cannot be counted as a session, so drop it or ask for the data, and record how many rows you removed.</li><li><strong>Check.</strong> Count the rows before and after each step, and confirm that each name now appears in only one form.</li></ol><p><strong>Order matters.</strong> If you drop duplicates before fixing the names, 'Ali ' and 'ali' on the same date look like different rows and both survive, so Ali is counted twice. Cleaning is a sequence of decisions, and each step can only be judged by what it does to the final answer.</p></div></details></div>
+</section>
+        </article>
+
+        <div class="quiz-cta">
+            <a href="pandas-mcq.html" class="quiz-btn">
+                <i class="fas fa-clipboard-check"></i> Take Practice Quiz
+            </a>
+        </div>
+        <!--nav:pager--><nav class="pager" aria-label="Continue"><a class="pg prev" href="../programming/numpy.html"><small><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous topic</small><strong>NumPy</strong></a><a class="pg up" href="../index.html#area-programming"><small><i class="fas fa-arrow-up" aria-hidden="true"></i> Up to</small><strong>Computing topics</strong></a><a class="pg next" href="../programming/pytorch.html"><small>Next topic <i class="fas fa-arrow-right" aria-hidden="true"></i></small><strong>PyTorch</strong></a></nav><!--/nav:pager-->
+    </div>
+<footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p></footer>
+<script src="../static/pyhighlight.js?v=1" defer></script>
+<script src="../static/pylab.js?v=3" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"aaf42988dfbe4a7db5f2a587be5d8792","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="../static/nav.js?v=1" defer></script>
+</body>
+</html>

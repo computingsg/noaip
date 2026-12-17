@@ -1,0 +1,128 @@
+/* SG NOAI Prep: visual glossary (home page). Colours follow the four study areas. */
+.gl { --c: #12c2b0; --cs: #e3f8f5; }
+.gl-math { --c: #ff6f59; --cs: #fff0ec; }
+.gl-prog { --c: #12c2b0; --cs: #e3f8f5; }
+.gl-ai { --c: #6c63ff; --cs: #efeeff; }
+.gl-ps { --c: #f2a516; --cs: #fff6e0; }
+.gl-all { --c: #0b1630; --cs: #e9edf6; }
+.gl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.gl code { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.88em; font-variant-ligatures: none; background: #eef1f7; color: #0b1630; padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+
+/* search, quiz button and filters */
+.gl-tools { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.gl-search { position: relative; flex: 1 1 280px; display: block; }
+.gl-search i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #5a6683; pointer-events: none; }
+.gl-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; padding: 13px 16px 13px 44px; border: 1.5px solid #dde3ee; border-radius: 12px; background: #fff; color: #0b1630; }
+.gl-search input:focus { outline: none; border-color: #12c2b0; box-shadow: 0 0 0 4px rgba(18, 194, 176, 0.18); }
+.gl-quizbtn { font: inherit; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border: 0; border-radius: 12px; background: #0b1630; color: #fff; cursor: pointer; }
+.gl-quizbtn i { color: #ffd166; }
+.gl-quizbtn:hover { background: #13224a; }
+.gl-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.gl-chip { font: inherit; font-size: 0.9rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1.5px solid #dde3ee; background: #fff; color: #1c2540; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.gl-chip::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.gl-chip span { font-weight: 500; color: #5a6683; font-size: 0.82rem; }
+.gl-chip:hover { border-color: var(--c); }
+.gl-chip[aria-pressed="true"] { background: var(--cs); border-color: var(--c); }
+.gl-status { color: #5a6683; font-size: 0.9rem; margin: 0 0 14px; min-height: 1.4em; }
+.gl button:focus-visible, .gl a:focus-visible { outline: 3px solid #12c2b0; outline-offset: 2px; }
+
+/* term cards */
+.gl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 14px; }
+.gl-card { font: inherit; text-align: left; padding: 0; border: 1px solid #dde3ee; border-radius: 14px; background: #fff; color: inherit; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.gl-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(11, 22, 48, 0.1); border-color: var(--c); }
+.gl-card-img { display: block; width: 100%; height: auto; aspect-ratio: 1; background: var(--cs); }
+.gl-card-body { display: block; padding: 10px 12px 13px; border-top: 3px solid var(--c); flex: 1; }
+.gl-card-term { display: block; font-family: 'Space Grotesk', 'Inter', sans-serif; font-weight: 700; font-size: 0.98rem; color: #0b1630; line-height: 1.25; margin-bottom: 5px; overflow-wrap: anywhere; }
+.gl-card-hint { display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 600; color: #5a6683; }
+.gl-card:hover .gl-card-hint, .gl-card:focus-visible .gl-card-hint { color: #0b1630; }
+.gl-more { text-align: center; margin-top: 20px; }
+.gl-more[hidden] { display: none; }
+.gl-more button { font: inherit; font-weight: 600; padding: 11px 22px; border-radius: 10px; border: 1.5px solid #0b1630; background: #fff; color: #0b1630; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.gl-more button:hover { background: #0b1630; color: #fff; }
+
+/* the pop-up for one term, and the quiz */
+.gl-dialog { border: 0; padding: 0; margin: auto; position: fixed; inset: 0; height: fit-content; border-radius: 18px; width: min(780px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); background: #fff; color: #1c2540; box-shadow: 0 30px 80px rgba(11, 22, 48, 0.35); overflow: hidden; }
+.gl-dialog::backdrop { background: rgba(11, 22, 48, 0.6); }
+/* the text scrolls inside .gl-body when it is long; the bar of buttons below it always stays in view */
+.gl-dialog-in { position: relative; display: flex; flex-direction: column; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); box-sizing: border-box; border-top: 6px solid var(--c); }
+.gl-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 26px 26px 20px; }
+.gl-dialog[open] .gl-body { animation: gl-in .22s ease-out; }
+@keyframes gl-in { from { transform: translateY(10px); } to { transform: none; } }
+.gl-close { position: absolute; top: 12px; right: 12px; z-index: 1; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #eef1f7; color: #0b1630; font-size: 1.05rem; cursor: pointer; }
+.gl-close:hover { background: #dde3ee; }
+.gl-term { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; }
+.gl-term-img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 16px; background: var(--cs); }
+.gl-tag { display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #0b1630; background: var(--cs); border-radius: 999px; padding: 4px 11px; margin-right: 44px; }
+.gl-term-text h3 { font-family: 'Space Grotesk', 'Inter', sans-serif; font-size: 1.6rem; line-height: 1.2; color: #0b1630; margin: 10px 0 10px; overflow-wrap: anywhere; }
+.gl-def { font-size: 1.05rem; font-weight: 600; color: #0b1630; line-height: 1.5; margin: 0 0 10px; }
+.gl-expl { color: #3a4563; line-height: 1.6; margin: 0 0 16px; }
+.gl-ex { background: var(--cs); border-left: 4px solid var(--c); border-radius: 0 12px 12px 0; padding: 12px 14px 12px 16px; margin: 0 0 18px; }
+.gl-ex-h { display: flex; align-items: center; gap: 7px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0b1630; margin-bottom: 6px; }
+.gl-ex ul { margin: 0; padding-left: 18px; }
+.gl-ex li { color: #24304d; line-height: 1.55; overflow-wrap: anywhere; }
+.gl-ex li + li { margin-top: 6px; }
+.gl-ex code { background: #fff; }
+.gl-guide { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #0b1630; text-decoration: none; background: var(--cs); border: 1.5px solid var(--c); border-radius: 10px; padding: 9px 14px; }
+.gl-guide:hover { background: var(--c); color: #0b1630; }
+.gl-related { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid #e6eaf2; }
+.gl-related span { font-size: 0.82rem; font-weight: 600; color: #5a6683; margin-right: 4px; }
+.gl-related button { font: inherit; font-size: 0.85rem; padding: 5px 12px; border-radius: 999px; border: 1px solid #dde3ee; background: #fff; color: #1c2540; cursor: pointer; }
+.gl-related button:hover { border-color: var(--c); background: var(--cs); }
+.gl-nav { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 26px 14px; border-top: 1px solid #e6eaf2; background: #fff; }
+.gl-nav span { font-size: 0.85rem; color: #5a6683; }
+.gl-nav button { font: inherit; font-weight: 600; font-size: 0.92rem; padding: 9px 16px; border-radius: 10px; border: 1.5px solid #dde3ee; background: #fff; color: #0b1630; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.gl-nav button:hover:not(:disabled) { border-color: #0b1630; }
+.gl-nav button:disabled { opacity: 0.4; cursor: default; }
+.gl-nav button[hidden] { display: none; }
+.gl-nav button[data-act="quiz-next"] { background: #0b1630; border-color: #0b1630; color: #fff; }
+
+.gl-quiz-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 44px 16px 0; }
+.gl-quiz-head .gl-tag { margin-right: 0; }
+.gl-score { font-weight: 700; color: #0b1630; font-size: 0.92rem; }
+.gl-quiz .gl-term-text h3 { margin-top: 0; }
+.gl-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.gl-options button { font: inherit; font-weight: 600; text-align: left; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #dde3ee; background: #fff; color: #0b1630; cursor: pointer; overflow-wrap: anywhere; }
+.gl-options button:hover:not(:disabled) { border-color: var(--c); background: var(--cs); }
+.gl-options button:disabled { cursor: default; opacity: 0.6; }
+.gl-options button.right { opacity: 1; border-color: #17a673; background: #e6f7f0; }
+.gl-options button.wrong { opacity: 1; border-color: #e0453a; background: #fdecea; }
+.gl-feedback { line-height: 1.55; color: #3a4563; }
+.gl-feedback:empty { display: none; }
+.gl-feedback { padding: 12px 14px; border-radius: 10px; background: #f3f6fb; }
+.gl-feedback.ok { background: #e6f7f0; }
+.gl-feedback.no { background: #fdecea; }
+.gl-feedback strong { color: #0b1630; }
+
+@media (max-width: 680px) {
+  .gl-quizbtn { flex: 1 1 100%; justify-content: center; }
+  .gl-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .gl-body { padding: 20px 16px 16px; }
+  .gl-nav { padding: 10px 16px 12px; }
+  .gl-term { grid-template-columns: 1fr; gap: 14px; }
+  .gl-term-pic { max-width: 170px; margin: 0 auto; }
+  .gl-quiz .gl-term-pic { max-width: 150px; }
+  .gl-term-text h3 { font-size: 1.35rem; }
+  .gl-options { grid-template-columns: 1fr; }
+  .gl-nav button { padding: 9px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .gl-card { transition: none; } .gl-card:hover { transform: none; } .gl-dialog[open] .gl-body { animation: none; } }
+
+/* ---------- the glossary page (glossary.html) ---------- */
+.glp-hero { background: #0b1630; color: #fff; }
+.glp-hero-in { max-width: 1100px; margin: 0 auto; padding: 34px 20px 38px; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; }
+.glp-back { display: inline-flex; align-items: center; gap: 8px; color: #b9c4dd; text-decoration: none; font-size: 0.9rem; margin-bottom: 14px; }
+.glp-back:hover { color: #fff; }
+.glp-hero h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.1; margin: 0 0 12px; color: #fff; }
+.glp-hero h1 span { color: #12c2b0; }
+.glp-hero p { color: #c9d3ea; font-size: 1.05rem; max-width: 600px; margin: 0; line-height: 1.6; }
+.glp-steps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none; }
+.glp-steps li { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 600; color: #fff; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; padding: 6px 13px; }
+.glp-steps i { color: #ffd166; }
+.glp-art { display: grid; grid-template-columns: repeat(2, 104px); gap: 10px; transform: rotate(4deg); }
+.glp-art img { display: block; width: 104px; height: 104px; border-radius: 16px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+.glp-art img:nth-child(odd) { transform: translateY(10px); }
+.glp-main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 40px; }
+@media (max-width: 760px) {
+  .glp-hero-in { grid-template-columns: 1fr; padding: 24px 20px 28px; }
+  .glp-art { display: none; }
+}

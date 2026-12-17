@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Design - NOAI 2027 Prelim Prep</title>
+    <meta name="description" content="Taking an AI model from a notebook to a reliable service: a short study guide with worked examples, for NOAI 2027 preparation.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="../static/mark.png">
+    <link rel="stylesheet" href="../static/site.css?v=12">
+</head>
+<body class="area-problem-solving">
+    <header class="sitebar"><div class="sitebar-inner">
+        <a class="brand" href="../index.html" title="Home"><img src="../static/mark.png" alt=""><span>SG NOAI Prep<small>a ComputingSG community project</small></span></a>
+        <span class="sitebar-tag">Free practice for SG NOAI 2027 &middot; supporting Singapore as host of IOAI 2027</span>
+        <nav class="sitenav" aria-label="Main">
+            <details class="sitenav-topics" data-here="1">
+                <summary><i class="fas fa-book-open" aria-hidden="true"></i><span>Topics</span><i class="fas fa-chevron-down tm-caret" aria-hidden="true"></i></summary>
+                <div class="topics-menu"><div class="tm-col tm-mathematics"><h3><a href="../index.html#area-mathematics"><i class="fas fa-square-root-variable" aria-hidden="true"></i>Mathematics</a></h3><ul><li><a href="../mathematics/linear-algebra.html">Linear Algebra</a><a class="tm-quiz" href="../mathematics/linear-algebra-mcq.html" aria-label="Linear Algebra practice quiz">Quiz</a></li><li><a href="../mathematics/calculus.html">Calculus</a><a class="tm-quiz" href="../mathematics/calculus-mcq.html" aria-label="Calculus practice quiz">Quiz</a></li><li><a href="../mathematics/probability.html">Probability</a><a class="tm-quiz" href="../mathematics/probability-mcq.html" aria-label="Probability practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-programming"><h3><a href="../index.html#area-programming"><i class="fas fa-code" aria-hidden="true"></i>Computing</a></h3><ul><li><a href="../programming/python.html">Python</a><a class="tm-quiz" href="../programming/python-mcq.html" aria-label="Python practice quiz">Quiz</a></li><li><a href="../programming/numpy.html">NumPy</a><a class="tm-quiz" href="../programming/numpy-mcq.html" aria-label="NumPy practice quiz">Quiz</a></li><li><a href="../programming/pandas.html">Pandas</a><a class="tm-quiz" href="../programming/pandas-mcq.html" aria-label="Pandas practice quiz">Quiz</a></li><li><a href="../programming/pytorch.html">PyTorch</a><a class="tm-quiz" href="../programming/pytorch-mcq.html" aria-label="PyTorch practice quiz">Quiz</a></li><li><a href="../programming/debugging.html">Debugging</a><a class="tm-quiz" href="../programming/debugging-mcq.html" aria-label="Debugging practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-ai-ml-dl"><h3><a href="../index.html#area-ai-ml-dl"><i class="fas fa-brain" aria-hidden="true"></i>AI-ML-DL</a></h3><ul><li><a href="../ai-ml-dl/classical-ml.html">Classical ML</a><a class="tm-quiz" href="../ai-ml-dl/classical-ml-mcq.html" aria-label="Classical ML practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/neural-networks.html">Neural Networks</a><a class="tm-quiz" href="../ai-ml-dl/neural-networks-mcq.html" aria-label="Neural Networks practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/computer-vision.html">Computer Vision</a><a class="tm-quiz" href="../ai-ml-dl/computer-vision-mcq.html" aria-label="Computer Vision practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/natural-language-processing.html">Natural Language Processing</a><a class="tm-quiz" href="../ai-ml-dl/natural-language-processing-mcq.html" aria-label="Natural Language Processing practice quiz">Quiz</a></li><li><a href="../ai-ml-dl/generative-ai.html">Generative AI</a><a class="tm-quiz" href="../ai-ml-dl/generative-ai-mcq.html" aria-label="Generative AI practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-problem-solving"><h3><a href="../index.html#area-problem-solving"><i class="fas fa-puzzle-piece" aria-hidden="true"></i>Problem Solving</a></h3><ul><li><a href="../problem-solving/algorithm-design.html">Algorithm Design</a><a class="tm-quiz" href="../problem-solving/algorithm-design-mcq.html" aria-label="Algorithm Design practice quiz">Quiz</a></li><li><a href="../problem-solving/optimisation.html">Optimisation</a><a class="tm-quiz" href="../problem-solving/optimisation-mcq.html" aria-label="Optimisation practice quiz">Quiz</a></li><li class="here"><a href="../problem-solving/system-design.html" aria-current="page">System Design</a><a class="tm-quiz" href="../problem-solving/system-design-mcq.html" aria-label="System Design practice quiz">Quiz</a></li></ul></div><a class="tm-all" href="../index.html#topics">See all 16 topics on the home page <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+            </details>
+        </nav>
+    </div></header>
+    <nav class="crumbs" aria-label="You are here"><ol><li><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i>Home</a></li><li><a href="../index.html#area-problem-solving">Problem Solving</a></li><li aria-current="page"><span>System Design</span></li></ol></nav>
+    <div class="container">
+        <!--nav:tabs--><div class="topic-nav"><div class="topic-tabs" role="navigation" aria-label="System Design"><a href="system-design.html" class="on" aria-current="page"><i class="fas fa-book-open" aria-hidden="true"></i>Study guide</a><a href="system-design-mcq.html"><i class="fas fa-clipboard-check" aria-hidden="true"></i>Practice quiz</a></div><span class="topic-pos">Topic 16 of 16</span></div><!--/nav:tabs-->
+
+        <div class="header">
+            <h1><i class="fas fa-cogs"></i>System Design</h1>
+            <p>Taking an AI model from a notebook to a reliable service</p>
+            <div class="lesson-meta"><span><i class="fas fa-clock"></i>11 min read</span><span><i class="fas fa-layer-group"></i>7 short sections</span><span><i class="fas fa-play"></i>Python lab you can run</span><span><i class="fas fa-stairs"></i>3 level-up problems</span><span><i class="fas fa-clipboard-check"></i>31-question quiz in 4 levels</span></div>
+        </div>
+
+        <nav class="toc"><h2>On this page</h2><ol><li><a href="#lifecycle">The ML lifecycle</a></li><li><a href="#architecture">A typical AI system</a></li><li><a href="#serving">Batch vs real-time predictions</a></li><li><a href="#scaling">Speed and scale</a></li><li><a href="#monitoring">Monitoring and data drift</a></li><li><a href="#responsible">Designing responsibly</a></li><li><a href="#higher-levels">Ideas for the higher levels</a></li><li><a href="#recap">Quick recap</a></li><li><a href="#python-lab">Python lab: simulate and practise</a></li><li><a href="#level-up">Level up: Apply, Solve, Transfer</a></li></ol></nav>
+
+        <article class="lesson">
+<section id="lifecycle"><h2><span class="num">1.</span>The ML lifecycle</h2>
+
+<p>A model is only one part of an AI system. A real project moves through these stages and keeps looping:</p>
+<ol><li><strong>Define the problem</strong> and how success will be measured.</li>
+<li><strong>Collect and clean data</strong>.</li>
+<li><strong>Train and evaluate</strong> models.</li>
+<li><strong>Deploy</strong> the model so others can use it.</li>
+<li><strong>Monitor</strong> it in use, and retrain when it gets worse.</li></ol>
+<div class="callout key"><strong class="label">Key idea</strong><p>Most of the work in real AI projects is in data and deployment, not in choosing the model.</p></div>
+</section>
+<section id="architecture"><h2><span class="num">2.</span>A typical AI system</h2>
+
+<p>Here is how the parts fit together for an app that serves predictions to many users.</p>
+<figure class="figure"><a href="../static/lessons/system-design.jpg" target="_blank" rel="noopener" title="Open full-size diagram"><img src="../static/lessons/system-design.jpg" alt="Users send requests through a load balancer to three model servers, which use a cache and a database; a training pipeline feeds a model registry; monitoring watches the servers" loading="lazy"></a><figcaption>Requests are spread across servers; a separate pipeline trains and registers new models. <span class="zoom-hint">Tap the diagram to enlarge it.</span></figcaption></figure><div class="table-wrap"><table><thead><tr><th>Component</th><th>Job</th></tr></thead><tbody><tr><td>Load balancer</td><td>Spreads incoming requests across several servers</td></tr><tr><td>Model server (API)</td><td>Loads the model and returns predictions</td></tr><tr><td>Cache</td><td>Stores recent answers so repeated requests are instant</td></tr><tr><td>Database</td><td>Stores user data, inputs and results</td></tr><tr><td>Training pipeline</td><td>Retrains the model on new data</td></tr><tr><td>Model registry</td><td>Keeps versions of trained models so you can roll back</td></tr><tr><td>Monitoring</td><td>Tracks speed, errors and prediction quality</td></tr></tbody></table></div>
+</section>
+<section id="serving"><h2><span class="num">3.</span>Batch vs real-time predictions</h2>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th>How</th><th>Example</th></tr></thead><tbody><tr><td>Batch (offline)</td><td>Run the model on lots of data on a schedule, store the results</td><td>Nightly movie recommendations</td></tr><tr><td>Real-time (online)</td><td>Answer each request as it arrives, in milliseconds</td><td>Face unlock on a phone</td></tr></tbody></table></div><div class="example"><div class="example-title"><i class="fas fa-code"></i>A minimal prediction API</div><pre>from fastapi import FastAPI
+import joblib
+
+app = FastAPI()
+model = joblib.load("model.pkl")     <span class="c"># load once at start-up, not per request</span>
+
+@app.post("/predict")
+def predict(features: list[float]):
+    return {"prediction": int(model.predict([features])[0])}</pre></div>
+</section>
+<section id="scaling"><h2><span class="num">4.</span>Speed and scale</h2>
+<div class="table-wrap"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Latency</td><td>Time to answer one request (e.g. 50 ms)</td></tr><tr><td>Throughput</td><td>Requests handled per second</td></tr><tr><td>Horizontal scaling</td><td>Add more servers behind a load balancer</td></tr><tr><td>Vertical scaling</td><td>Give one server more CPU, memory or a GPU</td></tr></tbody></table></div><div class="callout tip"><strong class="label">Exam tip</strong><p>To make a model faster: cache frequent answers, batch requests together on a GPU, or shrink the model (fewer layers, or <strong>quantisation</strong> to lower-precision numbers).</p></div>
+</section>
+<section id="monitoring"><h2><span class="num">5.</span>Monitoring and data drift</h2>
+
+<p>A model that worked at launch can quietly get worse. <strong>Data drift</strong> means the inputs change over time: new slang in messages, a new camera in a factory, different shopping habits. When accuracy drops, retrain on recent data.</p>
+<div class="callout warn"><strong class="label">Common mistake</strong><p>Watch for <strong>data leakage</strong>: information from the test set or the future sneaking into training. It makes offline scores look excellent but the deployed model performs poorly.</p></div>
+</section>
+<section id="responsible"><h2><span class="num">6.</span>Designing responsibly</h2>
+
+<ul><li><strong>Privacy</strong>: collect only the data you need and protect it.</li>
+<li><strong>Fairness</strong>: check accuracy separately for different groups of users.</li>
+<li><strong>Human oversight</strong>: let people review high-stakes decisions.</li>
+<li><strong>Fallbacks</strong>: decide what happens when the model is unsure or the service is down.</li></ul>
+</section>
+<section id="higher-levels"><h2><span class="num">7.</span>Ideas for the higher levels</h2>
+<p>The higher-level questions give you a situation and ask for a design. These are the moves to reach for.</p>
+<div class="table-wrap"><table><thead><tr><th>Idea</th><th>What to remember</th><th>Example</th></tr></thead><tbody><tr><td>Do the rough sums first</td><td>Estimate requests per second, storage per day and time per request before choosing any technology.</td><td>5 million requests a day ≈ 58 per second</td></tr><tr><td>Design for the peak, plus a spare</td><td>Size for the busiest moment and add capacity for a failure. Two servers that are each up 90% of the time give 99%.</td><td>1 - 0.1 × 0.1 = 0.99</td></tr><tr><td>Find the bottleneck</td><td>Measure each step and work on the largest one.</td><td>A 150 ms model inside a 210 ms request</td></tr><tr><td>Throughput against latency</td><td>Batching handles more requests per second but can make each one wait.</td><td>32 images in 80 ms is 400 a second</td></tr><tr><td>Cloud or on-device</td><td>Run the model on the device when it must be instant, private, or work without a signal.</td><td>Face unlock; farm sensors</td></tr><tr><td>Fail gently</td><td>When the model is down, fall back to something simple, never to an error page.</td><td>Show the most popular items</td></tr><tr><td>Release gradually</td><td>Send a small share of traffic to a new model, compare, and keep a quick way back.</td><td>5% of users first</td></tr><tr><td>Keep a person in the loop</td><td>Where mistakes are costly, let the model rank or flag and a qualified person decide.</td><td>X-ray triage</td></tr><tr><td>Match the model to the task</td><td>Send easy requests to a small, cheap model and hard ones to a large one.</td><td>'hi' does not need the biggest model</td></tr><tr><td>Watch for drift and leakage</td><td>Monitor accuracy after launch, and check that every feature really exists at prediction time.</td><td>A spam filter six months on</td></tr><tr><td>Cache repeated inputs</td><td>A cache helps only when the same input comes up again.</td><td>A fixed menu, not each user's new photos</td></tr><tr><td>Feedback loops</td><td>A system retrained on its own choices can narrow what it shows. Add variety and monitor it.</td><td>A news feed that shrinks over months</td></tr></tbody></table></div>
+<div class="callout key"><strong class="label">Key idea</strong>Good design starts from what the users need (speed, privacy, reliability, cost) and then picks the simplest system that delivers it.</div>
+</section>
+            <section class="recap" id="recap"><h2>Quick recap</h2><ul><li>Lifecycle: define → data → train → deploy → monitor → retrain.</li><li>Load balancers spread requests; caches speed up repeat answers; registries version models.</li><li>Batch predictions run on a schedule; real-time predictions answer each request instantly.</li><li>Latency is time per request; throughput is requests per second.</li><li>Monitor for data drift and avoid data leakage.</li></ul></section>
+<section class="pylabs" id="python-lab"><h2>Python lab: simulate and practise</h2>
+<p class="pylab-intro">These boxes run real Python inside your browser, on your own device. Nothing needs installing. Press <strong>Run</strong> to start; the first run takes a few seconds while Python loads. Change any of the code and run it again: you cannot break anything, and <strong>Reset</strong> brings the original back. Start with the simulation, then climb the three exercises. <strong>Check answer</strong> tests your code and gives a hint if it is not right yet.</p>
+
+<div class="pylab sim" id="lab-sim" data-packages="">
+<h3><span class="lv-tag">Simulation</span>When requests arrive faster than servers can answer</h3>
+<div class="pylab-task"><p>Requests arrive every second, and a 20-second rush doubles the traffic from second 40. Whatever the servers cannot finish waits in a queue.</p><ul><li>With 80 requests a second and 2 servers, how long does the queue take to clear after the rush?</li><li>How many servers keep the queue empty even during the rush?</li><li>What happens if the normal traffic is already above the capacity?</li></ul></div>
+<div class="pylab-params"><label>Requests arriving per second <output>80</output><input type="range" data-name="arrivals" min="10" max="200" step="5" value="80" data-default="80"></label><label>Servers <output>2</output><input type="range" data-name="servers" min="1" max="10" step="1" value="2" data-default="2"></label><label>Requests one server finishes per second <output>50</output><input type="range" data-name="per_server" min="10" max="100" step="5" value="50" data-default="50"></label></div>
+<div class="pylab-bar"><button type="button" class="pylab-run primary">Run</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<p class="pylab-codecap">The code behind the simulation. Change it and press Run to see what happens.</p>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: When requests arrive faster than servers can answer" rows="20"># arrivals, servers and per_server come from the sliders above.
+import random
+
+random.seed(3)
+capacity = int(servers * per_server)       # requests the system can finish each second
+waiting = 0
+queue = []
+for second in range(120):
+    rush = 2 if 40 &lt;= second &lt; 60 else 1   # a 20-second rush with double the traffic
+    arrived = sum(1 for _ in range(int(arrivals * rush * 2)) if random.random() &lt; 0.5)
+    waiting = max(0, waiting + arrived - capacity)
+    queue.append(waiting)
+
+plot(queue, label=&#x27;requests waiting&#x27;)
+axes(xlabel=&#x27;seconds&#x27;, ylabel=&#x27;queue length&#x27;)
+print(&#x27;Capacity:&#x27;, capacity, &#x27;requests per second&#x27;)
+print(&#x27;Longest queue:&#x27;, max(queue), &#x27;requests&#x27;)
+print(&#x27;Longest wait: about&#x27;, round(max(queue) / capacity, 1), &#x27;seconds&#x27;)
+print(&#x27;Still waiting at the end:&#x27;, queue[-1])</textarea>
+</div>
+<div class="pylab lv2" id="lab-ex-1" data-packages="">
+<h3><span class="lv-tag">Level 2 &middot; Apply</span>Back-of-envelope sums</h3>
+<div class="pylab-task"><p>Turn the two rough calculations from the guide into functions. A day has 86,400 seconds, and you cannot rent part of a server.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Back-of-envelope sums" rows="13">import math
+
+def per_second(requests_per_day):
+    &quot;&quot;&quot;Average requests per second.&quot;&quot;&quot;
+    return 0   # replace this line
+
+def servers_needed(peak_per_second, one_server_handles, spare=1):
+    &quot;&quot;&quot;Whole servers needed for the peak, plus spare servers in case one fails.&quot;&quot;&quot;
+    return 0   # replace this line
+
+print(round(per_second(5_000_000)))    # 58
+print(servers_needed(290, 100))        # 4</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">import math
+
+def per_second(requests_per_day):
+    return requests_per_day / 86400
+
+def servers_needed(peak_per_second, one_server_handles, spare=1):
+    return math.ceil(peak_per_second / one_server_handles) + spare
+
+print(round(per_second(5_000_000)))
+print(servers_needed(290, 100))</pre></details>
+<script type="text/x-python" class="pylab-check">
+assert abs(per_second(86400) - 1) < 1e-9 and abs(per_second(5_000_000) - 57.87) < 0.01, 'per_second should divide by the 86,400 seconds in a day.'
+def _t(a, b, s, want):
+    got = servers_needed(a, b, s)
+    assert got == want, 'servers_needed(%d, %d, spare=%d) should be %d, but you returned %s. Round the division up with math.ceil, then add the spares.' % (a, b, s, want, got)
+_t(290, 100, 1, 4)
+_t(300, 100, 1, 4)
+_t(301, 100, 2, 6)
+_t(50, 100, 0, 1)
+</script>
+</div>
+<div class="pylab lv3" id="lab-ex-2" data-packages="">
+<h3><span class="lv-tag">Level 3 &middot; Solve</span>Add a cache</h3>
+<div class="pylab-task"><p>The same menu items are translated again and again, and every call to the model costs time and money. Change <code>translate</code> so that the model is called only once for each different text.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Add a cache" rows="18">calls = 0
+
+def slow_model(text):
+    &quot;&quot;&quot;Pretend this is an expensive model call.&quot;&quot;&quot;
+    global calls
+    calls += 1
+    return text.upper()
+
+cache = {}
+
+def translate(text):
+    &quot;&quot;&quot;Return slow_model(text), but call the model only once for each different text.&quot;&quot;&quot;
+    return slow_model(text)
+
+for text in [&#x27;menu&#x27;, &#x27;rice&#x27;, &#x27;menu&#x27;, &#x27;menu&#x27;, &#x27;rice&#x27;, &#x27;tea&#x27;]:
+    translate(text)
+print(&#x27;Model calls:&#x27;, calls)    # should print 3</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">calls = 0
+
+def slow_model(text):
+    global calls
+    calls += 1
+    return text.upper()
+
+cache = {}
+
+def translate(text):
+    if text not in cache:               <span class="c"># a new input: ask the model once and remember the answer</span>
+        cache[text] = slow_model(text)
+    return cache[text]
+
+for text in ['menu', 'rice', 'menu', 'menu', 'rice', 'tea']:
+    translate(text)
+print('Model calls:', calls)</pre></details>
+<script type="text/x-python" class="pylab-check">
+_before = calls
+_out = [translate(t) for t in ['aa', 'bb', 'aa', 'aa', 'cc', 'bb']]
+assert _out == ['AA', 'BB', 'AA', 'AA', 'CC', 'BB'], 'translate must still return the right answers. You returned %s.' % _out
+assert calls - _before == 3, 'For 3 different texts the model should be called 3 times, but it was called %d times. Look in the cache first, and store each new answer in it.' % (calls - _before)
+</script>
+</div>
+<div class="pylab lv4" id="lab-ex-3" data-packages="">
+<h3><span class="lv-tag">Level 4 &middot; Transfer</span>Route requests and fail gently</h3>
+<div class="pylab-task"><p>Combine two design ideas in one function: send easy requests to a cheap model, and never show the user an error. Read the docstring carefully, including what counts as a short question.</p></div>
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Route requests and fail gently" rows="15">def answer(question, small_model, large_model):
+    &quot;&quot;&quot;Send short questions (fewer than 8 words) to the small model and the rest to the large one.
+    If the chosen model raises an error, try the other one.
+    If both fail, return &#x27;Sorry, please try again later.&#x27;&quot;&quot;&quot;
+    return large_model(question)   # replace this line
+
+def small(q):
+    return &#x27;small model: &#x27; + q
+
+def large(q):
+    return &#x27;large model: &#x27; + q
+
+print(answer(&#x27;What is AI?&#x27;, small, large))
+print(answer(&#x27;Explain how gradient descent finds the minimum of a loss function&#x27;, small, large))</textarea>
+<div class="pylab-bar"><button type="button" class="pylab-run">Run</button><button type="button" class="pylab-checkbtn primary">Check answer</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
+<div class="pylab-out" hidden></div>
+<details><summary>Show a solution</summary><pre class="pylab-solution">def answer(question, small_model, large_model):
+    if len(question.split()) &lt; 8:
+        order = [small_model, large_model]
+    else:
+        order = [large_model, small_model]
+    for model in order:
+        try:
+            return model(question)
+        except Exception:
+            pass                        <span class="c"># this model failed: try the next one</span>
+    return 'Sorry, please try again later.'
+
+def small(q):
+    return 'small model: ' + q
+
+def large(q):
+    return 'large model: ' + q
+
+print(answer('What is AI?', small, large))
+print(answer('Explain how gradient descent finds the minimum of a loss function', small, large))</pre></details>
+<script type="text/x-python" class="pylab-check">
+def _s(q):
+    return 'S'
+def _l(q):
+    return 'L'
+def _bad(q):
+    raise RuntimeError('model is down')
+_short = 'what is ai'
+_long = 'one two three four five six seven eight nine'
+def _t(q, a, b, want, why):
+    try:
+        got = answer(q, a, b)
+    except Exception as e:
+        raise AssertionError(why + ' Your function let the error escape (%s). Wrap the model call in try / except.' % type(e).__name__)
+    assert got == want, why + ' Expected %r, but you returned %r.' % (want, got)
+_t(_short, _s, _l, 'S', 'A question with fewer than 8 words should go to the small model.')
+_t(_long, _s, _l, 'L', 'A question with 8 or more words should go to the large model.')
+_t('a b c d e f g h', _s, _l, 'L', 'A question with exactly 8 words is not short, so it goes to the large model.')
+_t(_short, _bad, _l, 'L', 'If the small model fails, try the large one.')
+_t(_long, _s, _bad, 'S', 'If the large model fails, try the small one.')
+_t(_long, _bad, _bad, 'Sorry, please try again later.', 'If both models fail, return the apology.')
+</script>
+</div>
+<p class="pylab-hint">Drawing helpers on this page: <code>plot(x, y, label)</code>, <code>scatter(x, y, label)</code>, <code>bars(labels, values, title)</code>, <code>show_grid(rows, title)</code> and <code>axes(xlabel, ylabel, title)</code>. They are provided by this site and are not part of Python.</p>
+</section>
+<section class="levelup" id="level-up"><h2>Level up: Apply, Solve, Transfer</h2>
+<p class="levelup-intro">The sections above are <strong>Level 1: Learn</strong>. These three problems climb the next levels: <strong>apply</strong> an idea to real numbers, <strong>solve</strong> a problem by reasoning from first principles, then <strong>transfer</strong> the idea to a new situation. Try each one on paper before you open its solution.</p>
+<div class="challenge lv2"><h3><span class="lv-tag">Level 2 &middot; Apply</span>Work out how many servers you need</h3>
+<p>An app receives 5 million requests a day. At its busiest it gets 3 times the average rate. One server handles 40 requests per second. How many servers are needed?</p>
+<details><summary>Show worked solution</summary><div class="solution"><ol><li><strong>Average rate:</strong> 5,000,000 / 86,400 seconds ≈ 58 requests per second.</li><li><strong>Peak rate:</strong> 3 × 58 ≈ 174 requests per second.</li><li><strong>Servers for the peak:</strong> 174 / 40 ≈ 4.4, so <strong>5</strong>.</li><li><strong>Spare capacity:</strong> add one, so that losing a server at peak time does not bring the app down: <strong>6</strong>.</li></ol><p>Always design for the peak and not the average. Rough sums like this, done before building anything, are a core engineering skill.</p></div></details></div>
+<div class="challenge lv3"><h3><span class="lv-tag">Level 3 &middot; Solve</span>Find the bottleneck before you optimise</h3>
+<p>Handling one image takes: loading 20 ms, preprocessing 30 ms, model 150 ms and postprocessing 10 ms. The target is 100 ms in total. A teammate offers to make preprocessing twice as fast. Is that the right place to start? What must be true to reach the target?</p>
+<details><summary>Show worked solution</summary><div class="solution"><p><strong>Total now:</strong> 20 + 30 + 150 + 10 = 210 ms.</p><ul><li><strong>Preprocessing twice as fast:</strong> saves 15 ms, giving 195 ms. Barely any change.</li><li><strong>Model twice as fast:</strong> saves 75 ms, giving 135 ms. Much better, but still over.</li><li><strong>What the target needs:</strong> the other three steps add up to 60 ms, so the model may take at most 40 ms. It must become nearly 4 times faster.</li></ul><p><strong>Ways to get there:</strong> a smaller or quantised model, a GPU, smaller input images, or caching the results for repeated images.</p><p>The principle: the largest part limits how much you can gain, so measure first and work on the biggest part. Speeding up a step that takes 14% of the time can never save more than 14%.</p></div></details></div>
+<div class="challenge lv4"><h3><span class="lv-tag">Level 4 &middot; Transfer</span>Design a canteen queue predictor</h3>
+<p>Your school wants a screen that shows how long the canteen queue will be in 10 minutes' time. Design the whole system: data, model, serving, monitoring, and what happens when something breaks.</p>
+<details><summary>Show worked solution</summary><div class="solution"><ul><li><strong>Data:</strong> a count of people in the queue every minute (from a door counter or a camera that outputs only a number), plus the time, the day of the week and the timetable.</li><li><strong>Model:</strong> regression that predicts the queue length 10 minutes ahead. Baseline: the average for that time and day.</li><li><strong>Serving:</strong> a new prediction every minute is plenty, so a small scheduled job will do. There is no need for a large real-time system.</li><li><strong>Monitoring:</strong> ten minutes later you know the true answer, so compare automatically and track the error. Expect drift during exam weeks and special events.</li><li><strong>Privacy:</strong> store counts, never images or faces.</li><li><strong>Failure plan:</strong> if the sensor goes offline, show the historical average with a 'typical for this time' label instead of a wrong number.</li></ul><p>Every topic in this section appears here: choosing batch or real-time, sizing the system, monitoring and drift. Good design starts from what the users need, and then picks the simplest system that meets it.</p></div></details></div>
+</section>
+        </article>
+
+        <div class="quiz-cta">
+            <a href="system-design-mcq.html" class="quiz-btn">
+                <i class="fas fa-clipboard-check"></i> Take Practice Quiz
+            </a>
+        </div>
+        <!--nav:pager--><nav class="pager" aria-label="Continue"><a class="pg prev" href="../problem-solving/optimisation.html"><small><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous topic</small><strong>Optimisation</strong></a><a class="pg up" href="../index.html#area-problem-solving"><small><i class="fas fa-arrow-up" aria-hidden="true"></i> Up to</small><strong>Problem Solving topics</strong></a><a class="pg next" href="../glossary.html"><small>Next <i class="fas fa-arrow-right" aria-hidden="true"></i></small><strong>Visual glossary</strong></a></nav><!--/nav:pager-->
+    </div>
+<footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p></footer>
+<script src="../static/pyhighlight.js?v=1" defer></script>
+<script src="../static/pylab.js?v=3" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"aaf42988dfbe4a7db5f2a587be5d8792","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="../static/nav.js?v=1" defer></script>
+</body>
+</html>

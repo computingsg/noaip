@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOAI 2027 Preliminary Round Preparation · SG NOAI Prep</title>
+    <meta name="description" content="Free study guides and practice quizzes for the NOAI 2027 Preliminary Round and Final Assessment. A ComputingSG community project.">
+    <link rel="icon" href="static/mark.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="static/site.css?v=12">
+    <style>
+        /* Home page only */
+        .hero {
+            position: relative;
+            background: var(--ink) url('static/hero.jpg') center right / cover no-repeat;
+            color: #fff;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(90deg, rgba(11,22,48,0.96) 0%, rgba(11,22,48,0.85) 45%, rgba(11,22,48,0.15) 100%);
+        }
+        .hero-inner { position: relative; max-width: 1100px; margin: 0 auto; padding: 72px 20px 84px; }
+
+        /* SG62 badge, doubles as the day / night toggle */
+        .sg-badge {
+            position: absolute; top: 28px; right: 20px; width: 104px; height: 104px; z-index: 2;
+            padding: 0; border: 0; background: none; cursor: pointer;
+            border-radius: 50%; overflow: hidden;
+            box-shadow: 0 0 0 6px rgba(255,255,255,0.1), 0 0 40px rgba(255,255,255,0.35);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .sg-badge:hover { transform: scale(1.06); }
+        .sg-badge:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+        .sg-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .sg-badge .badge-day { display: none; }
+        body.day .sg-badge .badge-day { display: block; }
+        body.day .sg-badge .badge-night { display: none; }
+
+        body.day .hero { background-color: #dff1fb; background-image: url('static/hero-day.jpg'); color: var(--ink); }
+        body.day .hero::before { background: linear-gradient(90deg, rgba(245,250,255,0.95) 0%, rgba(245,250,255,0.82) 45%, rgba(245,250,255,0) 100%); }
+        body.day .hero p { color: #34405e; }
+        body.day .eyebrow { color: #0b8f82; border-color: rgba(11,143,130,0.45); }
+        body.day .btn-ghost { color: var(--ink); border-color: rgba(11,22,48,0.3); }
+        body.day .btn-ghost:hover { border-color: var(--ink); }
+        body.day .sg-badge { box-shadow: 0 0 0 6px rgba(255,255,255,0.6), 0 10px 30px rgba(238,37,54,0.35); }
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+            color: var(--teal); border: 1px solid rgba(18,194,176,0.5); padding: 6px 12px; border-radius: 999px;
+            margin-bottom: 20px;
+        }
+        .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; max-width: 640px; margin-bottom: 18px; }
+        .hero h1 span { color: var(--coral); }
+        .hero p { max-width: 560px; color: #c9d3ea; font-size: 1.1rem; margin-bottom: 28px; }
+        .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+            padding: 12px 22px; border-radius: 10px; font-weight: 600;
+        }
+        .btn-primary { background: var(--teal); color: var(--ink); }
+        .btn-primary:hover { background: #3ad8c7; }
+        .btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+        .btn-ghost:hover { border-color: #fff; }
+
+        main { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .section { margin: 56px 0; }
+        .section-title { font-size: 1.7rem; color: var(--ink); margin-bottom: 6px; }
+        .section-sub { color: var(--muted); margin-bottom: 24px; }
+
+        .about {
+            margin-top: -40px; position: relative;
+            background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+            padding: 28px 32px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px;
+            box-shadow: 0 20px 40px rgba(11,22,48,0.08);
+        }
+        .about p { color: #3a4560; margin-bottom: 12px; }
+        .about p:last-child { margin-bottom: 0; }
+        .about a { color: #0f7f74; font-weight: 600; }
+        .about-areas { background: var(--paper); border-radius: 12px; padding: 18px 20px; }
+        .about-areas h3 { font-size: 1rem; color: var(--ink); margin-bottom: 10px; }
+        .about-areas ul { list-style: none; }
+        .about-areas li { padding: 6px 0; border-bottom: 1px dashed var(--line); color: #3a4560; font-size: 0.95rem; }
+        .about-areas li:last-child { border-bottom: 0; }
+        .about-areas b { color: var(--ink); }
+
+        .rounds { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .round {
+            background: var(--ink); color: #fff; border-radius: var(--radius); padding: 28px;
+            position: relative; overflow: hidden;
+        }
+        .round::after {
+            content: attr(data-letter); position: absolute; right: 18px; bottom: -30px;
+            font-family: 'Space Grotesk', sans-serif; font-size: 9rem; font-weight: 700; color: rgba(255,255,255,0.06);
+        }
+        .round h3 { font-size: 1.6rem; margin: 0 0 12px; color: var(--teal); display: flex; align-items: center; gap: 10px; }
+        .round.b h3 { color: var(--coral); }
+        .round p { color: #c9d3ea; margin-bottom: 10px; position: relative; z-index: 1; }
+        .round p strong { color: #fff; }
+        .round .note { font-size: 0.9rem; color: #8f9bb8; margin: 0; }
+        .launch {
+            display: inline-flex; align-items: center; gap: 6px; margin: 0;
+            font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+            padding: 5px 11px; border-radius: 999px; position: relative; z-index: 1;
+            color: var(--teal); background: rgba(18,194,176,0.12); border: 1px solid rgba(18,194,176,0.35);
+        }
+        .round-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; position: relative; z-index: 1; }
+        .round-head h3 { margin: 0; }
+        .round.b .launch { color: var(--coral); background: rgba(255,111,89,0.12); border-color: rgba(255,111,89,0.4); }
+
+        .areas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .area {
+            background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+            padding: 22px; border-top: 5px solid var(--c);
+        }
+        .area.math { --c: #ff6f59; --cs: #fff0ec; }
+        .area.prog { --c: #12c2b0; --cs: #e3f8f5; }
+        .area.ai { --c: #6c63ff; --cs: #efeeff; }
+        .area.ps { --c: #f2a516; --cs: #fff6e0; }
+        .area-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+        .area-head i {
+            width: 42px; height: 42px; border-radius: 10px; background: var(--cs); color: var(--c);
+            display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem;
+        }
+        .area-head h3 { font-size: 1.2rem; color: var(--ink); }
+        .area ul { list-style: none; }
+        .area a {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 9px 10px; margin: 0 -10px; border-radius: 8px;
+            color: var(--text); text-decoration: none; font-weight: 500; font-size: 0.97rem;
+        }
+        .area a::after { content: '\2192'; color: var(--c); opacity: 0; transform: translateX(-4px); transition: all .15s; }
+        .area a:hover { background: var(--cs); }
+        .area a:hover::after { opacity: 1; transform: none; }
+        .area a i { color: var(--c); width: 18px; text-align: center; margin-right: 8px; }
+        .area a span { display: flex; align-items: center; flex: 1; }
+
+        .resources { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+        .resource {
+            background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+        }
+        .resource h3 { font-size: 1.05rem; color: var(--ink); margin-bottom: 8px; display: flex; gap: 10px; align-items: center; }
+        .resource h3 i { color: var(--teal); }
+        .resource p { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+        .resource a { color: #0f7f74; font-weight: 600; word-break: break-word; }
+
+        .home-footer { background: var(--ink); color: #b9c4dd; margin-top: 64px; }
+        .home-footer-inner {
+            max-width: 1100px; margin: 0 auto; padding: 32px 20px;
+            display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-start;
+        }
+        .home-footer p { font-size: 0.9rem; max-width: 720px; margin-bottom: 8px; }
+        .home-footer a { color: var(--teal); }
+        .home-footer .brand { margin-bottom: 12px; }
+        .footer-logo { display: block; width: 210px; max-width: 60vw; height: auto; }
+
+        /* Visual glossary teaser */
+        .gloss-teaser {
+            display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center;
+            background: linear-gradient(120deg, #0b1630 0%, #13224a 60%, #1c2f66 100%);
+            color: #fff; border-radius: 20px; padding: 32px 36px; overflow: hidden;
+        }
+        .gloss-eyebrow {
+            display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 700;
+            letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px;
+        }
+        .gloss-teaser h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); line-height: 1.15; color: #fff; margin-bottom: 10px; }
+        .gloss-teaser p { color: #c9d3ea; max-width: 480px; margin-bottom: 20px; }
+        .gloss-cards { display: grid; grid-template-columns: repeat(4, 112px); gap: 12px; }
+        .gloss-card {
+            display: block; background: #fff; border-radius: 14px; overflow: hidden; text-decoration: none;
+            box-shadow: 0 12px 26px rgba(0,0,0,0.35); transition: transform .18s;
+        }
+        .gloss-card:nth-child(odd) { transform: rotate(-3deg) translateY(6px); }
+        .gloss-card:nth-child(even) { transform: rotate(3deg) translateY(-6px); }
+        .gloss-card:hover, .gloss-card:focus-visible { transform: translateY(-6px) scale(1.05); }
+        .gloss-card img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+        .gloss-card span {
+            display: block; padding: 7px 8px 9px; font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+            font-size: 0.78rem; line-height: 1.2; color: var(--ink); border-top: 3px solid var(--teal); text-align: center;
+        }
+        .gloss-card.math span { border-color: #ff6f59; }
+        .gloss-card.prog span { border-color: #12c2b0; }
+        .gloss-card.ai span { border-color: #6c63ff; }
+        .gloss-card.ps span { border-color: #f2a516; }
+        @media (max-width: 960px) {
+            .gloss-teaser { grid-template-columns: 1fr; padding: 26px 22px 30px; gap: 26px; }
+            .gloss-cards { grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 460px; }
+            .gloss-card span { font-size: 0.66rem; padding: 6px 2px 7px; white-space: nowrap; }
+        }
+        @media (prefers-reduced-motion: reduce) { .gloss-card { transition: none; } }
+
+        @media (max-width: 1024px) { .areas { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) {
+            .hero { background-position: 70% center; }
+            .hero::before { background: rgba(11,22,48,0.85); }
+            .hero-inner { padding: 48px 20px 72px; }
+            body.day .hero::before { background: rgba(245,250,255,0.85); }
+            .sg-badge { width: 64px; height: 64px; top: 16px; }
+            .about { grid-template-columns: 1fr; padding: 22px; }
+            .areas { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="sitebar"><div class="sitebar-inner">
+        <a class="brand" href="index.html" title="Home"><img src="static/mark.png" alt=""><span>SG NOAI Prep<small>a ComputingSG community project</small></span></a>
+        <span class="sitebar-tag">Free practice for SG NOAI 2027 &middot; supporting Singapore as host of IOAI 2027</span>
+        <nav class="sitenav" aria-label="Main">
+            <details class="sitenav-topics">
+                <summary><i class="fas fa-book-open" aria-hidden="true"></i><span>Topics</span><i class="fas fa-chevron-down tm-caret" aria-hidden="true"></i></summary>
+                <div class="topics-menu"><div class="tm-col tm-mathematics"><h3><a href="index.html#area-mathematics"><i class="fas fa-square-root-variable" aria-hidden="true"></i>Mathematics</a></h3><ul><li><a href="mathematics/linear-algebra.html">Linear Algebra</a><a class="tm-quiz" href="mathematics/linear-algebra-mcq.html" aria-label="Linear Algebra practice quiz">Quiz</a></li><li><a href="mathematics/calculus.html">Calculus</a><a class="tm-quiz" href="mathematics/calculus-mcq.html" aria-label="Calculus practice quiz">Quiz</a></li><li><a href="mathematics/probability.html">Probability</a><a class="tm-quiz" href="mathematics/probability-mcq.html" aria-label="Probability practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-programming"><h3><a href="index.html#area-programming"><i class="fas fa-code" aria-hidden="true"></i>Computing</a></h3><ul><li><a href="programming/python.html">Python</a><a class="tm-quiz" href="programming/python-mcq.html" aria-label="Python practice quiz">Quiz</a></li><li><a href="programming/numpy.html">NumPy</a><a class="tm-quiz" href="programming/numpy-mcq.html" aria-label="NumPy practice quiz">Quiz</a></li><li><a href="programming/pandas.html">Pandas</a><a class="tm-quiz" href="programming/pandas-mcq.html" aria-label="Pandas practice quiz">Quiz</a></li><li><a href="programming/pytorch.html">PyTorch</a><a class="tm-quiz" href="programming/pytorch-mcq.html" aria-label="PyTorch practice quiz">Quiz</a></li><li><a href="programming/debugging.html">Debugging</a><a class="tm-quiz" href="programming/debugging-mcq.html" aria-label="Debugging practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-ai-ml-dl"><h3><a href="index.html#area-ai-ml-dl"><i class="fas fa-brain" aria-hidden="true"></i>AI-ML-DL</a></h3><ul><li><a href="ai-ml-dl/classical-ml.html">Classical ML</a><a class="tm-quiz" href="ai-ml-dl/classical-ml-mcq.html" aria-label="Classical ML practice quiz">Quiz</a></li><li><a href="ai-ml-dl/neural-networks.html">Neural Networks</a><a class="tm-quiz" href="ai-ml-dl/neural-networks-mcq.html" aria-label="Neural Networks practice quiz">Quiz</a></li><li><a href="ai-ml-dl/computer-vision.html">Computer Vision</a><a class="tm-quiz" href="ai-ml-dl/computer-vision-mcq.html" aria-label="Computer Vision practice quiz">Quiz</a></li><li><a href="ai-ml-dl/natural-language-processing.html">Natural Language Processing</a><a class="tm-quiz" href="ai-ml-dl/natural-language-processing-mcq.html" aria-label="Natural Language Processing practice quiz">Quiz</a></li><li><a href="ai-ml-dl/generative-ai.html">Generative AI</a><a class="tm-quiz" href="ai-ml-dl/generative-ai-mcq.html" aria-label="Generative AI practice quiz">Quiz</a></li></ul></div><div class="tm-col tm-problem-solving"><h3><a href="index.html#area-problem-solving"><i class="fas fa-puzzle-piece" aria-hidden="true"></i>Problem Solving</a></h3><ul><li><a href="problem-solving/algorithm-design.html">Algorithm Design</a><a class="tm-quiz" href="problem-solving/algorithm-design-mcq.html" aria-label="Algorithm Design practice quiz">Quiz</a></li><li><a href="problem-solving/optimisation.html">Optimisation</a><a class="tm-quiz" href="problem-solving/optimisation-mcq.html" aria-label="Optimisation practice quiz">Quiz</a></li><li><a href="problem-solving/system-design.html">System Design</a><a class="tm-quiz" href="problem-solving/system-design-mcq.html" aria-label="System Design practice quiz">Quiz</a></li></ul></div><a class="tm-all" href="index.html#topics">See all 16 topics on the home page <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+            </details>
+        </nav>
+    </div></header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <button type="button" class="sg-badge" id="skyToggle" aria-label="SG62: switch between day and night skyline" title="Switch day / night">
+                <img class="badge-night" src="static/sg62-night.svg" alt="">
+                <img class="badge-day" src="static/sg62.svg" alt="">
+            </button>
+            <div class="eyebrow"><i class="fas fa-bolt"></i> Singapore&rsquo;s NOAI 2027 Preparation</div>
+            <h1>Get ready for the National Olympiad in <span>Artificial Intelligence</span></h1>
+            <p>Free study guides and practice quizzes across maths, computing, AI and problem solving for students in Singapore.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#topics"><i class="fas fa-book-open"></i> Start studying</a>
+                <a class="btn btn-ghost" href="https://noai.aisingapore.org/noai-2027/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> Official NOAI 2027 info</a>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <section class="about">
+            <div>
+                <p><strong>Singapore is hosting the International Olympiad in Artificial Intelligence (IOAI) in 2027</strong>, organised by AI Singapore and NTU with the support of MOE and MDDI. This site is a volunteer effort by the ComputingSG community to help more students take part and do well.</p>
+                <p>The National Olympiad in Artificial Intelligence (NOAI) is organised by AI Singapore (AISG). It aims to nurture interest and talent in AI among students in MOE schools regardless of their prior experience, focusing on fundamental AI concepts and programming skills. Top performers from the Final Assessment may be invited to the IOAI Selection Test run by NTU.</p>
+                <p>Always check the official details at <a href="https://noai.aisingapore.org/noai-2027/" target="_blank" rel="noopener">noai.aisingapore.org/noai-2027</a>. This is an independent community resource, not an official one.</p>
+            </div>
+            <div class="about-areas">
+                <h3>NOAI Scope</h3>
+                <ul>
+                    <li><b>Mathematics:</b> linear algebra, calculus, probability, optimisation</li>
+                    <li><b>Computing:</b> Python, NumPy, Pandas, PyTorch, debugging</li>
+                    <li><b>AI/ML/DL:</b> classical ML, neural networks, computer vision, NLP, GenAI</li>
+                    <li><b>Problem solving:</b> algorithm design, debugging, optimisation, system design</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Two practice rounds</h2>
+            <p class="section-sub">Modelled on the format of the NOAI Preliminary Round and Final Assessment.</p>
+            <div class="rounds">
+                <div class="round" data-letter="A">
+                    <div class="round-head">
+                        <h3><i class="fas fa-list-check"></i> Round A</h3>
+                        <div class="launch"><i class="fas fa-gifts"></i> Launching Christmas</div>
+                    </div>
+                    <p>1.5-hour quiz of 150 multiple-choice questions.</p>
+                </div>
+                <div class="round b" data-letter="B">
+                    <div class="round-head">
+                        <h3><i class="fas fa-laptop-code"></i> Round B</h3>
+                        <div class="launch"><i class="fas fa-star"></i> Launching Chinese New Year</div>
+                    </div>
+                    <p><strong>Section 1:</strong> 20 multiple-choice questions on fundamental AI concepts, algorithms and principles.</p>
+                    <p><strong>Section 2:</strong> 3 Python programming tasks on classical machine learning, computer vision and natural language processing.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="topics">
+            <h2 class="section-title">Study by topic</h2>
+            <p class="section-sub">Each topic has a study guide and a practice set that climbs four levels: Learn, Apply, Solve and Transfer. Every guide also has a Python lab that runs in your browser.</p>
+            <div class="areas">
+                <div class="area math" id="area-mathematics">
+                    <div class="area-head"><i class="fas fa-square-root-variable"></i><h3>Mathematics</h3></div>
+                    <ul>
+                        <li><a href="mathematics/linear-algebra.html"><span><i class="fas fa-vector-square"></i>Linear Algebra</span></a></li>
+                        <li><a href="mathematics/calculus.html"><span><i class="fas fa-chart-line"></i>Calculus</span></a></li>
+                        <li><a href="mathematics/probability.html"><span><i class="fas fa-dice"></i>Probability</span></a></li>
+                        <li><a href="problem-solving/optimisation.html"><span><i class="fas fa-arrow-trend-down"></i>Optimisation</span></a></li>
+                    </ul>
+                </div>
+                <div class="area prog" id="area-programming">
+                    <div class="area-head"><i class="fas fa-code"></i><h3>Computing</h3></div>
+                    <ul>
+                        <li><a href="programming/python.html"><span><i class="fab fa-python"></i>Python</span></a></li>
+                        <li><a href="programming/numpy.html"><span><i class="fas fa-th"></i>NumPy</span></a></li>
+                        <li><a href="programming/pandas.html"><span><i class="fas fa-table"></i>Pandas</span></a></li>
+                        <li><a href="programming/pytorch.html"><span><i class="fas fa-fire"></i>PyTorch</span></a></li>
+                        <li><a href="programming/debugging.html"><span><i class="fas fa-bug"></i>Debugging</span></a></li>
+                    </ul>
+                </div>
+                <div class="area ai" id="area-ai-ml-dl">
+                    <div class="area-head"><i class="fas fa-brain"></i><h3>AI-ML-DL</h3></div>
+                    <ul>
+                        <li><a href="ai-ml-dl/classical-ml.html"><span><i class="fas fa-robot"></i>Classical ML</span></a></li>
+                        <li><a href="ai-ml-dl/neural-networks.html"><span><i class="fas fa-network-wired"></i>Neural Networks</span></a></li>
+                        <li><a href="ai-ml-dl/computer-vision.html"><span><i class="fas fa-eye"></i>Computer Vision</span></a></li>
+                        <li><a href="ai-ml-dl/natural-language-processing.html"><span><i class="fas fa-language"></i>Natural Language Processing</span></a></li>
+                        <li><a href="ai-ml-dl/generative-ai.html"><span><i class="fas fa-wand-magic-sparkles"></i>Generative AI</span></a></li>
+                    </ul>
+                </div>
+                <div class="area ps" id="area-problem-solving">
+                    <div class="area-head"><i class="fas fa-puzzle-piece"></i><h3>Problem Solving</h3></div>
+                    <ul>
+                        <li><a href="problem-solving/algorithm-design.html"><span><i class="fas fa-sitemap"></i>Algorithm Design</span></a></li>
+                        <li><a href="programming/debugging.html"><span><i class="fas fa-bug"></i>Debugging</span></a></li>
+                        <li><a href="problem-solving/optimisation.html"><span><i class="fas fa-arrow-trend-down"></i>Optimisation</span></a></li>
+                        <li><a href="problem-solving/system-design.html"><span><i class="fas fa-cogs"></i>System Design</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="glossary">
+            <div class="gloss-teaser">
+                <div class="gloss-text">
+                    <span class="gloss-eyebrow"><i class="fas fa-images"></i> Visual glossary</span>
+                    <h2>Speak the language of AI</h2>
+                    <p>Every big idea starts with a word. Meet over 200 key terms as picture cards, guess what each one means, then reveal the answer and test yourself.</p>
+                    <a class="btn btn-primary" href="glossary.html"><i class="fas fa-wand-magic-sparkles"></i> Explore the glossary</a>
+                </div>
+                <div class="gloss-cards">
+                    <a class="gloss-card math" href="glossary.html#term-gradient"><img src="static/glossary/gradient.webp" alt="" width="480" height="480" loading="lazy"><span>Gradient</span></a>
+                    <a class="gloss-card prog" href="glossary.html#term-tensor"><img src="static/glossary/tensor.webp" alt="" width="480" height="480" loading="lazy"><span>Tensor</span></a>
+                    <a class="gloss-card ai" href="glossary.html#term-neuron"><img src="static/glossary/neuron.webp" alt="" width="480" height="480" loading="lazy"><span>Neuron</span></a>
+                    <a class="gloss-card ps" href="glossary.html#term-recursion"><img src="static/glossary/recursion.webp" alt="" width="480" height="480" loading="lazy"><span>Recursion</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">More learning resources</h2>
+            <p class="section-sub">Hand-picked for self-directed learners.</p>
+            <div class="resources">
+                <div class="resource">
+                    <h3><i class="fas fa-graduation-cap"></i> IOAI Education Hub</h3>
+                    <p>Learning resources from the International Olympiad in Artificial Intelligence.</p>
+                    <a href="https://ioai-official.org/resources/" target="_blank" rel="noopener">ioai-official.org/resources</a>
+                </div>
+                <div class="resource">
+                    <h3><i class="fas fa-square-root-variable"></i> Maths for ML &amp; Data Science</h3>
+                    <p>DeepLearning.AI specialisation for building the mathematical foundations of AI. Free plan available.</p>
+                    <a href="https://www.deeplearning.ai/courses/mathematics-for-machine-learning-and-data-science-specialization/" target="_blank" rel="noopener">deeplearning.ai</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="home-footer">
+        <div class="home-footer-inner">
+            <div>
+                <a class="brand" href="index.html"><img src="static/mark.png" alt=""><span>SG NOAI Prep<small>a ComputingSG community project</small></span></a>
+                <p>A community project by ComputingSG to support Singapore's hosting of IOAI 2027, organised by AI Singapore and NTU with MOE and MDDI. This site is independent and is not affiliated with or endorsed by the NOAI organisers, MOE or MDDI.</p>
+            </div>
+            <img class="footer-logo" src="static/computingsg.png" alt="computing&lt;SG&gt;" width="720" height="109" loading="lazy">
+        </div>
+    </footer>
+<script>
+    (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('sky'); } catch (e) {}
+        var h = new Date().getHours();
+        var day = saved ? saved === 'day' : (h >= 7 && h < 19);
+        document.body.classList.toggle('day', day);
+        document.getElementById('skyToggle').addEventListener('click', function () {
+            var isDay = document.body.classList.toggle('day');
+            try { localStorage.setItem('sky', isDay ? 'day' : 'night'); } catch (e) {}
+        });
+    })();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"aaf42988dfbe4a7db5f2a587be5d8792","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="static/nav.js?v=1" defer></script>
+</body>
+</html>
