@@ -7,7 +7,7 @@
     <meta name="description" content="Building and training neural networks with tensors and autograd: a short study guide with worked examples, for NOAI 2027 preparation.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" href="../static/mark.png">
-    <link rel="stylesheet" href="../static/site.css?v=12">
+    <link rel="stylesheet" href="../static/site.css?v=13">
 </head>
 <body class="area-programming">
     <header class="sitebar"><div class="sitebar-inner">
@@ -142,11 +142,12 @@ print(f&#x27;Final loss = {losses[-1]:.4f}&#x27;)</textarea>
 <div class="pylab lv2" id="lab-ex-1" data-packages="numpy">
 <h3><span class="lv-tag">Level 2 &middot; Apply</span>Shapes through a layer</h3>
 <div class="pylab-task"><p>NumPy arrays and PyTorch tensors follow the same shape rules. Flatten the batch of images, then pass it through a linear layer.</p></div>
-<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Shapes through a layer" rows="11">import numpy as np
+<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Shapes through a layer" rows="12">import numpy as np
 
-images = np.zeros((32, 1, 28, 28))    # a batch of 32 greyscale images
-W = np.zeros((784, 10))               # a linear layer: 784 inputs, 10 outputs
-b = np.zeros(10)
+rng = np.random.default_rng(0)
+images = rng.random((32, 1, 28, 28))    # a batch of 32 greyscale images
+W = rng.normal(0, 0.1, (784, 10))       # a linear layer: 784 inputs, 10 outputs
+b = np.arange(10) / 10                  # one bias for each output
 
 flat = images      # reshape so that each image becomes one row of 784 numbers
 scores = None      # apply the layer: flat times W, plus b
@@ -156,17 +157,23 @@ print(flat.shape, None if scores is None else scores.shape)</textarea>
 <div class="pylab-out" hidden></div>
 <details><summary>Show a solution</summary><pre class="pylab-solution">import numpy as np
 
-images = np.zeros((32, 1, 28, 28))
-W = np.zeros((784, 10))
-b = np.zeros(10)
+rng = np.random.default_rng(0)
+images = rng.random((32, 1, 28, 28))
+W = rng.normal(0, 0.1, (784, 10))
+b = np.arange(10) / 10
 
 flat = images.reshape(32, -1)    <span class="c"># in PyTorch: images.view(32, -1) or nn.Flatten()</span>
 scores = flat @ W + b            <span class="c"># in PyTorch: nn.Linear(784, 10)(flat)</span>
 
 print(flat.shape, scores.shape)</pre></details>
 <script type="text/x-python" class="pylab-check">
-assert flat.shape == (32, 784), 'flat should have shape (32, 784), but it has %s. Use images.reshape(32, -1).' % (flat.shape,)
-assert scores is not None and scores.shape == (32, 10), 'scores should have shape (32, 10): ten scores for each of the 32 images. Use flat @ W + b.'
+import numpy as _np
+assert _np.shape(images) == (32, 1, 28, 28) and _np.shape(W) == (784, 10) and _np.shape(b) == (10,), 'Keep images, W and b as they were given. Select Reset to get them back.'
+_flat = _np.asarray(images, dtype=float).reshape(32, -1)
+assert _np.shape(flat) == (32, 784), 'flat should have shape (32, 784), but it has %s. Use images.reshape(32, -1).' % (_np.shape(flat),)
+assert _np.allclose(flat, _flat), 'flat has the right shape, but its numbers are not in the same order as the images. Use images.reshape(32, -1) so that each image becomes one row.'
+assert scores is not None and _np.shape(scores) == (32, 10), 'scores should have shape (32, 10): ten scores for each of the 32 images. Use flat @ W + b.'
+assert _np.allclose(scores, _flat @ _np.asarray(W) + _np.asarray(b)), 'scores has the right shape, but not the right values. Multiply flat by W with @, then add b.'
 </script>
 </div>
 <div class="pylab lv3" id="lab-ex-2" data-packages="numpy">
@@ -281,7 +288,7 @@ assert batches([], 4) == [], 'An empty list should give no batches.'
     </div>
 <footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p></footer>
 <script src="../static/pyhighlight.js?v=1" defer></script>
-<script src="../static/pylab.js?v=3" defer></script>
+<script src="../static/pylab.js?v=4" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"aaf42988dfbe4a7db5f2a587be5d8792","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script src="../static/nav.js?v=1" defer></script>
 </body>

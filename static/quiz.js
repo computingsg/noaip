@@ -58,12 +58,13 @@
       qDiv.innerHTML =
         '<div class="question-header">' +
           '<div class="question-number">Question ' + (index + 1) + '</div>' +
-          '<button class="reset-btn" onclick="resetQuestion(' + index + ')">Reset</button>' +
+          '<button type="button" class="reset-btn" onclick="resetQuestion(' + index + ')" aria-label="Reset question ' + (index + 1) + '">Reset</button>' +
         '</div>' +
-        '<div class="question-text">' + q.question + '</div>' +
-        '<div class="options">' +
+        '<div class="question-text" id="qtext-' + index + '">' + q.question + '</div>' +
+        '<div class="options" role="group" aria-labelledby="qtext-' + index + '">' +
           q.options.map(function (opt, i) {
-            return '<div class="option" onclick="checkAnswer(' + index + ', ' + i + ', this)" data-index="' + i + '">' + opt + '</div>';
+            // real buttons: reachable with Tab, answered with Enter or Space
+            return '<button type="button" class="option" onclick="checkAnswer(' + index + ', ' + i + ', this)" data-index="' + i + '">' + opt + '</button>';
           }).join('') +
         '</div>' +
         '<div class="explanation" id="explanation-' + index + '"></div>';
@@ -73,37 +74,70 @@
     if (window.PyHighlight) window.PyHighlight.all(container);
   }
 
+  // One always-present live region, so that screen readers announce the result of each answer.
+  var live = document.createElement('div');
+  live.className = 'sr-only';
+  live.setAttribute('role', 'status');
+  live.setAttribute('aria-live', 'polite');
+  document.body.appendChild(live);
+  function announce(html) {
+    var tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    live.textContent = '';
+    setTimeout(function () { live.textContent = tmp.textContent; }, 60);
+  }
+
+  function mark(option, text) {
+    var note = document.createElement('span');
+    note.className = 'sr-only opt-mark';
+    note.textContent = ' (' + text + ')';
+    option.appendChild(note);
+  }
+
   window.checkAnswer = function (qIndex, optIndex, element) {
     if (element.classList.contains('selected')) return;
     var question = questions[qIndex];
     var options = element.parentElement.children;
+    var right = optIndex === question.correct;
     for (var k = 0; k < options.length; k++) {
       options[k].classList.add('selected');
-      if (options[k].dataset.index == question.correct) options[k].classList.add('correct');
+      options[k].setAttribute('aria-disabled', 'true');   // still focusable, so the answers can be read again
+      if (options[k].dataset.index == question.correct) {
+        options[k].classList.add('correct');
+        mark(options[k], right ? 'your answer, correct' : 'correct answer');
+      }
     }
     var box = document.getElementById('explanation-' + qIndex);
-    if (optIndex === question.correct) {
-      element.classList.add('correct');
+    if (right) {
       box.className = 'explanation correct';
       box.innerHTML = '<strong>✓ Correct!</strong><br>' + question.explanation;
       result[qIndex] = true;
     } else {
       element.classList.add('incorrect');
+      mark(element, 'your answer, incorrect');
       box.className = 'explanation incorrect';
       box.innerHTML = '<strong>✗ Incorrect.</strong><br>' + question.explanation;
       result[qIndex] = false;
     }
     box.style.display = 'block';
     if (window.PyHighlight) window.PyHighlight.all(box);
+    announce((right ? 'Correct. ' : 'Incorrect. ') + question.explanation);
     updateScores();
   };
 
   window.resetQuestion = function (index) {
     var q = document.getElementById('q-' + index);
-    q.querySelectorAll('.option').forEach(function (opt) { opt.className = 'option'; });
+    q.querySelectorAll('.option').forEach(function (opt) {
+      opt.className = 'option';
+      opt.removeAttribute('aria-disabled');
+      opt.querySelectorAll('.opt-mark').forEach(function (m) { m.remove(); });
+    });
     document.getElementById('explanation-' + index).style.display = 'none';
     delete result[index];
+    announce('Question ' + (index + 1) + ' reset.');
     updateScores();
+    var first = q.querySelector('.option');
+    if (first) first.focus();
   };
 
   render();

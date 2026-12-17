@@ -375,12 +375,21 @@ def _lab_run(code, check, params):
 
         var fit = function () { area.rows = Math.max(4, area.value.split('\n').length + 1); paint(); };
         fit();
-        area.addEventListener('input', fit);
+        // A verdict belongs to the code that was checked. Once the code changes, say so.
+        var outdated = function () {
+            var v = out.querySelector('.pylab-verdict');
+            if (!v || v.classList.contains('stale')) return;
+            v.className = 'pylab-verdict stale';
+            v.innerHTML = '<strong>Code changed.</strong> This result was for your earlier code. Select Check answer to test it again.';
+        };
+        var edited = function () { fit(); outdated(); };
+        area.addEventListener('input', edited);
         area.addEventListener('keydown', function (e) {
             if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {
                 e.preventDefault();
                 var s = area.selectionStart;
                 area.setRangeText('    ', s, area.selectionEnd, 'end');
+                edited();    // setRangeText fires no input event
             } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
                 e.preventDefault();
                 go(false);
@@ -409,7 +418,8 @@ def _lab_run(code, check, params):
         };
 
         function go(withCheck, quiet) {
-            var mine = ++token;
+            var mine = ++token, sent = area.value;
+            clearTimeout(debounce);
             if (!quiet) buttons.forEach(function (b) { b.disabled = true; });
             exec({
                 code: area.value, check: withCheck ? check : '', params: params(), packages: packages,
@@ -420,6 +430,7 @@ def _lab_run(code, check, params):
                 buttons.forEach(function (b) { b.disabled = false; });
                 status.textContent = '';
                 if (res) show(res, withCheck);
+                if (res && withCheck && area.value !== sent) outdated();
             });
         }
 
@@ -428,6 +439,7 @@ def _lab_run(code, check, params):
         if (checkBtn) checkBtn.addEventListener('click', function () { go(true); });
         if (resetBtn) resetBtn.addEventListener('click', function () {
             token++;
+            clearTimeout(debounce);    // a slider moved just before Reset must not run afterwards
             area.value = original;
             fit();
             out.hidden = true;
