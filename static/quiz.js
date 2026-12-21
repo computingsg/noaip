@@ -1,5 +1,8 @@
 /* Shared quiz renderer. Each quiz page defines `const questions = [...]` first.
-   A question may carry `level` (1 to 4); questions without one are Level 1. */
+   A question may carry `level` (1 to 4); questions without one are Level 1.
+
+   Progress is saved on the device (localStorage). Questions are shuffled inside each level and the
+   options of every question are shuffled too; the saved "seed" keeps that order the same after a refresh. */
 (function () {
   var LEVELS = {
     1: { name: 'Learn', blurb: 'Recall and understand the key ideas. Make these secure before you climb.' },
@@ -12,23 +15,131 @@
 
   function levelOf(q) { return q.level || 1; }
 
+  /* ---------- stable question IDs, so saved answers survive new or reordered questions ---------- */
+  function hash(s) {
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+    return h;
+  }
+  var ids = [], used = {};
+  questions.forEach(function (q, i) {
+    var id = hash(q.question).toString(36);
+    if (used[id]) id += '-' + i;
+    used[id] = true;
+    ids.push(id);
+  });
+
+  /* ---------- saved state ---------- */
+  var KEY = 'noaip:quiz:' + location.pathname.split('/').pop().replace(/-mcq\.html$/, '');
+  var state = { v: 1, seed: newSeed(), answers: {}, retries: {} };
+  var canSave = true;
+  function newSeed() { return Math.floor(Math.random() * 2147483646) + 1; }
+  function load() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (raw && raw.v === 1 && raw.seed) {
+        state.seed = raw.seed;
+        state.answers = raw.answers || {};
+        state.retries = raw.retries || {};
+      }
+    } catch (e) { canSave = false; }
+  }
+  function save() {
+    if (!canSave) return;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { canSave = false; }
+  }
+
+  /* ---------- repeatable shuffling ---------- */
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffled(list, random) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(random() * (i + 1));
+      var t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    return a;
+  }
+  function optionOrder(index) {
+    var n = questions[index].options.length, order = [];
+    for (var i = 0; i < n; i++) order.push(i);
+    return shuffled(order, rng(state.seed + hash(ids[index]) + 7919 * (state.retries[ids[index]] || 0)));
+  }
+
+  /* ---------- scores and the tool bar ---------- */
   function updateScores() {
+    var answered = 0, right = 0;
     Object.keys(LEVELS).forEach(function (l) {
       var el = document.getElementById('lv-score-' + l);
-      if (!el) return;
-      var total = 0, right = 0;
+      var total = 0, ok = 0;
       questions.forEach(function (q, i) {
-        if (levelOf(q) == l) { total++; if (result[i] === true) right++; }
+        if (levelOf(q) == l) { total++; if (result[i] === true) ok++; }
       });
-      el.textContent = right + ' / ' + total;
+      if (el) el.textContent = ok + ' / ' + total;
     });
+    questions.forEach(function (q, i) {
+      if (i in result) { answered++; if (result[i]) right++; }
+    });
+    var wrong = answered - right, n = questions.length;
+    var progress = document.getElementById('quiz-progress');
+    if (progress) {
+      progress.innerHTML = answered === n
+        ? '<strong>Finished: ' + right + ' of ' + n + ' correct (' + Math.round(100 * right / n) + '%).</strong>'
+        : '<strong>' + answered + ' of ' + n + ' answered</strong>' + (answered ? ', ' + right + ' correct' : '');
+      var bar = document.getElementById('quiz-bar');
+      bar.style.width = (100 * answered / n) + '%';
+    }
+    var retry = document.getElementById('retry-wrong');
+    if (retry) {
+      retry.disabled = wrong === 0;
+      retry.innerHTML = '<i class="fas fa-rotate-left" aria-hidden="true"></i> Retry incorrect' + (wrong ? ' (' + wrong + ')' : '');
+    }
+    var all = document.getElementById('reset-all');
+    if (all) all.disabled = answered === 0;
+  }
+
+  function optionsHtml(index) {
+    var q = questions[index];
+    return optionOrder(index).map(function (i) {
+      // real buttons: reachable with Tab, answered with Enter or Space
+      return '<button type="button" class="option" onclick="checkAnswer(' + index + ', ' + i + ', this)" data-index="' + i + '">' + q.options[i] + '</button>';
+    }).join('');
   }
 
   function render() {
     container.innerHTML = '';
+    result = {};
     var present = [];
     questions.forEach(function (q) { if (present.indexOf(levelOf(q)) < 0) present.push(levelOf(q)); });
     present.sort();
+
+    var tools = document.createElement('div');
+    tools.className = 'quiz-tools';
+    tools.innerHTML =
+      '<div class="quiz-tools-row">' +
+        '<p class="quiz-progress" id="quiz-progress" role="status"></p>' +
+        '<div class="quiz-actions">' +
+          '<button type="button" id="retry-wrong" class="quiz-tool"></button>' +
+          '<button type="button" id="reset-all" class="quiz-tool"><i class="fas fa-shuffle" aria-hidden="true"></i> Reset all</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="quiz-meter" aria-hidden="true"><span id="quiz-bar"></span></div>' +
+      '<p class="quiz-saved">' + (canSave
+        ? '<i class="fas fa-floppy-disk" aria-hidden="true"></i> Your answers are saved on this device. Reset all clears them and shuffles the questions and options.'
+        : '<i class="fas fa-circle-info" aria-hidden="true"></i> Your browser is blocking saved progress, so answers will be lost if you leave this page.') + '</p>';
+    container.appendChild(tools);
+    document.getElementById('retry-wrong').addEventListener('click', retryIncorrect);
+    document.getElementById('reset-all').addEventListener('click', resetAll);
 
     if (present.length > 1) {
       var ladder = document.createElement('nav');
@@ -41,9 +152,17 @@
       container.appendChild(ladder);
     }
 
+    // questions keep their level, and are shuffled inside it
+    var random = rng(state.seed), order = [];
+    present.forEach(function (l) {
+      var inLevel = [];
+      questions.forEach(function (q, i) { if (levelOf(q) === l) inLevel.push(i); });
+      order = order.concat(shuffled(inLevel, random));
+    });
+
     var last = 0;
-    questions.forEach(function (q, index) {
-      var l = levelOf(q);
+    order.forEach(function (index, position) {
+      var q = questions[index], l = levelOf(q);
       if (l !== last && present.length > 1) {
         var head = document.createElement('div');
         head.className = 'level-head lv' + l;
@@ -57,18 +176,19 @@
       qDiv.id = 'q-' + index;
       qDiv.innerHTML =
         '<div class="question-header">' +
-          '<div class="question-number">Question ' + (index + 1) + '</div>' +
-          '<button type="button" class="reset-btn" onclick="resetQuestion(' + index + ')" aria-label="Reset question ' + (index + 1) + '">Reset</button>' +
+          '<div class="question-number">Question ' + (position + 1) + '</div>' +
+          '<button type="button" class="reset-btn" onclick="resetQuestion(' + index + ')" aria-label="Reset question ' + (position + 1) + '">Reset</button>' +
         '</div>' +
         '<div class="question-text" id="qtext-' + index + '">' + q.question + '</div>' +
-        '<div class="options" role="group" aria-labelledby="qtext-' + index + '">' +
-          q.options.map(function (opt, i) {
-            // real buttons: reachable with Tab, answered with Enter or Space
-            return '<button type="button" class="option" onclick="checkAnswer(' + index + ', ' + i + ', this)" data-index="' + i + '">' + opt + '</button>';
-          }).join('') +
-        '</div>' +
+        '<div class="options" role="group" aria-labelledby="qtext-' + index + '">' + optionsHtml(index) + '</div>' +
         '<div class="explanation" id="explanation-' + index + '"></div>';
       container.appendChild(qDiv);
+    });
+
+    // put back the answers saved earlier
+    questions.forEach(function (q, i) {
+      var chosen = state.answers[ids[i]];
+      if (typeof chosen === 'number' && chosen >= 0 && chosen < q.options.length) answer(i, chosen, true);
     });
     updateScores();
     if (window.PyHighlight) window.PyHighlight.all(container);
@@ -94,51 +214,91 @@
     option.appendChild(note);
   }
 
-  window.checkAnswer = function (qIndex, optIndex, element) {
-    if (element.classList.contains('selected')) return;
+  /* Show the outcome of choosing option `optIndex` (its place in the question's own list). */
+  function answer(qIndex, optIndex, quiet) {
     var question = questions[qIndex];
-    var options = element.parentElement.children;
+    var options = document.querySelectorAll('#q-' + qIndex + ' .option');
     var right = optIndex === question.correct;
     for (var k = 0; k < options.length; k++) {
+      var own = Number(options[k].dataset.index);
       options[k].classList.add('selected');
       options[k].setAttribute('aria-disabled', 'true');   // still focusable, so the answers can be read again
-      if (options[k].dataset.index == question.correct) {
+      if (own === question.correct) {
         options[k].classList.add('correct');
         mark(options[k], right ? 'your answer, correct' : 'correct answer');
+      } else if (own === optIndex) {
+        options[k].classList.add('incorrect');
+        mark(options[k], 'your answer, incorrect');
       }
     }
     var box = document.getElementById('explanation-' + qIndex);
-    if (right) {
-      box.className = 'explanation correct';
-      box.innerHTML = '<strong>✓ Correct!</strong><br>' + question.explanation;
-      result[qIndex] = true;
-    } else {
-      element.classList.add('incorrect');
-      mark(element, 'your answer, incorrect');
-      box.className = 'explanation incorrect';
-      box.innerHTML = '<strong>✗ Incorrect.</strong><br>' + question.explanation;
-      result[qIndex] = false;
-    }
+    box.className = 'explanation ' + (right ? 'correct' : 'incorrect');
+    box.innerHTML = '<strong>' + (right ? '✓ Correct!' : '✗ Incorrect.') + '</strong><br>' + question.explanation;
     box.style.display = 'block';
+    result[qIndex] = right;
     if (window.PyHighlight) window.PyHighlight.all(box);
-    announce((right ? 'Correct. ' : 'Incorrect. ') + question.explanation);
+    if (!quiet) announce((right ? 'Correct. ' : 'Incorrect. ') + question.explanation);
+  }
+
+  window.checkAnswer = function (qIndex, optIndex, element) {
+    if (element.classList.contains('selected')) return;
+    answer(qIndex, optIndex, false);
+    state.answers[ids[qIndex]] = optIndex;
+    save();
     updateScores();
   };
 
-  window.resetQuestion = function (index) {
+  /* Clear one question and give its options a new order. */
+  function clearQuestion(index) {
     var q = document.getElementById('q-' + index);
-    q.querySelectorAll('.option').forEach(function (opt) {
-      opt.className = 'option';
-      opt.removeAttribute('aria-disabled');
-      opt.querySelectorAll('.opt-mark').forEach(function (m) { m.remove(); });
-    });
-    document.getElementById('explanation-' + index).style.display = 'none';
     delete result[index];
-    announce('Question ' + (index + 1) + ' reset.');
+    delete state.answers[ids[index]];
+    state.retries[ids[index]] = (state.retries[ids[index]] || 0) + 1;
+    q.querySelector('.options').innerHTML = optionsHtml(index);
+    var box = document.getElementById('explanation-' + index);
+    box.style.display = 'none';
+    box.className = 'explanation';
+    box.innerHTML = '';
+    if (window.PyHighlight) window.PyHighlight.all(q.querySelector('.options'));
+    return q;
+  }
+
+  window.resetQuestion = function (index) {
+    var q = clearQuestion(index);
+    save();
+    announce('Question reset. Its options are in a new order.');
     updateScores();
     var first = q.querySelector('.option');
     if (first) first.focus();
   };
 
+  function retryIncorrect() {
+    var wrong = [];
+    // in the order shown on the page
+    container.querySelectorAll('.question-container').forEach(function (el) {
+      var i = Number(el.id.slice(2));
+      if (result[i] === false) wrong.push(i);
+    });
+    if (!wrong.length) return;
+    wrong.forEach(clearQuestion);
+    save();
+    updateScores();
+    announce(wrong.length + (wrong.length === 1 ? ' question is' : ' questions are') + ' ready to try again.');
+    var first = document.getElementById('q-' + wrong[0]);
+    first.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var option = first.querySelector('.option');
+    if (option) option.focus({ preventScroll: true });
+  }
+
+  function resetAll() {
+    if (!window.confirm('Clear all your answers for this quiz and shuffle the questions?')) return;
+    state = { v: 1, seed: newSeed(), answers: {}, retries: {} };
+    save();
+    render();
+    announce('Quiz reset. The questions and options are in a new order.');
+    container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  load();
   render();
 })();
