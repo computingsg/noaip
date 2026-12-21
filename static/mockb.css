@@ -1,0 +1,79 @@
+/* Round B mock assessment (mockb.html). Builds on mock.css (the .mk- pieces) and the .pylab styles in site.css. */
+.mb-sections { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mb-section { border: 2px solid var(--line); border-radius: 12px; background: var(--paper); padding: 16px 16px 12px; display: flex; flex-direction: column; }
+.mb-section strong { font-family: 'Space Grotesk', sans-serif; font-size: 1.08rem; color: var(--ink); margin: 6px 0 6px; }
+.mb-section p { margin: 0 0 10px; color: var(--text); font-size: 0.95rem; }
+.mb-sec-tag { align-self: flex-start; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #0b6b62; background: #e3f8f5; padding: 3px 9px; border-radius: 6px; }
+.mb-sec-foot { margin: auto 0 0 !important; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.mb-sec-foot span { font-size: 0.82rem; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+.mb-fine { font-size: 0.88rem; color: var(--muted); margin: 10px 0 0; }
+.mb-about { margin: 0 0 18px; }
+
+/* the paper */
+.mb-navlabel { margin: 12px 0 0; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.mb-navlabel + .mk-grid { margin-top: 8px; }
+.mb-taskgrid { grid-template-columns: repeat(3, 1fr); }
+.mb-taskgrid button { height: auto; min-height: 48px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; }
+.mb-taskgrid button small { font-weight: 500; font-size: 0.74rem; opacity: 0.8; }
+.mb-title { font-size: 1.4rem; margin: 2px 0 12px; color: var(--ink); border: 0; padding: 0; line-height: 1.2; }
+.mb-title span, .mb-result h3 span { display: block; font-family: inherit; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #5b52e0; margin-bottom: 4px; }
+.mb-statement { color: var(--text); }
+.mb-statement p { margin: 0 0 10px; line-height: 1.6; }
+.mb-statement code, .mb-lab code, .mb-part-msg code { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.9em; background: rgba(11, 22, 48, 0.07); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.mb-statement pre, pre.mb-code { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.84rem; line-height: 1.5; background: var(--ink); color: #d7e3ff; padding: 12px 14px; border-radius: 10px; overflow-x: auto; margin: 0 0 12px; white-space: pre; tab-size: 4; }
+.mb-part { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+.mb-part h3 { font-size: 1.02rem; margin: 0 0 8px; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+.mb-part h3 span { font-family: inherit; font-size: 0.76rem; font-weight: 700; color: #8a5200; background: #fff6e0; border: 1px solid #f2d48a; border-radius: 999px; padding: 2px 10px; }
+.mb-part > :last-child { margin-bottom: 0; }
+.mb-lab { --lv: #0e9e90; --lv-soft: #e3f8f5; margin-bottom: 14px; }
+.mb-lab h3 { margin-bottom: 10px; }
+.mb-lab .pylab-bar button i { margin-right: 4px; font-size: 0.82em; }
+.mb-lab .mb-fine { margin: 8px 0 0; }
+
+/* results */
+.mk-ring small { text-align: center; }
+a.mk-btn { text-decoration: none; }
+.mb-marking { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; background: #efeeff; border: 1.5px solid #b9b4ff; color: var(--ink); border-radius: 14px; padding: 14px 18px; margin-bottom: 18px; font-weight: 500; }
+.mb-marking[hidden] { display: none; }
+.mb-marking i { color: #5b52e0; }
+.mb-marking.stuck { background: #fff6e0; border-color: #f2a516; }
+.mb-marking.stuck i { color: #b56a00; }
+.mb-result { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; background: var(--paper); }
+.mb-result:last-child { margin-bottom: 0; }
+.mb-result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.mb-result h3 { margin: 0; font-size: 1.12rem; color: var(--ink); }
+.mb-result-marks { white-space: nowrap; color: var(--muted); font-size: 0.95rem; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+.mb-result-marks strong { color: var(--ink); font-size: 1.1rem; }
+.mb-parts { list-style: none; margin: 0 0 6px; padding: 0; }
+.mb-parts li { display: grid; grid-template-columns: 28px 92px minmax(0, 1fr); gap: 4px 10px; align-items: start; padding: 9px 0; border-top: 1px solid var(--line); }
+.mb-tick { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; background: #e7ebf3; color: var(--muted); }
+.mb-parts li.ok .mb-tick { background: var(--ok); color: #fff; }
+.mb-parts li.no .mb-tick { background: var(--bad); color: #fff; }
+.mb-part-name { font-weight: 600; color: var(--ink); }
+.mb-part-name small { display: block; font-weight: 400; color: var(--muted); font-size: 0.82rem; }
+.mb-part-msg { color: var(--text); font-size: 0.93rem; line-height: 1.5; overflow-wrap: anywhere; }
+.mb-parts li.ok .mb-part-msg { color: #0f6b4b; }
+.mb-more { border-top: 1px solid var(--line); padding: 8px 0 0; margin-top: 8px; }
+.mb-more summary { cursor: pointer; font-weight: 600; color: var(--ink); min-height: 30px; }
+.mb-more summary:focus-visible { outline: 3px solid #6c63ff; outline-offset: 2px; }
+.mb-more[open] summary { margin-bottom: 10px; }
+.mb-more pre.mb-code { margin: 0; }
+
+@media (max-width: 700px) {
+  .mb-sections { grid-template-columns: 1fr; }
+  .mb-title { font-size: 1.2rem; }
+  .mb-statement pre, pre.mb-code { font-size: 0.76rem; padding: 10px 12px; }
+  .mb-result { padding: 14px 12px; }
+  .mb-result-head { flex-direction: column; gap: 8px; }
+  .mb-parts li { grid-template-columns: 28px minmax(0, 1fr); }
+  .mb-part-msg { grid-column: 2; }
+  .mb-lab { padding: 14px 12px; }
+}
+@media print { .mb-lab .pylab-bar, .mb-marking { display: none; } }
+
+/* the two ways to do Section 2 */
+.mb-way strong i { color: #0e9e90; margin-right: 6px; }
+.mb-sec-tag.alt { color: #8a2c14; background: #fff0ec; }
+.mb-way .mb-sec-tag.alt ~ strong i { color: #e0553f; }
+.mb-way-links { margin: auto 0 0 !important; display: flex; flex-wrap: wrap; gap: 8px; }
+.mb-way-links .mk-btn { font-size: 0.9rem; padding: 9px 14px; }

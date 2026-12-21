@@ -70,12 +70,15 @@ def _lab_run(code, check, params):
     _axes.clear()
     ns = {'__name__': '__main__', 'plot': plot, 'scatter': scatter, 'axes': axes, 'bars': bars, 'show_grid': show_grid}
     ns.update(json.loads(params))
+    given = ns.pop('_setup', None)    # code that prepares data for a task, run before the learner's code
     out = {'error': None, 'check': None, 'hint': None}
     buf = io.StringIO()
     old = sys.stdout
     sys.stdout = buf
     try:
         try:
+            if given:
+                exec(compile(given, '<given>', 'exec'), ns)
             exec(compile(code, '<your code>', 'exec'), ns)
         except Exception as e:
             out['error'] = _describe(e)
@@ -470,5 +473,5 @@ def _lab_run(code, check, params):
     function init() { document.querySelectorAll('.pylab').forEach(setup); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-    window.PyLab = { exec: exec, repaint: function () { document.querySelectorAll('textarea.pylab-code').forEach(function (a) { a.dispatchEvent(new Event('input')); }); } };
+    window.PyLab = { exec: exec, charts: renderCharts, repaint: function () { document.querySelectorAll('textarea.pylab-code').forEach(function (a) { a.dispatchEvent(new Event('input')); }); } };
 })();
