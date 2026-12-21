@@ -9,15 +9,28 @@
     var D = window.MOCKB;
     if (!root || !D) return;
 
-    var MCQ = D.mcq, TASKS = D.tasks, SECONDS = D.minutes * 60;
-    var ITEMS = MCQ.map(function (q) { return { kind: 'q', ref: q }; }).concat(TASKS.map(function (t) { return { kind: 't', ref: t }; }));
-    var S1_MAX = MCQ.length * D.mcqMarks;
-    var S2_MAX = TASKS.reduce(function (a, t) { return a + t.marks; }, 0);
-    var K_NOW = 'noaip:mockb:current', K_LAST = 'noaip:mockb:last', K_HIST = 'noaip:mockb:history';
-    var TOPIC_ORDER = [];
-    MCQ.forEach(function (q) { if (TOPIC_ORDER.indexOf(q.t) < 0) TOPIC_ORDER.push(q.t); });
-    var TOPIC_NAME = {};
-    MCQ.forEach(function (q) { TOPIC_NAME[q.t] = q.tn; });
+    var PAPERS = D.papers, SECONDS = D.minutes * 60;
+    var K_NOW = 'noaip:mockb:current', K_LAST = 'noaip:mockb:last', K_HIST = 'noaip:mockb:history', K_PICK = 'noaip:mockb:paper';
+    // The paper on screen. usePaper() sets all of these together.
+    var P, MCQ, TASKS, ITEMS, S1_MAX, S2_MAX, TOPIC_ORDER, TOPIC_NAME;
+    function paperOf(n) {
+        for (var i = 0; i < PAPERS.length; i++) if (PAPERS[i].paper === n) return PAPERS[i];
+        return null;
+    }
+    function usePaper(n) {
+        P = paperOf(n) || PAPERS[0];
+        MCQ = P.mcq;
+        TASKS = P.tasks;
+        ITEMS = MCQ.map(function (q) { return { kind: 'q', ref: q }; }).concat(TASKS.map(function (t) { return { kind: 't', ref: t }; }));
+        S1_MAX = MCQ.length * D.mcqMarks;
+        S2_MAX = TASKS.reduce(function (a, t) { return a + t.marks; }, 0);
+        TOPIC_ORDER = [];
+        TOPIC_NAME = {};
+        MCQ.forEach(function (q) {
+            if (TOPIC_ORDER.indexOf(q.t) < 0) TOPIC_ORDER.push(q.t);
+            TOPIC_NAME[q.t] = q.tn;
+        });
+    }
     var STAGES = {
         starting: 'Starting Python. The first run can take up to 20 seconds…',
         queued: 'Waiting…',
@@ -91,7 +104,7 @@
 
     function current() {
         var s = read(K_NOW);
-        if (!s || s.v !== 1 || s.paper !== D.paper || !s.order) return null;
+        if (!s || s.v !== 1 || !paperOf(s.paper) || !s.order) return null;
         return s;
     }
 
@@ -99,15 +112,28 @@
         stopTimer();
         var now = current(), hist = read(K_HIST) || [], last = read(K_LAST);
         var html = '';
+        root._result = null;
         if (now) {
-            var done = progress(now);
+            var shown = P.paper;
+            usePaper(now.paper);
+            var done = progress(now), items = ITEMS.length;
+            usePaper(shown);
             var left = now.deadline ? (now.deadline - Date.now()) / 1000 : null;
-            html += '<div class="mk-resume"><div><strong>You have a paper in progress.</strong> ' + done + ' of ' + ITEMS.length + ' done' +
+            html += '<div class="mk-resume"><div><strong>You have Paper ' + now.paper + ' in progress.</strong> ' + done + ' of ' + items + ' done' +
                 (left !== null ? (left > 0 ? ', ' + clock(left) + ' left. The clock is still running.' : '. The time has run out.') : ', untimed.') + '</div>' +
                 '<div class="mk-resume-btns"><button type="button" class="mk-btn primary" data-act="resume">' + (left !== null && left <= 0 ? 'See my result' : 'Resume') + '</button>' +
                 '<button type="button" class="mk-btn" data-act="discard">Discard it</button></div></div>';
         }
-        html += '<div class="mk-card"><h2>What is in the paper</h2><div class="mb-sections">' +
+        html += '<div class="mk-card"><h2>Choose a paper</h2><div class="mb-papers" role="group" aria-label="Choose a paper">' +
+            PAPERS.map(function (pp) {
+                var on = pp.paper === P.paper;
+                return '<button type="button" class="mb-paper' + (on ? ' on' : '') + '" data-act="paper" data-paper="' + pp.paper + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+                    '<span class="mb-sec-tag">Paper ' + pp.paper + '</span>' +
+                    '<span class="mb-paper-tasks">' + pp.tasks.map(function (t) { return '<span><em>' + t.kind + '</em>' + t.title + '</span>'; }).join('') + '</span>' +
+                    '<span class="mb-paper-pick"><i class="' + (on ? 'fas fa-circle-check' : 'far fa-circle') + '" aria-hidden="true"></i> ' + (on ? 'Selected' : 'Choose Paper ' + pp.paper) + '</span></button>';
+            }).join('') + '</div>' +
+            '<p class="mb-fine mb-papers-note">The papers share no questions and no tasks, so you can sit them in either order.</p></div>';
+        html += '<div class="mk-card"><h2>What is in Paper ' + P.paper + '</h2><div class="mb-sections">' +
             '<div class="mb-section"><span class="mb-sec-tag">Section 1</span><strong>' + MCQ.length + ' multiple-choice questions</strong>' +
             '<p>Concepts, algorithms and principles in classical machine learning, neural networks, computer vision, language and generative AI. Most take two or three steps of reasoning.</p>' +
             '<p class="mb-sec-foot"><span>' + S1_MAX + ' marks</span><span>about 40 minutes</span></p></div>' +
@@ -116,15 +142,16 @@
             '<p class="mb-sec-foot"><span>' + S2_MAX + ' marks</span><span>about 80 minutes</span></p></div></div>' +
             '<label class="mk-timed"><input type="checkbox" id="mb-timed" checked><span>Run the 2-hour clock. Untick to practise without a time limit.</span></label></div>';
         var base = root.getAttribute('data-base') || '';
-        html += '<div class="mk-card"><h2>Two ways to do the programming tasks</h2><div class="mb-sections">' +
+        if (P.colab) html += '<div class="mk-card"><h2>Two ways to do the programming tasks</h2><div class="mb-sections">' +
             '<div class="mb-section mb-way"><span class="mb-sec-tag">In this page</span><strong><i class="fas fa-globe" aria-hidden="true"></i> In your browser, with NumPy</strong>' +
             '<p>Nothing to install or sign in to. The tasks are timed with the questions, and your code is marked when you submit. Start the paper below.</p></div>' +
             '<div class="mb-section mb-way"><span class="mb-sec-tag alt">In a notebook</span><strong><i class="fas fa-fire" aria-hidden="true"></i> In Google Colab, with PyTorch</strong>' +
             '<p>The same three tasks, where you build and train a small CNN and an embedding model. You need a Google account, and the notebook marks each part as you go. It is not timed by this page.</p>' +
-            '<p class="mb-way-links"><a class="mk-btn" href="' + D.colab + '" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square" aria-hidden="true"></i> Open in Colab</a>' +
-            '<a class="mk-btn" href="' + base + 'notebooks/round_b_pytorch.ipynb" download><i class="fas fa-download" aria-hidden="true"></i> Download the notebook</a></p></div></div></div>';
+            '<p class="mb-way-links"><a class="mk-btn" href="' + P.colab + '" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square" aria-hidden="true"></i> Open in Colab</a>' +
+            '<a class="mk-btn" href="' + base + P.notebook + '" download><i class="fas fa-download" aria-hidden="true"></i> Download the notebook</a></p></div></div></div>';
         html += '<div class="mk-go"><p><strong>' + (S1_MAX + S2_MAX) + ' marks</strong> in <strong>2 hours</strong>. You write and run Python with NumPy in this page, so there is nothing to install.</p>' +
-            '<button type="button" class="mk-btn primary big" data-act="start"><i class="fas fa-play" aria-hidden="true"></i> Start the paper</button></div>';
+            '<button type="button" class="mk-btn primary big" data-act="start"><i class="fas fa-play" aria-hidden="true"></i> Start Paper ' + P.paper + '</button></div>';
+        if (!P.colab) html += '<p class="mb-fine mb-about">Paper ' + P.paper + ' is done in this page with NumPy. The Google Colab notebook with PyTorch covers the Paper 1 tasks only.</p>';
         html += '<ul class="mk-rules"><li><i class="fas fa-eye-slash" aria-hidden="true"></i>No answers, marks or model solutions until you submit.</li>' +
             '<li><i class="fas fa-terminal" aria-hidden="true"></i>You can run your code as often as you like. It is marked after you submit.</li>' +
             '<li><i class="fas fa-floppy-disk" aria-hidden="true"></i>Your answers and code are saved on this device, so a refresh will not lose them.</li></ul>';
@@ -132,9 +159,9 @@
         if (last || hist.length) {
             html += '<div class="mk-card"><h2>Your past attempts</h2>' +
                 (last ? '<p><button type="button" class="mk-btn" data-act="last"><i class="fas fa-list-check" aria-hidden="true"></i> Open my last result and review</button></p>' : '') +
-                (hist.length ? '<div class="table-wrap"><table class="mk-hist"><thead><tr><th>Date</th><th>Total</th><th>Section 1</th><th>Section 2</th><th>Time used</th></tr></thead><tbody>' +
+                (hist.length ? '<div class="table-wrap"><table class="mk-hist"><thead><tr><th>Date</th><th>Paper</th><th>Total</th><th>Section 1</th><th>Section 2</th><th>Time used</th></tr></thead><tbody>' +
                     hist.slice(0, 8).map(function (h) {
-                        return '<tr><td>' + new Date(h.at).toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' }) + '</td><td><strong>' + h.total + '</strong> of ' + (S1_MAX + S2_MAX) + '</td><td>' + h.s1 + ' of ' + S1_MAX + '</td><td>' + h.s2 + ' of ' + S2_MAX + '</td><td>' + clock(h.used) + (h.timed ? '' : ' (untimed)') + '</td></tr>';
+                        return '<tr><td>' + new Date(h.at).toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' }) + '</td><td>Paper ' + (h.paper || 1) + '</td><td><strong>' + h.total + '</strong> of ' + (S1_MAX + S2_MAX) + '</td><td>' + h.s1 + ' of ' + S1_MAX + '</td><td>' + h.s2 + ' of ' + S2_MAX + '</td><td>' + clock(h.used) + (h.timed ? '' : ' (untimed)') + '</td></tr>';
                     }).join('') + '</tbody></table></div>' : '') + '</div>';
         }
         root.innerHTML = html;
@@ -157,7 +184,7 @@
     function start(timed) {
         var order = {};
         MCQ.forEach(function (q) { order[q.id] = shuffle([0, 1, 2, 3]); });
-        S = { v: 1, paper: D.paper, started: Date.now(), timed: timed, seconds: SECONDS,
+        S = { v: 1, paper: P.paper, started: Date.now(), timed: timed, seconds: SECONDS,
               deadline: timed ? Date.now() + SECONDS * 1000 : null,
               order: order, answers: {}, flags: {}, code: {}, at: 0 };
         write(K_NOW, S);
@@ -347,7 +374,7 @@
         clearTimeout(saveTimer);
         runToken++;
         var end = S.deadline ? Math.min(Date.now(), S.deadline) : Date.now();
-        var R = { v: 1, paper: D.paper, at: Date.now(), timed: S.timed, seconds: S.seconds, used: Math.round((end - S.started) / 1000),
+        var R = { v: 1, paper: P.paper, at: Date.now(), timed: S.timed, seconds: S.seconds, used: Math.round((end - S.started) / 1000),
                   timeUp: !!timeUp, order: S.order, answers: S.answers, flags: S.flags, code: S.code, marks: {}, logged: false };
         write(K_LAST, R);
         write(K_NOW, null);
@@ -359,7 +386,7 @@
 
     /* ================= marking the tasks ================= */
     var marking = false;
-    function unmarked(R) { return TASKS.filter(function (t) { return !R.marks[t.id]; }); }
+    function unmarked(R) { return (paperOf(R.paper) || P).tasks.filter(function (t) { return !R.marks[t.id]; }); }
     function infrastructure(res) {
         return !!res.error && /^Python (took too long to load|could not start)/.test(res.error);
     }
@@ -415,22 +442,22 @@
             (withRetry ? ' <button type="button" class="mk-btn" data-act="remark">Mark my code again</button>' : '');
     }
     function score(R) {
-        var right = 0, blank = 0;
-        MCQ.forEach(function (q) {
+        var right = 0, blank = 0, pp = paperOf(R.paper) || P;
+        pp.mcq.forEach(function (q) {
             if (!(q.id in R.answers)) blank++; else if (R.answers[q.id] === q.c) right++;
         });
         var s2 = 0, pending = false;
-        TASKS.forEach(function (t) {
+        pp.tasks.forEach(function (t) {
             var m = R.marks[t.id];
             if (!m) { pending = true; return; }
             t.parts.forEach(function (p, k) { if (m[k] && m[k].ok) s2 += p.marks; });
         });
-        return { right: right, blank: blank, wrong: MCQ.length - right - blank, s1: right * D.mcqMarks, s2: s2, pending: pending };
+        return { right: right, blank: blank, wrong: pp.mcq.length - right - blank, s1: right * D.mcqMarks, s2: s2, pending: pending };
     }
     function log(R) {
         if (R.logged || unmarked(R).length) return;
         var sc = score(R), hist = read(K_HIST) || [];
-        hist.unshift({ at: R.at, total: sc.s1 + sc.s2, s1: sc.s1, s2: sc.s2, used: R.used, timed: R.timed });
+        hist.unshift({ at: R.at, paper: R.paper, total: sc.s1 + sc.s2, s1: sc.s1, s2: sc.s2, used: R.used, timed: R.timed });
         write(K_HIST, hist.slice(0, 10));
         R.logged = true;
         write(K_LAST, R);
@@ -446,6 +473,7 @@
 
     function results(R) {
         stopTimer();
+        usePaper(R.paper);
         var sc = score(R), total = sc.s1 + sc.s2, max = S1_MAX + S2_MAX, p = pct(total, max);
         var base = root.getAttribute('data-base') || '';
         var byTopic = {};
@@ -461,7 +489,8 @@
             '<p class="mk-facts"><span><i class="fas fa-list-check" aria-hidden="true"></i> Section 1: ' + sc.s1 + ' of ' + S1_MAX + '</span>' +
             '<span><i class="fas fa-laptop-code" aria-hidden="true"></i> Section 2: ' + (sc.pending ? 'being marked' : sc.s2 + ' of ' + S2_MAX) + '</span>' +
             '<span><i class="fas fa-stopwatch" aria-hidden="true"></i> ' + clock(R.used) + (R.timed ? ' of ' + clock(R.seconds) : ' (untimed)') + '</span></p>' +
-            '<p class="mk-weak">There is one Round B paper for now, so a new attempt has the same questions and tasks, with the options in a new order.</p>' +
+            '<p class="mk-weak">This was Paper ' + P.paper + '. A new attempt at it has the same questions and tasks, with the options in a new order. ' +
+                PAPERS.filter(function (pp) { return pp.paper !== P.paper; }).map(function (pp) { return 'Paper ' + pp.paper; }).join(' and ') + ' has a different set.</p>' +
             '<div class="mk-resume-btns"><button type="button" class="mk-btn primary" data-act="new"><i class="fas fa-rotate" aria-hidden="true"></i> New attempt</button>' +
             '<a class="mk-btn" href="' + base + 'mocka.html"><i class="fas fa-stopwatch" aria-hidden="true"></i> Round A timed mock</a></div></div></div>';
 
@@ -548,7 +577,13 @@
         var btn = e.target.closest('button[data-act]');
         if (!btn) return;
         var act = btn.getAttribute('data-act'), lab = root.querySelector('#mb-lab');
-        if (act === 'start') {
+        if (act === 'paper') {
+            usePaper(Number(btn.getAttribute('data-paper')));
+            write(K_PICK, P.paper);
+            setup();
+            var picked = root.querySelector('.mb-paper.on');
+            if (picked) picked.focus({ preventScroll: true });
+        } else if (act === 'start') {
             if (current() && !window.confirm('Starting a new paper will discard the one in progress. Continue?')) return;
             start(root.querySelector('#mb-timed').checked);
             toTop();
@@ -556,12 +591,13 @@
         } else if (act === 'resume') {
             S = current();
             if (!S) { setup(); return; }
+            usePaper(S.paper);
             if (S.deadline && S.deadline <= Date.now()) finish(true); else { paper(); toTop(); }
         } else if (act === 'discard') {
             if (window.confirm('Discard the paper in progress? Your answers and code will be lost.')) { write(K_NOW, null); setup(); }
         } else if (act === 'last') {
             var last = read(K_LAST);
-            if (last && last.paper === D.paper) { results(last); toTop(); mark(last); }
+            if (last && paperOf(last.paper)) { results(last); toTop(); mark(last); }
         } else if (act === 'prev' && S) { show(S.at - 1); focusItem(); }
         else if (act === 'next' && S) { show(S.at + 1); focusItem(); }
         else if (act === 'flag' && S) {
@@ -592,5 +628,7 @@
     // keep the latest keystrokes if the page is closed within the save delay
     window.addEventListener('pagehide', function () { if (S) write(K_NOW, S); });
 
+    var saved = read(K_NOW), pick = read(K_PICK);
+    usePaper(saved && paperOf(saved.paper) ? saved.paper : paperOf(pick) ? pick : PAPERS[0].paper);
     setup();
 })();
