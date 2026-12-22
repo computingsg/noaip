@@ -82,6 +82,29 @@
         .section-title { font-size: 1.7rem; color: var(--ink); margin-bottom: 6px; }
         .section-sub { color: var(--muted); margin-bottom: 24px; }
 
+        /* key dates */
+        .dates {
+            margin-top: -40px; position: relative;
+            background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+            padding: 24px 32px; box-shadow: 0 20px 40px rgba(11,22,48,0.08);
+        }
+        .dates h2 { font-size: 1.25rem; color: var(--ink); margin-bottom: 16px; }
+        .dates h2 i { color: #0f7f74; margin-right: 6px; }
+        .dates ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .dates li { background: var(--paper); border-left: 4px solid var(--teal); border-radius: 10px; padding: 14px 16px; }
+        .dates li:first-child { border-left-color: var(--coral); }
+        .dates li:last-child { border-left-color: #8f9bb8; }
+        .dates time { display: block; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--ink); }
+        .dates b { display: block; color: #0f6f66; margin: 2px 0 6px; }
+        .dates span { display: block; color: #3a4560; font-size: 0.92rem; line-height: 1.5; }
+        .dates p { color: var(--muted); font-size: 0.88rem; margin-top: 14px; }
+        .dates p a { color: #0f7f74; font-weight: 600; }
+        .dates li.past { opacity: 0.75; }
+        .dates li.past time { text-decoration: line-through; }
+        .dates + .about { margin-top: 24px; }
+        @media (max-width: 800px) { .dates { padding: 20px; } .dates ol { grid-template-columns: 1fr; gap: 12px; } }
+        /* end key dates */
+
         .about {
             margin-top: -40px; position: relative;
             background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
@@ -269,6 +292,30 @@
     </section>
 
     <main>
+        <!-- key dates -->
+        <section class="dates" aria-labelledby="dates-title">
+            <h2 id="dates-title"><i class="fas fa-calendar-days" aria-hidden="true"></i> Key dates for NOAI 2027</h2>
+            <ol>
+                <li data-ends="2027-01-15T23:59:59+08:00">
+                    <time datetime="2027-01-15">15 Jan 2027</time>
+                    <b>Interest window closes</b>
+                    <span>Last day for MOE schools to say they are interested. Tell your school&rsquo;s NOAI teacher representative well before this.</span>
+                </li>
+                <li data-ends="2027-02-19T23:59:59+08:00">
+                    <time datetime="2027-02-19T09:30+08:00">19 Feb 2027, 9:30am</time>
+                    <b>Preliminary Round</b>
+                    <span>Friday. 150 multiple-choice questions online in 1.5 hours, in your school&rsquo;s computer lab.</span>
+                </li>
+                <li>
+                    <time>Date not listed yet</time>
+                    <b>Final Assessment</b>
+                    <span>150 seats. 20 multiple-choice questions and 3 Python programming questions.</span>
+                </li>
+            </ol>
+            <p>From the <a href="https://noai.aisingapore.org/noai-2027/" target="_blank" rel="noopener">official NOAI 2027 page</a>, checked on 22 Dec 2026. Dates can change, so check there too.</p>
+        </section>
+        <!-- /key dates -->
+
         <section class="about">
             <div>
                 <p><strong>Singapore is hosting the International Olympiad in Artificial Intelligence (IOAI) in 2027</strong>, organised by AI Singapore and NTU with the support of MOE and MDDI. This site is a volunteer effort by the ComputingSG community to help more students take part and do well.</p>
@@ -409,12 +456,19 @@
             <div>
                 <a class="brand" href="index.html"><img src="static/mark.png" alt=""><span>SG NOAI Prep<small>a ComputingSG community project</small></span></a>
                 <p>A community project to support Singapore's hosting of IOAI 2027, organised by AI Singapore and NTU with MOE and MDDI. This site is independent and is not affiliated with or endorsed by the NOAI organisers, MOE or MDDI.</p>
+                <p class="feedback">Spotted a mistake or have feedback? Email <a href="mailto:huatbigbig@computing.sg?subject=SG%20NOAI%20Prep%20feedback">huatbigbig@computing.sg</a>.</p>
             </div>
             <img class="footer-logo" src="static/computingsg.png" alt="computing&lt;SG&gt;" width="720" height="109" loading="lazy">
         </div>
     </footer>
 <script>
     (function () {
+        document.querySelectorAll('.dates li[data-ends]').forEach(function (li) {
+            if (Date.now() > Date.parse(li.getAttribute('data-ends'))) {
+                li.classList.add('past');
+                li.querySelector('b').textContent += ' (now past)';
+            }
+        });
         var saved = null;
         try { saved = localStorage.getItem('sky'); } catch (e) {}
         var h = new Date().getHours();
