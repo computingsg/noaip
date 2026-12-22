@@ -90,3 +90,25 @@ a.mk-btn { text-decoration: none; }
 .mb-paper:not(.on) .mb-paper-pick { color: var(--text); }
 .mb-papers-note { margin: 12px 0 0; }
 @media (max-width: 700px) { .mb-papers { grid-template-columns: 1fr; } }
+
+/* full paper, questions only or tasks only */
+.mb-parts-pick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mb-part-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.08rem; line-height: 1.25; color: var(--ink); }
+.mb-part-about { font-size: 0.93rem; line-height: 1.5; }
+.mb-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.mb-chips span { font-size: 0.82rem; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+.mb-chips .mb-lastscore { background: #efeeff; border-color: #b9b4ff; }
+.mb-parts-pick .mb-paper-pick { margin-top: 0; }
+.mk-rules.mb-two { grid-template-columns: repeat(2, 1fr); }
+.mb-which { margin: 0 0 4px; font-size: 0.9rem; font-weight: 600; color: #8fe6db; }
+.mb-histpart { display: block; color: var(--muted); font-size: 0.84rem; }
+.mk-hist td { vertical-align: middle; }
+.mk-btn.mb-review { min-height: 40px; padding: 6px 14px; font-size: 0.88rem; }
+#mk-q:focus { outline: none; }
+@media (max-width: 820px) { .mb-parts-pick { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .mk-rules.mb-two { grid-template-columns: 1fr; }
+  .mb-wide, .mb-year { display: none; }
+  .mk-hist td:first-child { white-space: nowrap; }
+  .mk-hist th, .mk-hist td { padding: 8px 6px; white-space: normal; }
+}
