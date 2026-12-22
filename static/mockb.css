@@ -112,3 +112,8 @@ a.mk-btn { text-decoration: none; }
   .mk-hist td:first-child { white-space: nowrap; }
   .mk-hist th, .mk-hist td { padding: 8px 6px; white-space: normal; }
 }
+
+/* PyTorch solutions, on the results of a paper that has a notebook */
+.mb-solutions { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.mb-solutions h3 { margin: 0 0 6px; }
+.mb-solutions p { margin: 0 0 12px; }

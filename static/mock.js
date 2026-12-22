@@ -135,6 +135,7 @@
                 return '<label class="mk-area ' + AREA_CLASS[a.a] + '"><input type="checkbox" name="mk-area" value="' + a.a + '" checked><span>' + a.an +
                     '<small>' + available([a.a]) + ' questions</small></span></label>';
             }).join('') + '</div>' +
+            '<p class="mk-note">Questions are split evenly between the topics in the areas you choose. NOAI has not published how many questions each topic gets, so the real paper may have a different mix.</p>' +
             '<label class="mk-timed"><input type="checkbox" id="mk-timed" checked><span>Run the clock. Untick to practise without a time limit.</span></label></div>';
         html += '<div class="mk-go"><p id="mk-summary" role="status"></p><button type="button" class="mk-btn primary big" data-act="start"><i class="fas fa-play" aria-hidden="true"></i> Start the mock</button></div>';
         html += '<ul class="mk-rules"><li><i class="fas fa-eye-slash" aria-hidden="true"></i>No answers or explanations until you submit.</li>' +

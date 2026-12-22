@@ -615,7 +615,10 @@
                 '<details class="mb-more"><summary>The task</summary>' + statement(t) + '</details>' +
                 '<details class="mb-more"><summary>Your code</summary><pre class="mb-py mb-code">' + esc(code) + '</pre></details>' +
                 '<details class="mb-more"><summary>Model solution</summary><pre class="mb-py mb-code">' + esc(t.solution) + '</pre></details></div>';
-        }).join('') + '</div>';
+        }).join('') + (P.solutions ? '<div class="mb-solutions"><h3>Doing these tasks in PyTorch?</h3>' +
+            '<p>The solutions notebook has a worked PyTorch answer for every part. Try the tasks notebook first.</p>' +
+            '<p class="mb-way-links"><a class="mk-btn" href="' + P.colabSolutions + '" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square" aria-hidden="true"></i> Open the solutions in Colab</a>' +
+            '<a class="mk-btn" href="' + base + P.solutions + '" download><i class="fas fa-download" aria-hidden="true"></i> Download the solutions</a></p></div>' : '') + '</div>';
 
         if (MCQ.length) html += '<div class="mk-card"><h2>Section 1 by topic</h2>' + TOPIC_ORDER.map(function (k) {
             return barRow('<a href="' + base + 'ai-ml-dl/' + k + '.html">' + TOPIC_NAME[k] + '</a>', byTopic[k].right, byTopic[k].total, 'ai');

@@ -11,6 +11,8 @@ window.MOCKB = {
    "paper": 1,
    "colab": "https://colab.research.google.com/github/computingsg/noaip/blob/main/notebooks/round_b_pytorch.ipynb",
    "notebook": "notebooks/round_b_pytorch.ipynb",
+   "colabSolutions": "https://colab.research.google.com/github/computingsg/noaip/blob/main/notebooks/round_b_pytorch_solutions.ipynb",
+   "solutions": "notebooks/round_b_pytorch_solutions.ipynb",
    "mcq": [
     {
      "id": "q01",
