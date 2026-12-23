@@ -112,7 +112,7 @@
     var q = questions[index];
     return optionOrder(index).map(function (i) {
       // real buttons: reachable with Tab, answered with Enter or Space
-      return '<button type="button" class="option" onclick="checkAnswer(' + index + ', ' + i + ', this)" data-index="' + i + '">' + q.options[i] + '</button>';
+      return '<button type="button" class="option" data-index="' + i + '">' + q.options[i] + '</button>';
     }).join('');
   }
 
@@ -177,7 +177,7 @@
       qDiv.innerHTML =
         '<div class="question-header">' +
           '<div class="question-number">Question ' + (position + 1) + '</div>' +
-          '<button type="button" class="reset-btn" onclick="resetQuestion(' + index + ')" aria-label="Reset question ' + (position + 1) + '">Reset</button>' +
+          '<button type="button" class="reset-btn" data-reset="' + index + '" aria-label="Reset question ' + (position + 1) + '">Reset</button>' +
         '</div>' +
         '<div class="question-text" id="qtext-' + index + '">' + q.question + '</div>' +
         '<div class="options" role="group" aria-labelledby="qtext-' + index + '">' + optionsHtml(index) + '</div>' +
@@ -240,13 +240,13 @@
     if (!quiet) announce((right ? 'Correct. ' : 'Incorrect. ') + question.explanation);
   }
 
-  window.checkAnswer = function (qIndex, optIndex, element) {
+  function checkAnswer(qIndex, optIndex, element) {
     if (element.classList.contains('selected')) return;
     answer(qIndex, optIndex, false);
     state.answers[ids[qIndex]] = optIndex;
     save();
     updateScores();
-  };
+  }
 
   /* Clear one question and give its options a new order. */
   function clearQuestion(index) {
@@ -263,14 +263,14 @@
     return q;
   }
 
-  window.resetQuestion = function (index) {
+  function resetQuestion(index) {
     var q = clearQuestion(index);
     save();
     announce('Question reset. Its options are in a new order.');
     updateScores();
     var first = q.querySelector('.option');
     if (first) first.focus();
-  };
+  }
 
   function retryIncorrect() {
     var wrong = [];
@@ -298,6 +298,14 @@
     announce('Quiz reset. The questions and options are in a new order.');
     container.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+
+  // One listener for every option and Reset button, because the page's security policy refuses onclick="".
+  container.addEventListener('click', function (e) {
+    var option = e.target.closest('.option');
+    var reset = e.target.closest('[data-reset]');
+    if (option) checkAnswer(Number(option.closest('.question-container').id.slice(2)), Number(option.dataset.index), option);
+    else if (reset) resetQuestion(Number(reset.dataset.reset));
+  });
 
   load();
   render();

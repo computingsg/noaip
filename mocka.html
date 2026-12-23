@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+<!-- guard: written by tools/secure.py -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com/ajax/libs/font-awesome/; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com/ajax/libs/font-awesome/; img-src 'self' data: https://noaip27.goatcounter.com; connect-src 'self' https://cloudflareinsights.com https://noaip27.goatcounter.com; base-uri 'none'; form-action 'none'">
+<!-- /guard -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Timed Mock Assessment · Singapore NOAI 2027 Preparation</title>
     <meta name="description" content="A timed, mixed-topic mock assessment for NOAI 2027 preparation. Pick 25, 75 or 150 multiple-choice questions across maths, computing, AI and problem solving, then review your score by area, topic and level.">
@@ -20,7 +23,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <!-- /link preview -->
     <link rel="icon" href="static/mark.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="static/site.css?v=15">
     <link rel="stylesheet" href="static/mock.css?v=1">
 </head>
@@ -55,6 +58,6 @@
 <script src="static/quiz-bank.js?v=5" defer></script>
 <script src="static/mock.js?v=3" defer></script>
 <script src="static/nav.js?v=1" defer></script>
-<script data-goatcounter="https://noaip27.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://noaip27.goatcounter.com/count" async src="static/count.js"></script>
 </body>
 </html>
