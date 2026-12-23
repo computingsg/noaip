@@ -24,7 +24,7 @@
     <!-- /link preview -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="icon" href="../static/mark.png">
-    <link rel="stylesheet" href="../static/site.css?v=15">
+    <link rel="stylesheet" href="../static/site.css?v=16">
 </head>
 <body class="area-mathematics">
     <header class="sitebar"><div class="sitebar-inner">
@@ -113,7 +113,12 @@ print(np.eye(2))    <span class="c"># 2×2 identity</span></pre><div class="outp
 
 <p>A whole neural network layer is one line of linear algebra: <span class="math">output = W x + b</span>, where <span class="math">x</span> is the input vector, <span class="math">W</span> is the weight matrix and <span class="math">b</span> is the bias vector. A layer with 3 inputs and 4 outputs has a weight matrix of shape (4×3).</p>
 <div class="callout tip"><strong class="label">Exam tip</strong><p>For shape questions, write the shapes side by side and check that the inner numbers match: (4×<strong>3</strong>) × (<strong>3</strong>×1) → (4×1).</p></div>
-<p><strong>Eigenvectors</strong> are special directions that a matrix only stretches or shrinks, without turning. Principal Component Analysis (PCA) uses them to find the directions where data varies most, which is how it reduces the number of features.</p>
+<p>An <strong>eigenvector</strong> of a matrix A is a non-zero vector that A keeps on the same line: <span class="math">A v = λ v</span>. The number λ is its <strong>eigenvalue</strong>. If λ is negative the vector reverses direction, and if λ is 0 it is sent to the zero vector.</p>
+<div class="example"><div class="example-title"><i class="fas fa-pencil"></i>Example</div><div class="worked">
+A = [[−2, 0], [0, 1]] and v = [1, 0].<br>
+<span class="math">A v = [−2, 0] = −2 v</span>, so v is an eigenvector with eigenvalue −2: the same line, twice as long, pointing the other way.<br>
+[1, 1] is not an eigenvector: A sends it to [−2, 1], which is on a different line.</div></div>
+<p>Principal Component Analysis (PCA) uses eigenvectors to find the directions where data varies most, which is how it reduces the number of features.</p>
 </section>
 <section id="higher-levels"><h2><span class="num">8.</span>Ideas for the higher levels</h2>
 <p>The Apply, Solve and Transfer questions use a few more ideas that build directly on the dot product and matrix multiplication.</p>
@@ -278,7 +283,7 @@ assert best == 'Chen', 'Compute the cosine similarity between you and each row, 
     </div>
 <footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../mocka.html"><i class="fas fa-stopwatch" aria-hidden="true"></i> Round A mock</a><a href="../mockb.html"><i class="fas fa-laptop-code" aria-hidden="true"></i> Round B mock</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p><p class="feedback">Spotted a mistake or have feedback? Email <a href="mailto:huatbigbig@computing.sg?subject=SG%20NOAI%20Prep%20feedback">huatbigbig@computing.sg</a>.</p></footer>
 <script src="../static/pyhighlight.js?v=1" defer></script>
-<script src="../static/pylab.js?v=5" defer></script>
+<script src="../static/pylab.js?v=6" defer></script>
 <script src="../static/nav.js?v=1" defer></script>
 <script data-goatcounter="https://noaip27.goatcounter.com/count" async src="../static/count.js"></script>
 </body>

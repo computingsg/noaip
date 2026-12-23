@@ -131,3 +131,13 @@ a.mk-btn { text-decoration: none; }
 .mb-runs code { display: block; margin: 6px 0; padding: 6px 10px; background: #fff; border: 1px solid var(--line); border-radius: 6px; font-size: 0.86rem; white-space: pre-wrap; overflow-wrap: anywhere; color: #8f2416; }
 .mb-runs .mk-btn { margin-top: 10px; }
 .mb-submit-btns { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+
+/* Warm-ups on the set-up screen */
+.mb-warm-lead { margin: 0 0 10px; }
+.mb-warm ol { margin: 0 0 10px; padding-left: 22px; line-height: 1.6; color: var(--text); }
+.mb-warm ol li { margin-bottom: 8px; }
+.mb-warm p { margin: 0 0 10px; line-height: 1.6; color: var(--text); }
+.mb-warm code { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.9em; }
+.mb-warm-answer { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; margin-bottom: 10px; }
+.mb-warm-answer ol { margin-bottom: 4px; }
+.mb-warm .mb-fine { margin: 0 0 8px; }

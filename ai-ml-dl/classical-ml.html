@@ -24,7 +24,7 @@
     <!-- /link preview -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="icon" href="../static/mark.png">
-    <link rel="stylesheet" href="../static/site.css?v=15">
+    <link rel="stylesheet" href="../static/site.css?v=16">
 </head>
 <body class="area-ai-ml-dl">
     <header class="sitebar"><div class="sitebar-inner">
@@ -117,7 +117,7 @@ A spam filter: TP = 40, FP = 10, FN = 20, TN = 930.<br>
 
 <div class="pylab sim" id="lab-sim" data-packages="numpy">
 <h3><span class="lv-tag">Simulation</span>Choosing k: from overfitting to underfitting</h3>
-<div class="pylab-task"><p>A k-nearest-neighbours model is scored on its own training data and on fresh validation data, for many values of k.</p><ul><li>Why is the training accuracy always 1.0 when k = 1?</li><li>Raise the noise. What happens to the gap between the two lines, and to the best k?</li></ul></div>
+<div class="pylab-task"><p>A k-nearest-neighbours model is scored on its own training data and on fresh validation data, for many values of k.</p><ul><li>In this simulation, why is the training accuracy always 1.0 when k = 1?</li><li>Now imagine two training points in exactly the same place with different labels. Why can no value of k get both of them right?</li><li>Raise the noise. What happens to the gap between the two lines, and to the best k?</li></ul></div>
 <div class="pylab-params"><label>Noise in the data <output>1.0</output><input type="range" data-name="noise" min="0.2" max="2.5" step="0.1" value="1.0" data-default="1.0"></label><label>Training points <output>100</output><input type="range" data-name="n" min="20" max="300" step="10" value="100" data-default="100"></label></div>
 <div class="pylab-bar"><button type="button" class="pylab-run primary">Run</button><button type="button" class="pylab-reset">Reset</button><span class="pylab-status" role="status"></span></div>
 <div class="pylab-out" hidden></div>
@@ -296,7 +296,7 @@ assert bool(model_is_better) is False, 'Compare the two errors: the smaller one 
     </div>
 <footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../mocka.html"><i class="fas fa-stopwatch" aria-hidden="true"></i> Round A mock</a><a href="../mockb.html"><i class="fas fa-laptop-code" aria-hidden="true"></i> Round B mock</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p><p class="feedback">Spotted a mistake or have feedback? Email <a href="mailto:huatbigbig@computing.sg?subject=SG%20NOAI%20Prep%20feedback">huatbigbig@computing.sg</a>.</p></footer>
 <script src="../static/pyhighlight.js?v=1" defer></script>
-<script src="../static/pylab.js?v=5" defer></script>
+<script src="../static/pylab.js?v=6" defer></script>
 <script src="../static/nav.js?v=1" defer></script>
 <script data-goatcounter="https://noaip27.goatcounter.com/count" async src="../static/count.js"></script>
 </body>

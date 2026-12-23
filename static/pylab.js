@@ -283,7 +283,7 @@ def _lab_run(code, check, params):
         if (ax.title) g += '<text class="title" x="' + (m.l + pw / 2) + '" y="18" text-anchor="middle">' + escapeHtml(ax.title) + '</text>';
         if (ax.xlabel) g += '<text class="label" x="' + (m.l + pw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + escapeHtml(ax.xlabel) + '</text>';
         if (ax.ylabel) g += '<text class="label" transform="translate(14 ' + (m.t + ph / 2) + ') rotate(-90)" text-anchor="middle">' + escapeHtml(ax.ylabel) + '</text>';
-        return '<div class="pylab-chart' + (ax.equal ? ' square' : '') + '"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + escapeHtml(ax.title || 'Chart drawn by your code') + '">' + g + '</svg>' +
+        return '<div class="pylab-chart' + (ax.equal ? ' square' : '') + '"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + escapeHtml(ax.title || 'Chart drawn by your code') + '. Described in words below.">' + g + '</svg>' +
                (legend ? '<div class="pylab-legend">' + legend + '</div>' : '') + '</div>';
     }
 
@@ -307,7 +307,7 @@ def _lab_run(code, check, params):
                  '<text class="tick" x="' + (x + bw / 2).toFixed(1) + '" y="' + (m.t + ph + 16) + '" text-anchor="middle">' + escapeHtml(c.labels[i].length > 12 && n > 5 ? c.labels[i].slice(0, 11) + '…' : c.labels[i]) + '</text>';
         });
         if (c.title) g += '<text class="title" x="' + (m.l + pw / 2) + '" y="18" text-anchor="middle">' + escapeHtml(c.title) + '</text>';
-        return '<div class="pylab-chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + escapeHtml(c.title || 'Bar chart drawn by your code') + '">' + g + '</svg></div>';
+        return '<div class="pylab-chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + escapeHtml(c.title || 'Bar chart drawn by your code') + '. Described in words below.">' + g + '</svg></div>';
     }
 
     function gridChart(c) {
@@ -326,8 +326,63 @@ def _lab_run(code, check, params):
                 if (numbers && v !== null) g += '<text x="' + (j * cell + cell / 2) + '" y="' + (i * cell + cell / 2 + 3.5) + '" text-anchor="middle" fill="' + (t < 0.55 ? '#fff' : '#111') + '">' + (whole ? Math.round(v) : (Math.abs(v) < 10 ? v.toFixed(1) : Math.round(v))) + '</text>';
             });
         });
-        return '<figure class="pylab-grid" style="max-width:' + Math.min(nc * 34, 340) + 'px"><svg viewBox="0 0 ' + nc * cell + ' ' + nr * cell + '" role="img" aria-label="' + escapeHtml(c.title || 'Grid drawn by your code') + '">' + g + '</svg>' +
+        return '<figure class="pylab-grid" style="max-width:' + Math.min(nc * 34, 340) + 'px"><svg viewBox="0 0 ' + nc * cell + ' ' + nr * cell + '" role="img" aria-label="' + escapeHtml(c.title || 'Grid drawn by your code') + '. Described in words below.">' + g + '</svg>' +
                (c.title ? '<figcaption>' + escapeHtml(c.title) + '</figcaption>' : '') + '</figure>';
+    }
+
+    /* ---------- the same charts in words, made from the same numbers ---------- */
+    var LIST_UP_TO = 12;    // small charts give every value
+    function seriesWords(s, i, count) {
+        var pts = [];
+        s.x.forEach(function (x, k) { if (x !== null && s.y[k] !== null) pts.push([x, s.y[k]]); });
+        var dots = s.kind === 'scatter';
+        var name = s.label || (dots ? 'Points' : 'Line') + (count > 1 ? ' ' + (i + 1) : '');
+        var text = '<strong>' + escapeHtml(name) + '</strong>: ';
+        if (!pts.length) return text + 'no ordinary numbers to draw.';
+        text += pts.length + (pts.length === 1 ? ' point' : ' points') + '. ';
+        if (pts.length <= LIST_UP_TO) return text + 'As (x, y): ' + pts.map(function (p) { return '(' + fmt(p[0]) + ', ' + fmt(p[1]) + ')'; }).join(', ') + '.';
+        var lo = pts[0], hi = pts[0], left = pts[0][0], right = pts[0][0];
+        pts.forEach(function (p) {
+            if (p[1] < lo[1]) lo = p;
+            if (p[1] > hi[1]) hi = p;
+            left = Math.min(left, p[0]);
+            right = Math.max(right, p[0]);
+        });
+        if (dots) return text + 'x runs from ' + fmt(left) + ' to ' + fmt(right) + ' and y from ' + fmt(lo[1]) + ' to ' + fmt(hi[1]) + '.';
+        if (lo[1] === hi[1]) return text + 'y stays at ' + fmt(lo[1]) + ' from x = ' + fmt(left) + ' to x = ' + fmt(right) + '.';
+        var end = pts[pts.length - 1];
+        return text + 'It starts at y = ' + fmt(pts[0][1]) + ' (x = ' + fmt(pts[0][0]) + ') and ends at y = ' + fmt(end[1]) + ' (x = ' + fmt(end[0]) + '). ' +
+            'The highest y is ' + fmt(hi[1]) + ', first reached at x = ' + fmt(hi[0]) + '. The lowest y is ' + fmt(lo[1]) + ', first reached at x = ' + fmt(lo[0]) + '.';
+    }
+    function gridWords(c) {
+        var nr = c.rows.length, nc = nr ? c.rows[0].length : 0, flat = [];
+        if (!nr || !nc) return '';
+        c.rows.forEach(function (r) { flat = flat.concat(r); });
+        flat = flat.filter(function (v) { return v !== null; });
+        var html = '<p><strong>' + escapeHtml(c.title || 'Grid') + '</strong>: ' + nr + (nr === 1 ? ' row' : ' rows') + ' and ' + nc + (nc === 1 ? ' column' : ' columns') +
+            (flat.length ? ', with values from ' + fmt(Math.min.apply(null, flat)) + ' to ' + fmt(Math.max.apply(null, flat)) + '. Higher values are lighter.' : '.') + '</p>';
+        if (nr <= LIST_UP_TO && nc <= LIST_UP_TO) {
+            html += '<div class="pylab-table" tabindex="0" role="group" aria-label="Values of ' + escapeHtml(c.title || 'the grid') + '"><table>' + c.rows.map(function (r, i) {
+                return '<tr><th scope="row">Row ' + i + '</th>' + r.map(function (v) { return '<td>' + (v === null ? 'none' : fmt(v)) + '</td>'; }).join('') + '</tr>';
+            }).join('') + '</table></div>';
+        }
+        return html;
+    }
+    function chartWords(res) {
+        var ax = res.axes || {}, html = '';
+        var xy = res.charts.filter(function (c) { return c.type === 'xy'; });
+        if (xy.length) {
+            if (ax.xlabel || ax.ylabel) html += '<p>' + (ax.xlabel ? 'Across (x): ' + escapeHtml(ax.xlabel) + '. ' : '') + (ax.ylabel ? 'Up (y): ' + escapeHtml(ax.ylabel) + '.' : '') + '</p>';
+            html += '<ul>' + xy.map(function (s, i) { return '<li>' + seriesWords(s, i, xy.length) + '</li>'; }).join('') + '</ul>';
+        }
+        res.charts.forEach(function (c) {
+            if (c.type === 'bars') {
+                html += '<p><strong>' + escapeHtml(c.title || 'Bars') + '</strong>: ' + c.labels.map(function (l, i) {
+                    return escapeHtml(l) + ' ' + (c.values[i] === null || c.values[i] === undefined ? 'none' : fmt(c.values[i]));
+                }).join(', ') + '.</p>';
+            } else if (c.type === 'grid') html += gridWords(c);
+        });
+        return html ? '<details class="pylab-words"><summary>' + (res.charts.length > xy.length + (xy.length ? 0 : 1) ? 'These charts' : 'This chart') + ' in words</summary>' + html + '</details>' : '';
     }
 
     function renderCharts(res) {
@@ -336,7 +391,7 @@ def _lab_run(code, check, params):
         res.charts.forEach(function (c) { if (c.type === 'bars') html += barChart(c); });
         var grids = res.charts.filter(function (c) { return c.type === 'grid'; }).map(gridChart).join('');
         if (grids) html += '<div class="pylab-grids">' + grids + '</div>';
-        return html;
+        return html + chartWords(res);
     }
 
     /* ---------- wiring up each lab cell ---------- */
@@ -416,7 +471,9 @@ def _lab_run(code, check, params):
             if (checked && res.check === true) html += '<div class="pylab-verdict ok"><strong>Correct.</strong> Your code passed every check.</div>';
             else if (checked && res.check === false) html += '<div class="pylab-verdict no"><strong>Not yet.</strong> ' + escapeHtml(res.hint || '') + '</div>';
             else if (checked && res.error) html += '<div class="pylab-verdict no"><strong>Not yet.</strong> Fix the error above, then check again.</div>';
+            var wordsOpen = !!out.querySelector('.pylab-words[open]');    // moving a slider must not close them
             out.innerHTML = html;
+            if (wordsOpen && out.querySelector('.pylab-words')) out.querySelector('.pylab-words').open = true;
             out.hidden = false;
         };
 

@@ -36,28 +36,28 @@ const questions = [
         explanation: "In functions with multiple inputs (like f(x, y)), a partial derivative measures how the output changes when we change only one input (e.g., x) while keeping the others (e.g., y) fixed."
     },
     {
-        question: "What does an Integral represent geometrically?",
-        options: ["The slope of the curve at a single point", "The signed area under a curve", "The length of the curve between two points", "The highest point reached by the curve"],
+        question: "What does the definite integral of a function from a to b represent geometrically?",
+        options: ["The slope of the curve at a single point", "The signed area under the curve", "The length of the curve between two points", "The highest point reached by the curve"],
         correct: 1,
-        explanation: "Integration is the reverse of differentiation. Geometrically, the definite integral of a function calculates the accumulated area between the curve and the x-axis."
+        explanation: "Integration is the reverse of differentiation. Geometrically, the definite integral adds up the area between the curve and the x-axis from a to b, counting area below the axis as negative. For example, the integral of -1 from 0 to 2 is -2."
     },
     {
         question: "What is the difference between a Global Minimum and a Local Minimum?",
-        options: ["Global is the lowest point overall; local is lowest only nearby", "Global applies to one variable; local applies to many variables", "Global is always zero; local can take any value", "Global is lowest only nearby; local is the lowest point overall"],
+        options: ["Global is lowest overall; local is lowest among its neighbours", "Global applies to one variable; local applies to many variables", "Global is always zero; local can take any value", "Global is lowest among its neighbours; local is lowest overall"],
         correct: 0,
-        explanation: "Optimisation algorithms might get stuck in a local minimum (a small valley) and miss the global minimum (the deepest valley), which represents the best possible solution."
+        explanation: "A local minimum is the bottom of some valley; the global minimum is the bottom of the deepest one. A minimum can be both: the bottom of y = x² is. Optimisation algorithms might get stuck in a local minimum that is not global, and miss the best possible solution."
     },
     {
         question: "Why are Convex functions desirable in optimisation?",
         options: ["Any local minimum is also a global minimum", "They always have exactly one maximum", "Their gradient is the same at every point", "They can be minimised without computing gradients"],
         correct: 0,
-        explanation: "A convex function is shaped like a bowl. No matter where you start rolling a ball (gradient descent), it will eventually reach the bottom (the global minimum)."
+        explanation: "A convex function is shaped like a bowl. There is no separate, worse valley to get stuck in, wherever gradient descent starts. It still needs a suitable learning rate to get to the bottom."
     },
     {
         question: "What is a 'Limit' in Calculus?",
         options: ["The value of a function exactly at a given point, found by substitution", "The largest value a function can ever reach anywhere across its whole domain", "The range of inputs for which a function is defined", "The value a function approaches as its input approaches some value"],
         correct: 3,
-        explanation: "Limits are fundamental to defining derivatives and integrals. They describe the behaviour of a function as we get infinitely close to a specific point."
+        explanation: "The slope of x² between 1 and 1 + h is 3, 2.1 and 2.01 for h = 1, 0.1 and 0.01. It approaches 2, so its limit is 2, even though h = 0 itself would give 0 ÷ 0. Limits are how derivatives and integrals are defined."
     },
     {
         level: 2,

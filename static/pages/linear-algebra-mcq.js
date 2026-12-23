@@ -48,10 +48,10 @@ const questions = [
         explanation: "The Identity Matrix acts like the number '1' in regular multiplication. Multiplying any matrix by the Identity Matrix leaves it unchanged."
     },
     {
-        question: "What is an Eigenvector?",
-        options: ["A vector at right angles to every row of a matrix", "A non-zero vector that a transformation only scales, not rotates", "A vector that the transformation maps to the zero vector, so it disappears", "A vector of length 1 that points along exactly one of the coordinate axes"],
+        question: "What is an eigenvector of a matrix?",
+        options: ["A vector made of the numbers on the matrix's main diagonal", "A non-zero vector that the matrix keeps on the same line", "Any vector that gets longer each time it is multiplied by the matrix", "A vector of length 1 that points along exactly one of the coordinate axes"],
         correct: 1,
-        explanation: "Eigenvectors identify the principal directions in which a linear transformation acts by merely stretching or shrinking, without rotating. They are crucial in PCA (Principal Component Analysis)."
+        explanation: "An eigenvector v satisfies Av = λv, so A only multiplies it by a number λ, the eigenvalue. A negative λ reverses its direction and λ = 0 sends it to the zero vector. For A = [[-2, 0], [0, 1]], the vector [1, 0] becomes [-2, 0]: the same line, the other way round. PCA (principal component analysis) is built on eigenvectors."
     },
     {
         question: "What is Dimensionality Reduction?",

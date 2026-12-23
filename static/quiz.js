@@ -104,6 +104,9 @@
       retry.disabled = wrong === 0;
       retry.innerHTML = '<i class="fas fa-rotate-left" aria-hidden="true"></i> Retry incorrect' + (wrong ? ' (' + wrong + ')' : '');
     }
+    var next = document.getElementById('next-open');
+    if (next) next.disabled = answered === n;
+    if (answered === n) removeNextLinks();
     var all = document.getElementById('reset-all');
     if (all) all.disabled = answered === 0;
   }
@@ -129,6 +132,7 @@
       '<div class="quiz-tools-row">' +
         '<p class="quiz-progress" id="quiz-progress" role="status"></p>' +
         '<div class="quiz-actions">' +
+          '<button type="button" id="next-open" class="quiz-tool"><i class="fas fa-arrow-down" aria-hidden="true"></i> Next unanswered</button>' +
           '<button type="button" id="retry-wrong" class="quiz-tool"></button>' +
           '<button type="button" id="reset-all" class="quiz-tool"><i class="fas fa-shuffle" aria-hidden="true"></i> Reset all</button>' +
         '</div>' +
@@ -138,6 +142,7 @@
         ? '<i class="fas fa-floppy-disk" aria-hidden="true"></i> Your answers are saved on this device. Reset all clears them and shuffles the questions and options.'
         : '<i class="fas fa-circle-info" aria-hidden="true"></i> Your browser is blocking saved progress, so answers will be lost if you leave this page.') + '</p>';
     container.appendChild(tools);
+    document.getElementById('next-open').addEventListener('click', function () { goToUnanswered(-1); });
     document.getElementById('retry-wrong').addEventListener('click', retryIncorrect);
     document.getElementById('reset-all').addEventListener('click', resetAll);
 
@@ -237,7 +242,12 @@
     box.style.display = 'block';
     result[qIndex] = right;
     if (window.PyHighlight) window.PyHighlight.all(box);
-    if (!quiet) announce((right ? 'Correct. ' : 'Incorrect. ') + question.explanation);
+    if (!quiet) {
+      announce((right ? 'Correct. ' : 'Incorrect. ') + question.explanation);
+      // one button at a time, under the answer just given
+      removeNextLinks();
+      box.insertAdjacentHTML('beforeend', '<div class="quiz-next"><button type="button" class="quiz-tool" data-next="' + qIndex + '">Next unanswered <i class="fas fa-arrow-down" aria-hidden="true"></i></button></div>');
+    }
   }
 
   function checkAnswer(qIndex, optIndex, element) {
@@ -246,6 +256,22 @@
     state.answers[ids[qIndex]] = optIndex;
     save();
     updateScores();
+  }
+
+  function removeNextLinks() {
+    container.querySelectorAll('.quiz-next').forEach(function (el) { el.remove(); });
+  }
+
+  /* Go to the first unanswered question after question `from` on the page, starting again from the top if need be.
+     from = -1 looks from the top. */
+  function goToUnanswered(from) {
+    var cards = Array.prototype.slice.call(container.querySelectorAll('.question-container'));
+    var start = 0;
+    cards.forEach(function (el, i) { if (el.id === 'q-' + from) start = i + 1; });
+    var open = cards.slice(start).concat(cards.slice(0, start)).filter(function (el) { return !(Number(el.id.slice(2)) in result); });
+    if (!open.length) return;
+    open[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    open[0].querySelector('.option').focus({ preventScroll: true });
   }
 
   /* Clear one question and give its options a new order. */
@@ -303,8 +329,10 @@
   container.addEventListener('click', function (e) {
     var option = e.target.closest('.option');
     var reset = e.target.closest('[data-reset]');
+    var next = e.target.closest('[data-next]');
     if (option) checkAnswer(Number(option.closest('.question-container').id.slice(2)), Number(option.dataset.index), option);
     else if (reset) resetQuestion(Number(reset.dataset.reset));
+    else if (next) goToUnanswered(Number(next.dataset.next));
   });
 
   load();

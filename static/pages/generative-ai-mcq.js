@@ -33,7 +33,7 @@ const questions = [
         question: "How do Large Language Models (LLMs) primarily generate text?",
         options: ["By repeatedly predicting a likely next token given the text so far", "By filling a fixed template with keywords from the prompt", "By planning the full answer first, then writing it all at once", "By retrieving the closest matching sentence from its training data"],
         correct: 0,
-        explanation: "At their core, LLMs are 'next-token predictors'. They calculate the probability of every possible next word based on the previous words and choose one (often the most likely) to continue the sentence."
+        explanation: "The LLMs behind chat assistants write one token at a time. They work out a probability for every possible next token from the text so far, choose one (often the most likely), add it and repeat. Later training, such as fine-tuning on instructions, changes which tokens they prefer, but not this loop."
     },
     {
         question: "What does the 'Temperature' setting control in a generative model?",

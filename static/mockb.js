@@ -249,6 +249,13 @@
             '<p>The same three tasks, where you build and train a small CNN and an embedding model. You need a Google account, and the notebook marks each part as you go. It is not timed by this page.</p>' +
             '<p class="mb-way-links"><a class="mk-btn" href="' + P.colab + '" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square" aria-hidden="true"></i> Open in Colab</a>' +
             '<a class="mk-btn" href="' + base + P.notebook + '" download><i class="fas fa-download" aria-hidden="true"></i> Download the notebook</a></p></div></div></div>';
+        if (what.tasks) html += '<div class="mk-card"><h2>Warm up first (optional)</h2>' +
+            '<p class="mb-fine mb-warm-lead">One short pen-and-paper exercise for each task in Paper ' + P.paper + '. They use small numbers and different examples from the tasks, are not timed and are not marked.</p>' +
+            P.tasks.map(function (t) {
+                return '<details class="mb-more mb-warm"><summary>Before Task ' + t.n + ': ' + t.warm.title + '</summary>' + t.warm.html +
+                    '<details class="mb-warm-answer"><summary>Show the answers</summary>' + t.warm.answer + '</details>' +
+                    '<p class="mb-fine">Not sure about any of this? Read the <a href="' + base + 'ai-ml-dl/' + t.topic + '.html">' + t.kind + ' guide</a> before you start the clock.</p></details>';
+            }).join('') + '</div>';
         html += '<div class="mk-go"><p id="mb-gotext">' + goText() + '</p>' +
             '<button type="button" class="mk-btn primary big" data-act="start"><i class="fas fa-play" aria-hidden="true"></i> ' + { full: 'Start the full paper', mcq: 'Start the questions', tasks: 'Start the tasks' }[PART] + '</button></div>';
         if (!P.colab && what.tasks) html += '<p class="mb-fine mb-about">Paper ' + P.paper + ' is done in this page with NumPy. The Google Colab notebook with PyTorch covers the Paper 1 tasks only.</p>';

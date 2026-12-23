@@ -6,10 +6,10 @@ const questions = [
         explanation: "The ndarray is NumPy's primary data structure, designed for efficient storage and manipulation of large datasets."
     },
     {
-        question: "Why is NumPy faster than Python lists?",
-        options: ["It stores numbers as text, which is quicker to read", "It stores numbers in contiguous memory and loops in compiled C", "It caches results so that repeated lines of code can be skipped entirely", "It runs every operation on the GPU automatically, even without a GPU library"],
+        question: "Why is adding two large NumPy arrays of numbers usually much faster than adding two Python lists with a loop?",
+        options: ["It stores numbers as text, which is quicker to read", "The items share one type, and the loop runs in compiled code", "It caches results so that repeated lines of code can be skipped entirely", "It runs every operation on the GPU automatically, even without a GPU library"],
         correct: 1,
-        explanation: "NumPy arrays are stored in contiguous memory blocks and operations are implemented in C, allowing for vectorised execution."
+        explanation: "Every item has the same type, so NumPy can run the loop in compiled C code without checking each item as Python must. The items of a new array also sit side by side in memory, which helps, although a slice such as np.arange(8)[::2] skips through it. The gain is for whole-array operations: a Python loop over a NumPy array is not faster."
     },
     {
         question: "What is Broadcasting in NumPy?",
@@ -27,7 +27,7 @@ const questions = [
         question: "What is vectorisation?",
         options: ["Replacing Python loops with whole-array operations", "Splitting an array into rows for a for loop", "Converting a list of numbers into a NumPy array", "Turning a 2D array into a 1D vector"],
         correct: 0,
-        explanation: "Vectorisation replaces explicit Python loops with array expressions, which are much faster."
+        explanation: "Vectorisation replaces explicit Python loops with array expressions, which are usually much faster on large arrays."
     },
     {
         question: "Which method lets you choose a new shape for an array, such as turning 12 values into 3 rows of 4, without changing its data?",

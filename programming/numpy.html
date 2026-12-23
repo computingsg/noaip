@@ -24,7 +24,7 @@
     <!-- /link preview -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="icon" href="../static/mark.png">
-    <link rel="stylesheet" href="../static/site.css?v=15">
+    <link rel="stylesheet" href="../static/site.css?v=16">
 </head>
 <body class="area-programming">
     <header class="sitebar"><div class="sitebar-inner">
@@ -52,7 +52,7 @@
         <article class="lesson">
 <section id="arrays"><h2><span class="num">1.</span>Creating arrays</h2>
 
-<p>NumPy's <code>ndarray</code> stores numbers of one type in a grid. It is much faster than a Python list for maths, because operations run on the whole array at once.</p>
+<p>NumPy's <code>ndarray</code> stores numbers of one type in a grid. For maths on large arrays of numbers it is usually much faster than a Python list, because whole-array operations run in compiled code. A Python loop over the items of an array gets no such boost.</p>
 <div class="example"><div class="example-title"><i class="fas fa-code"></i>Ways to make arrays</div><pre>import numpy as np
 a = np.array([1, 2, 3])
 z = np.zeros((2, 3))          <span class="c"># shape is passed as a tuple</span>
@@ -286,7 +286,7 @@ assert _np.array_equal(bright, _np.clip(_img + 100, 0, 255)), 'bright: add 100 t
 for row in X:
     if row.sum() &gt; 10:
         count += 1</pre>
-<details><summary>Show worked solution</summary><div class="solution"><p>Ask what the loop does to <em>every</em> row, then do it to all rows at once:</p><ol><li><code>X.sum(axis=1)</code> adds across each row: shape (3, 3) → (3,), giving [6, 15, 24].</li><li><code>... &gt; 10</code> compares every value: [False, True, True].</li><li><code>.sum()</code> counts the True values (True counts as 1): <strong>2</strong>.</li></ol><pre>count = (X.sum(axis=1) &gt; 10).sum()</pre><p>The method works for almost any loop over an array: find the per-row operation, pick the axis, then combine. On large arrays the vectorised line can be around a hundred times faster.</p></div></details></div>
+<details><summary>Show worked solution</summary><div class="solution"><p>Ask what the loop does to <em>every</em> row, then do it to all rows at once:</p><ol><li><code>X.sum(axis=1)</code> adds across each row: shape (3, 3) → (3,), giving [6, 15, 24].</li><li><code>... &gt; 10</code> compares every value: [False, True, True].</li><li><code>.sum()</code> counts the True values (True counts as 1): <strong>2</strong>.</li></ol><pre>count = (X.sum(axis=1) &gt; 10).sum()</pre><p>The method works for almost any loop over an array: find the per-row operation, pick the axis, then combine. On large arrays the vectorised line is usually many times faster.</p></div></details></div>
 <div class="challenge lv4"><h3><span class="lv-tag">Level 4 &middot; Transfer</span>One-hot encode labels using broadcasting</h3>
 <p>Classification losses often need labels in 'one-hot' form: class 2 out of 3 becomes [0, 0, 1]. For <code>labels = np.array([2, 0, 1])</code>, produce the 3 × 3 one-hot table without a loop, using only a comparison and broadcasting.</p>
 <details><summary>Show worked solution</summary><div class="solution"><pre>labels = np.array([2, 0, 1])
@@ -303,7 +303,7 @@ one_hot = (np.arange(3) == labels[:, None]).astype(int)</pre><p><strong>Shapes:<
     </div>
 <footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../mocka.html"><i class="fas fa-stopwatch" aria-hidden="true"></i> Round A mock</a><a href="../mockb.html"><i class="fas fa-laptop-code" aria-hidden="true"></i> Round B mock</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p><p class="feedback">Spotted a mistake or have feedback? Email <a href="mailto:huatbigbig@computing.sg?subject=SG%20NOAI%20Prep%20feedback">huatbigbig@computing.sg</a>.</p></footer>
 <script src="../static/pyhighlight.js?v=1" defer></script>
-<script src="../static/pylab.js?v=5" defer></script>
+<script src="../static/pylab.js?v=6" defer></script>
 <script src="../static/nav.js?v=1" defer></script>
 <script data-goatcounter="https://noaip27.goatcounter.com/count" async src="../static/count.js"></script>
 </body>
