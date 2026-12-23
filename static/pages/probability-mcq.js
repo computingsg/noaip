@@ -124,10 +124,10 @@ const questions = [
     },
     {
         level: 3,
-        question: "Model A's test scores across many training runs have mean 80 and standard deviation 2. Model B's have mean 80 and standard deviation 10. You must stay above 75 almost every run. Which model do you pick?",
+        question: "Two models' test scores across many training runs are both roughly normal (bell-shaped). Model A's have mean 80 and standard deviation 2. Model B's have mean 80 and standard deviation 10. You must stay above 75 almost every run. Which model do you pick?",
         options: ["B: its wider spread gives it more chances to score high", "A: 75 is 2.5 SDs below its mean, so it rarely falls that low", "B: 75 is only 0.5 SDs below its mean, so it is safer", "Either one: equal means make them equally reliable"],
         correct: 1,
-        explanation: "For A, 75 is (80 - 75) / 2 = 2.5 standard deviations below the mean, which a roughly normal score passes well under 1% of the time. For B, 75 is only 0.5 SDs below the mean, so about 3 runs in 10 fall under it. The mean alone hides this risk; the spread decides reliability."
+        explanation: "For A, 75 is (80 - 75) / 2 = 2.5 standard deviations below the mean, and a normal score falls that low well under 1% of the time. For B, 75 is only 0.5 SDs below the mean, so about 3 runs in 10 fall under it. The mean alone hides this risk; the spread decides reliability."
     },
     {
         level: 3,

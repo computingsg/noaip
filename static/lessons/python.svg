@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="2000" height="1120" role="img" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title>A list is looked up by position and a dictionary by key</title>
+<defs><marker id="a-0b1f4b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0.6 L9.5 5 L0 9.4 z" fill="#0b1f4b"/></marker><marker id="a-0c8f83" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0.6 L9.5 5 L0 9.4 z" fill="#0c8f83"/></marker><marker id="a-d9432b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0.6 L9.5 5 L0 9.4 z" fill="#d9432b"/></marker><marker id="a-51607f" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0.6 L9.5 5 L0 9.4 z" fill="#51607f"/></marker></defs>
+<rect width="1000" height="560" fill="#fff"/>
+<line x1="500.0" y1="40.0" x2="500.0" y2="520.0" stroke="#dfe5f0" stroke-width="3" stroke-dasharray="8 8"/>
+<text x="245.0" y="70.0" font-size="38" fill="#0c8f83" text-anchor="middle" font-weight="700" >List</text>
+<text x="245.0" y="108.0" font-size="25" fill="#51607f" text-anchor="middle" font-weight="400" >find a value by its position</text>
+<text x="80.0" y="210.0" font-size="28" fill="#0c8f83" text-anchor="middle" font-weight="700" >0</text>
+<rect x="28.0" y="230.0" width="104.0" height="90.0" rx="12" fill="#e3f6f3" stroke="#0c8f83" stroke-width="2.5" />
+<text x="80.0" y="284.0" font-size="24" fill="#0b1f4b" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, monospace">'apple'</text>
+<text x="190.0" y="210.0" font-size="28" fill="#0c8f83" text-anchor="middle" font-weight="700" >1</text>
+<rect x="138.0" y="230.0" width="104.0" height="90.0" rx="12" fill="#e3f6f3" stroke="#0c8f83" stroke-width="2.5" />
+<text x="190.0" y="284.0" font-size="24" fill="#0b1f4b" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, monospace">42</text>
+<text x="300.0" y="210.0" font-size="28" fill="#0c8f83" text-anchor="middle" font-weight="700" >2</text>
+<rect x="248.0" y="230.0" width="104.0" height="90.0" rx="12" fill="#e3f6f3" stroke="#0c8f83" stroke-width="2.5" />
+<text x="300.0" y="284.0" font-size="24" fill="#0b1f4b" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, monospace">3.14</text>
+<text x="410.0" y="210.0" font-size="28" fill="#0c8f83" text-anchor="middle" font-weight="700" >3</text>
+<rect x="358.0" y="230.0" width="104.0" height="90.0" rx="12" fill="#e3f6f3" stroke="#0c8f83" stroke-width="2.5" />
+<text x="410.0" y="284.0" font-size="24" fill="#0b1f4b" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, monospace">True</text>
+<text x="245.0" y="395.0" font-size="28" fill="#0b1f4b" text-anchor="middle" font-weight="600" font-family="Consolas, Menlo, monospace">items[1]  →  42</text>
+<text x="750.0" y="70.0" font-size="38" fill="#d9432b" text-anchor="middle" font-weight="700" >Dictionary</text>
+<text x="750.0" y="108.0" font-size="25" fill="#51607f" text-anchor="middle" font-weight="400" >find a value by its key</text>
+<rect x="540.0" y="150.0" width="150.0" height="58.0" rx="12" fill="#fde4df" stroke="#d9432b" stroke-width="2.5" />
+<text x="615.0" y="188.0" font-size="25" fill="#0b1f4b" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, monospace">'name'</text>
+<line x1="698.0" y1="179.0" x2="756.0" y2="179.0" stroke="#0b1f4b" stroke-width="3" marker-end="url(#a-0b1f4b)"/>
+<rect x="764.0" y="150.0" width="200.0" height="58.0" rx="12" fill="#fff" stroke="#d9432b" stroke-width="2.5" />
+<text x="864.0" y="188.0" font-size="25" fill="#0b1f4b" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, monospace">'Mei'</text>
+<rect x="540.0" y="222.0" width="150.0" height="58.0" rx="12" fill="#fde4df" stroke="#d9432b" stroke-width="2.5" />
+<text x="615.0" y="260.0" font-size="25" fill="#0b1f4b" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, monospace">'age'</text>
+<line x1="698.0" y1="251.0" x2="756.0" y2="251.0" stroke="#0b1f4b" stroke-width="3" marker-end="url(#a-0b1f4b)"/>
+<rect x="764.0" y="222.0" width="200.0" height="58.0" rx="12" fill="#fff" stroke="#d9432b" stroke-width="2.5" />
+<text x="864.0" y="260.0" font-size="25" fill="#0b1f4b" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, monospace">16</text>
+<rect x="540.0" y="294.0" width="150.0" height="58.0" rx="12" fill="#fde4df" stroke="#d9432b" stroke-width="2.5" />
+<text x="615.0" y="332.0" font-size="25" fill="#0b1f4b" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, monospace">'city'</text>
+<line x1="698.0" y1="323.0" x2="756.0" y2="323.0" stroke="#0b1f4b" stroke-width="3" marker-end="url(#a-0b1f4b)"/>
+<rect x="764.0" y="294.0" width="200.0" height="58.0" rx="12" fill="#fff" stroke="#d9432b" stroke-width="2.5" />
+<text x="864.0" y="332.0" font-size="25" fill="#0b1f4b" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, monospace">'Singapore'</text>
+<text x="750.0" y="420.0" font-size="28" fill="#0b1f4b" text-anchor="middle" font-weight="600" font-family="Consolas, Menlo, monospace">person['age']  →  16</text>
+<text x="245.0" y="490.0" font-size="25" fill="#0b1f4b" text-anchor="middle" font-weight="400" >Keeps its order. Positions start at 0.</text>
+<text x="750.0" y="490.0" font-size="25" fill="#0b1f4b" text-anchor="middle" font-weight="400" >Keys are unique, and are kept</text>
+<text x="750.0" y="522.0" font-size="25" fill="#0b1f4b" text-anchor="middle" font-weight="400" >in the order you add them.</text>
+</svg>

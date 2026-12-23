@@ -36,3 +36,5 @@ python -m http.server 8000
 ```
 
 Then open http://localhost:8000. You need an internet connection, because the fonts, the icons and the in-browser Python are loaded from the web.
+
+Six of the lesson diagrams (`static/lessons/*.svg`) are drawn from their formulas by `tools/figures.py`. Change that script and run it again instead of editing the pictures.

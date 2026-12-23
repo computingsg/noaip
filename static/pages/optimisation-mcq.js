@@ -160,9 +160,9 @@ const questions = [
     {
         level: 3,
         question: "A two-class model on balanced data has a cross-entropy loss that falls quickly to 0.69 and then stays there. (ln 2 ≈ 0.693) What does this tell you?",
-        options: ["It is learning steadily and needs more epochs", "It predicts 0.5 for everything, so it has learnt nothing useful", "It has reached the lowest loss possible when classes are balanced", "It has overfitted the training data"],
+        options: ["It is learning steadily and needs more epochs", "Its average loss is no better than always predicting 0.5", "It has reached the lowest loss possible when classes are balanced", "It has overfitted the training data"],
         correct: 1,
-        explanation: "A model that always says '50% for each class' has a loss of -ln(0.5) = ln 2 ≈ 0.69 on every example. A loss stuck at exactly that value means the model is ignoring its inputs. Knowing the loss of a model that guesses gives you a reference point for reading any loss curve."
+        explanation: "Always saying '50% for each class' gives a loss of -ln(0.5) = ln 2 ≈ 0.69, so on average this model does no better than a guess that ignores the input. The average does not show how it got there. Giving the true class 0.5 every time averages 0.69, but so does 0.8 on one example and 0.3125 on the next. Look at individual predictions to find out which it is."
     },
     {
         level: 3,

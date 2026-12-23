@@ -35,6 +35,14 @@
             return true;
         } catch (e) { return false; }
     }
+    // Whether this browser lets the page store anything at all (private windows and strict settings may not).
+    function canStore() {
+        try {
+            localStorage.setItem('noaip:test', '1');
+            localStorage.removeItem('noaip:test');
+            return true;
+        } catch (e) { return false; }
+    }
     function shuffle(list) {
         var a = list.slice();
         for (var i = a.length - 1; i > 0; i--) {
@@ -91,10 +99,22 @@
         }
         return out;
     }
-    function pick(n, areas) {
+    // Share `total` as evenly as possible, never above a part's size. Which parts get the odd ones out is random.
+    function evenly(total, sizes) {
+        var out = sizes.map(function () { return 0; }), left = Math.min(total, sizes.reduce(function (a, b) { return a + b; }, 0));
+        while (left > 0) {
+            shuffle(sizes.map(function (s, i) { return i; })).forEach(function (i) {
+                if (left > 0 && out[i] < sizes[i]) { out[i]++; left--; }
+            });
+        }
+        return out;
+    }
+    // Fresh questions were written for the mock and are not in any topic quiz. Their IDs start with "m-".
+    function usable(q, fresh) { return !fresh || q.id.indexOf('m-') === 0; }
+    function pick(n, areas, fresh) {
         var topics = TOPICS.filter(function (t) { return areas.indexOf(t.a) >= 0; });
-        var pools = topics.map(function (t) { return BANK.filter(function (q) { return q.t === t.t; }); });
-        var perTopic = share(n, pools.map(function (p) { return p.length; }));
+        var pools = topics.map(function (t) { return BANK.filter(function (q) { return q.t === t.t && usable(q, fresh); }); });
+        var perTopic = evenly(n, pools.map(function (p) { return p.length; }));
         var chosen = [];
         pools.forEach(function (pool, i) {
             var levels = [1, 2, 3, 4].map(function (l) { return shuffle(pool.filter(function (q) { return q.l === l; })); });
@@ -103,8 +123,8 @@
         });
         return shuffle(chosen).map(function (q) { return { id: q.id, order: shuffle([0, 1, 2, 3].slice(0, q.o.length)) }; });
     }
-    function available(areas) {
-        return BANK.filter(function (q) { return areas.indexOf(topicOf[q.t].a) >= 0; }).length;
+    function available(areas, fresh) {
+        return BANK.filter(function (q) { return areas.indexOf(topicOf[q.t].a) >= 0 && usable(q, fresh); }).length;
     }
 
     /* ================= set-up ================= */
@@ -133,14 +153,16 @@
         html += '<div class="mk-card"><h2><span class="mk-step">2</span>Choose the areas</h2><div class="mk-areas">' +
             AREAS.map(function (a) {
                 return '<label class="mk-area ' + AREA_CLASS[a.a] + '"><input type="checkbox" name="mk-area" value="' + a.a + '" checked><span>' + a.an +
-                    '<small>' + available([a.a]) + ' questions</small></span></label>';
+                    '<small data-count="' + a.a + '"></small></span></label>';
             }).join('') + '</div>' +
             '<p class="mk-note">Questions are split evenly between the topics in the areas you choose. NOAI has not published how many questions each topic gets, so the real paper may have a different mix.</p>' +
+            '<label class="mk-timed"><input type="checkbox" id="mk-fresh"><span>Use only fresh questions. These ' + available(AREAS.map(function (a) { return a.a; }), true) + ' are not in the topic quizzes, so your score shows what you can do with questions you have not practised. There are enough for one full paper without repeats.</span></label>' +
             '<label class="mk-timed"><input type="checkbox" id="mk-timed" checked><span>Run the clock. Untick to practise without a time limit.</span></label></div>';
         html += '<div class="mk-go"><p id="mk-summary" role="status"></p><button type="button" class="mk-btn primary big" data-act="start"><i class="fas fa-play" aria-hidden="true"></i> Start the mock</button></div>';
         html += '<ul class="mk-rules"><li><i class="fas fa-eye-slash" aria-hidden="true"></i>No answers or explanations until you submit.</li>' +
             '<li><i class="fas fa-flag" aria-hidden="true"></i>Flag a question to come back to it.</li>' +
-            '<li><i class="fas fa-floppy-disk" aria-hidden="true"></i>Your paper is saved on this device, so a refresh will not lose it.</li></ul>';
+            (canStore() ? '<li><i class="fas fa-floppy-disk" aria-hidden="true"></i>Your paper is saved on this device, so a refresh will not lose it.</li></ul>'
+                : '<li class="mk-warn"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i>This browser is not letting the page save. Keep the page open until you finish: a refresh will lose your paper.</li></ul>');
         if (last || hist.length) {
             html += '<div class="mk-card"><h2>Your past mocks</h2>' +
                 (last ? '<p><button type="button" class="mk-btn" data-act="last"><i class="fas fa-list-check" aria-hidden="true"></i> Open my last result and review</button></p>' : '') +
@@ -153,15 +175,19 @@
 
         var describe = function () {
             var n = Number(root.querySelector('input[name="mk-n"]:checked').value);
-            var areas = chosenAreas(), have = available(areas), msg = '';
+            var fresh = root.querySelector('#mk-fresh').checked;
+            var areas = chosenAreas(), have = available(areas, fresh), msg = '';
+            root.querySelectorAll('[data-count]').forEach(function (el) {
+                el.textContent = available([el.getAttribute('data-count')], fresh) + (fresh ? ' fresh' : '') + ' questions';
+            });
             var go = root.querySelector('[data-act="start"]');
             go.disabled = !areas.length;
             if (!areas.length) msg = 'Choose at least one area.';
             else {
                 var real = Math.min(n, have);
-                msg = '<strong>' + real + ' questions</strong> from ' + (areas.length === AREAS.length ? 'all 16 topics' : areas.length + (areas.length === 1 ? ' area' : ' areas')) +
+                msg = '<strong>' + real + (fresh ? ' fresh' : '') + ' questions</strong> from ' + (areas.length === AREAS.length ? 'all 16 topics' : areas.length + (areas.length === 1 ? ' area' : ' areas')) +
                     (root.querySelector('#mk-timed').checked ? ' in <strong>' + minutesText(real * SECONDS_EACH) + '</strong>.' : ', untimed.') +
-                    (real < n ? ' Only ' + have + ' questions are available for ' + (areas.length === 1 ? 'this area' : 'these areas') + '.' : '');
+                    (real < n ? ' Only ' + have + (fresh ? ' fresh' : '') + ' questions are available for ' + (areas.length === 1 ? 'this area' : 'these areas') + '.' : '');
             }
             root.querySelector('#mk-summary').innerHTML = msg;
         };
@@ -182,12 +208,28 @@
 
     /* ================= the paper ================= */
     var S = null;    // the paper being sat
+    var saved = true;    // whether the last save of the paper worked
+    var unsaved = null;    // a result that could not be saved
+
+    function save() {
+        var ok = write(K_NOW, S);
+        if (!ok && saved) announce('Your paper is not being saved. Keep this page open.');
+        saved = ok;
+        var box = root.querySelector('#mk-nosave');
+        if (box) box.hidden = ok;
+    }
+    // ask before leaving when leaving would lose work
+    window.addEventListener('beforeunload', function (e) {
+        if ((S && !saved) || (unsaved && root._result === unsaved)) { e.preventDefault(); e.returnValue = ''; }
+    });
 
     function start(items, timed) {
         S = { v: 1, started: Date.now(), timed: timed, seconds: items.length * SECONDS_EACH,
               deadline: timed ? Date.now() + items.length * SECONDS_EACH * 1000 : null,
               items: items, answers: {}, flags: {}, at: 0 };
-        write(K_NOW, S);
+        write(K_NOW, null);    // so that an older paper cannot come back if this one cannot be saved
+        saved = true;
+        root._result = null;
         paper();
     }
 
@@ -198,6 +240,7 @@
                 '<div class="mk-count" id="mk-count"></div>' +
                 '<button type="button" class="mk-btn primary" data-act="submit"><i class="fas fa-paper-plane" aria-hidden="true"></i> Submit</button>' +
             '</div>' +
+            '<p class="mk-nosave" id="mk-nosave" hidden><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> <span><strong>Your paper is not being saved.</strong> Keep this page open until you submit: a refresh will lose your answers.</span></p>' +
             '<div class="mk-paper"><div id="mk-q"></div>' +
             '<details class="mk-nav" id="mk-nav"' + (window.innerWidth > 700 ? ' open' : '') + '><summary>Question list <span id="mk-navsum"></span></summary>' +
             '<div class="mk-grid" id="mk-grid"></div>' +
@@ -231,7 +274,7 @@
 
     function show(i) {
         S.at = Math.max(0, Math.min(S.items.length - 1, i));
-        write(K_NOW, S);
+        save();
         var it = S.items[S.at], q = byId[it.id], n = S.items.length, chosen = S.answers[S.at];
         var box = root.querySelector('#mk-q');
         box.innerHTML =
@@ -276,9 +319,9 @@
         R.items.forEach(function (it, i) { if (R.answers[i] === byId[it.id].c) right++; });
         var hist = read(K_HIST) || [];
         hist.unshift({ at: R.at, n: R.items.length, right: right, used: R.used, timed: R.timed });
-        write(K_HIST, hist.slice(0, 10));
-        write(K_LAST, R);
         write(K_NOW, null);
+        unsaved = write(K_LAST, R) ? null : R;
+        write(K_HIST, hist.slice(0, 10));
         S = null;
         results(R);
         toTop();
@@ -320,13 +363,15 @@
         });
         var weak = topicRows.filter(function (r) { return r.p < 100; }).sort(function (a, b) { return a.p - b.p || b.g.total - a.g.total; }).slice(0, 3);
 
-        var html = '<div class="mk-score"><div class="mk-ring" style="--p:' + p + '"><span><strong>' + p + '%</strong><small>' + right + ' of ' + n + '</small></span></div>' +
+        var few = weak.some(function (r) { return r.g.total < 4; });
+        var html = (unsaved === R ? '<p class="mk-nosave"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> <span><strong>This result could not be saved.</strong> Review it before you leave this page.</span></p>' : '') +
+            '<div class="mk-score"><div class="mk-ring" style="--p:' + p + '"><span><strong>' + p + '%</strong><small>' + right + ' of ' + n + '</small></span></div>' +
             '<div><h2>' + (R.timeUp ? 'Time is up. ' : '') + (p >= 80 ? 'Excellent work.' : p >= 60 ? 'A solid paper.' : p >= 40 ? 'A good start.' : 'Keep going.') + '</h2>' +
             '<p class="mk-facts"><span><i class="fas fa-check" aria-hidden="true"></i> ' + right + ' correct</span><span><i class="fas fa-xmark" aria-hidden="true"></i> ' + wrong + ' incorrect</span>' +
             '<span><i class="fas fa-minus" aria-hidden="true"></i> ' + blank + ' unanswered</span><span><i class="fas fa-stopwatch" aria-hidden="true"></i> ' + clock(R.used) + (R.timed ? ' of ' + clock(R.seconds) : ' (untimed)') + '</span></p>' +
             (weak.length ? '<p class="mk-weak">Revise next: ' + weak.map(function (r) {
-                return '<a href="' + base + r.t.a + '/' + r.t.t + '.html">' + r.t.n + ' (' + r.p + '%)</a>';
-            }).join(' ') + '</p>' : '<p class="mk-weak">Full marks on every topic in this paper.</p>') +
+                return '<a href="' + base + r.t.a + '/' + r.t.t + '.html">' + r.t.n + ' (' + r.g.right + ' of ' + r.g.total + ')</a>';
+            }).join(' ') + '</p>' + (few ? '<p class="mk-few">A few questions a topic is only a hint. A longer mock gives a fairer picture.</p>' : '') : '<p class="mk-weak">Full marks on every topic in this paper.</p>') +
             '<div class="mk-resume-btns"><button type="button" class="mk-btn primary" data-act="new"><i class="fas fa-rotate" aria-hidden="true"></i> New mock</button>' +
             (wrong + blank ? '<button type="button" class="mk-btn" data-act="missed"><i class="fas fa-rotate-left" aria-hidden="true"></i> Retry the ' + (wrong + blank) + ' I missed</button>' : '') + '</div></div></div>';
 
@@ -368,7 +413,7 @@
         if (opt && S) {
             var o = Number(opt.getAttribute('data-opt'));
             if (S.answers[S.at] === o) delete S.answers[S.at]; else S.answers[S.at] = o;    // select again to clear
-            write(K_NOW, S);
+            save();
             root.querySelectorAll('#mk-q .option').forEach(function (b) {
                 var on = S.answers[S.at] === Number(b.getAttribute('data-opt'));
                 b.classList.toggle('chosen', on);
@@ -401,7 +446,7 @@
             var n = Number(root.querySelector('input[name="mk-n"]:checked').value), areas = chosenAreas();
             if (!areas.length) return;
             if (current() && !window.confirm('Starting a new mock will discard the one in progress. Continue?')) return;
-            start(pick(n, areas), root.querySelector('#mk-timed').checked);
+            start(pick(n, areas, root.querySelector('#mk-fresh').checked), root.querySelector('#mk-timed').checked);
             toTop();
             focusFirst();
         } else if (act === 'resume') {

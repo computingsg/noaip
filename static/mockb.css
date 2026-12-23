@@ -117,3 +117,17 @@ a.mk-btn { text-decoration: none; }
 .mb-solutions { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
 .mb-solutions h3 { margin: 0 0 6px; }
 .mb-solutions p { margin: 0 0 12px; }
+
+/* the box shown before handing in */
+.mb-submit { margin: auto; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; border: 0; border-radius: 16px; padding: 22px 24px; color: var(--ink); box-shadow: 0 20px 60px rgba(11, 22, 48, 0.4); }
+.mb-submit::backdrop { background: rgba(11, 22, 48, 0.55); }
+.mb-submit h2 { margin: 0 0 8px; font-size: 1.3rem; border: 0; padding: 0; }
+.mb-submit p { margin: 0 0 14px; line-height: 1.5; }
+.mb-runs { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.mb-runs li { border: 1px solid var(--line); border-left: 5px solid #9aa7c2; border-radius: 10px; padding: 10px 14px; font-size: 0.94rem; line-height: 1.5; }
+.mb-runs li > strong { display: block; }
+.mb-runs li.ok { border-left-color: #0e9e90; }
+.mb-runs li.bad { border-left-color: #c0392b; background: #fdf3f1; }
+.mb-runs code { display: block; margin: 6px 0; padding: 6px 10px; background: #fff; border: 1px solid var(--line); border-radius: 6px; font-size: 0.86rem; white-space: pre-wrap; overflow-wrap: anywhere; color: #8f2416; }
+.mb-runs .mk-btn { margin-top: 10px; }
+.mb-submit-btns { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }

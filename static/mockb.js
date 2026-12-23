@@ -70,6 +70,14 @@
             return true;
         } catch (e) { return false; }
     }
+    // Whether this browser lets the page store anything at all (private windows and strict settings may not).
+    function canStore() {
+        try {
+            localStorage.setItem('noaip:test', '1');
+            localStorage.removeItem('noaip:test');
+            return true;
+        } catch (e) { return false; }
+    }
     function shuffle(list) {
         var a = list.slice();
         for (var i = a.length - 1; i > 0; i--) {
@@ -121,6 +129,7 @@
     function itemName(i) { return ITEMS[i].kind === 'q' ? 'Question ' + (i + 1) : 'Task ' + ITEMS[i].ref.n; }
 
     /* ---------- the latest result of each paper and part ---------- */
+    var unsaved = null;    // a result that could not be saved
     function sameAttempt(a, b) { return !!a && !!b && a.at === b.at && a.paper === b.paper && partOf(a.part) === partOf(b.part); }
     function resultKey(paper, part) { return K_RESULT + paper + ':' + partOf(part); }
     function stored(paper, part) {
@@ -130,7 +139,7 @@
     function keep(R) {
         var there = stored(R.paper, R.part);
         if (there && there.at > R.at) return;    // a newer attempt has been handed in since
-        write(resultKey(R.paper, R.part), R);
+        unsaved = write(resultKey(R.paper, R.part), R) ? null : R;
     }
     function pastAttempts() {
         var list = (read(K_HIST) || []).map(function (h) {
@@ -245,7 +254,8 @@
         if (!P.colab && what.tasks) html += '<p class="mb-fine mb-about">Paper ' + P.paper + ' is done in this page with NumPy. The Google Colab notebook with PyTorch covers the Paper 1 tasks only.</p>';
         html += '<ul class="mk-rules' + (what.tasks ? '' : ' mb-two') + '"><li><i class="fas fa-eye-slash" aria-hidden="true"></i>No ' + (what.tasks ? (what.mcq ? 'answers, marks' : 'marks') + ' or model solutions' : 'answers or marks') + ' until you submit.</li>' +
             (what.tasks ? '<li><i class="fas fa-terminal" aria-hidden="true"></i>You can run your code as often as you like. It is marked after you submit.</li>' : '') +
-            '<li><i class="fas fa-floppy-disk" aria-hidden="true"></i>Your ' + (what.tasks ? (what.mcq ? 'answers and code are' : 'code is') : 'answers are') + ' saved on this device, so a refresh will not lose ' + (what.mcq ? 'them' : 'it') + '.</li></ul>';
+            (!canStore() ? '<li class="mk-warn"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i>This browser is not letting the page save. Keep the page open until you finish: a refresh will lose your work.</li></ul>' :
+            '<li><i class="fas fa-floppy-disk" aria-hidden="true"></i>Your ' + (what.tasks ? (what.mcq ? 'answers and code are' : 'code is') : 'answers are') + ' saved on this device, so a refresh will not lose ' + (what.mcq ? 'them' : 'it') + '.</li></ul>');
         html += '<p class="mb-fine mb-about">The official length and marks of the NOAI Final Assessment have not been published. The time limits and the split of marks here are our own choices for practice.' +
             (what.tasks ? ' The tasks use NumPy because it runs in a browser; the real assessment may ask for other libraries, such as PyTorch.' : '') + '</p>';
         root.innerHTML = html + historyCard();
@@ -254,6 +264,8 @@
     /* ================= the paper ================= */
     var S = null;    // the paper being sat
     var runToken = 0;
+    var saved = true;    // whether the last save of the paper worked
+    var ran = {};    // the outcome of the last run of each task: { code, res }
 
     function progress(s) {
         var n = 0;
@@ -263,7 +275,19 @@
         });
         return n;
     }
-    function save() { clearTimeout(saveTimer); if (S) write(K_NOW, S); }
+    function save() {
+        clearTimeout(saveTimer);
+        if (!S) return;
+        var ok = write(K_NOW, S);
+        if (!ok && saved) announce('Your work is not being saved. Keep this page open.');
+        saved = ok;
+        var box = root.querySelector('#mk-nosave');
+        if (box) box.hidden = ok;
+    }
+    // ask before leaving when leaving would lose work
+    window.addEventListener('beforeunload', function (e) {
+        if ((S && !saved) || (unsaved && root._result === unsaved)) { e.preventDefault(); e.returnValue = ''; }
+    });
 
     function start(timed) {
         var order = {};
@@ -272,7 +296,10 @@
         S = { v: 1, paper: P.paper, part: PART, started: Date.now(), timed: timed, seconds: seconds,
               deadline: timed ? Date.now() + seconds * 1000 : null,
               order: order, answers: {}, flags: {}, code: {}, at: 0 };
-        write(K_NOW, S);
+        write(K_NOW, null);    // so that an older attempt cannot come back if this one cannot be saved
+        saved = true;
+        ran = {};
+        root._result = null;
         paper();
     }
 
@@ -283,6 +310,7 @@
                 '<div class="mk-count" id="mk-count"></div>' +
                 '<button type="button" class="mk-btn primary" data-act="submit"><i class="fas fa-paper-plane" aria-hidden="true"></i> Submit</button>' +
             '</div>' +
+            '<p class="mk-nosave" id="mk-nosave" hidden><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> <span><strong>Your work is not being saved.</strong> Keep this page open until you submit: a refresh will lose it.' + (TASKS.length ? ' Copy any code you want to keep.' : '') + '</span></p>' +
             '<div class="mk-paper"><div id="mk-q"></div>' +
             '<details class="mk-nav" id="mk-nav"' + (window.innerWidth > 700 ? ' open' : '') + '><summary>Paper overview <span id="mk-navsum"></span></summary>' +
             (MCQ.length ? '<p class="mb-navlabel">Section 1: questions</p><div class="mk-grid" id="mk-grid1"></div>' : '') +
@@ -356,7 +384,7 @@
                     '<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your Python code for Task ' + t.n + '"></textarea></div>' +
                     '<div class="pylab-bar"><button type="button" class="primary" data-act="run"><i class="fas fa-play" aria-hidden="true"></i> Run</button>' +
                     '<button type="button" class="pylab-reset" data-act="resetcode">Reset to the starter code</button><span class="pylab-status" role="status"></span></div>' +
-                    '<p class="mb-fine">Run shows what your code prints. It does not mark your code: that happens after you submit. Ctrl + Enter also runs it.</p>' +
+                    '<p class="mb-fine">Run shows what your code prints. It does not mark your code: that happens after you submit. Fix any error it shows, because an error that stops your code costs every part of the task. Ctrl + Enter also runs it.</p>' +
                     '<div class="pylab-out" hidden></div>' +
                 '</div>' + steps;
             paintCode(box);
@@ -406,13 +434,15 @@
         function run() {
             if (!window.PyLab) { stat.textContent = 'Python could not be loaded on this page.'; return; }
             var mine = ++runToken, btn = lab.querySelector('[data-act="run"]');
+            var code = area.value;
             btn.disabled = true;
             window.PyLab.exec({
-                code: area.value, check: '', params: { _setup: t.setup }, packages: ['numpy'],
+                code: code, check: '', params: { _setup: t.setup }, packages: ['numpy'],
                 stale: function () { return mine !== runToken; },
                 onStage: function (s) { if (mine === runToken) stat.textContent = STAGES[s] || ''; }
             }).then(function (res) {
                 if (mine !== runToken || !res) return;
+                ran[t.id] = { code: code, res: res };
                 btn.disabled = false;
                 stat.textContent = '';
                 var html = '';
@@ -453,6 +483,72 @@
         });
     }
 
+    /* ---------- handing in: first check that the code of each task runs at all ---------- */
+    // Marking runs the whole of a task's code before each part, so one error that stops it costs every part.
+    function outcome(res) {
+        if (infrastructure(res)) return { state: 'unknown', html: 'Python did not load, so this could not be checked.' };
+        if (res.stopped) return { state: 'bad', html: 'Your code does not finish within 15 seconds.' };
+        if (res.error) return { state: 'bad', html: 'Your code stops with an error. <code>' + esc(res.error) + '</code>' };
+        return { state: 'ok', html: 'Your code runs. Whether it is right is marked after you submit.' };
+    }
+    function askSubmit() {
+        var open = ITEMS.length - progress(S);
+        var lose = 'You cannot change your ' + (!TASKS.length ? 'answers' : !MCQ.length ? 'code' : 'answers or code') + ' afterwards.';
+        var left = open ? 'You have ' + open + (open === 1 ? ' item' : ' items') + ' not done. ' : '';
+        var box = document.createElement('dialog');
+        if (!box.showModal) { if (window.confirm(left + 'Submit now? ' + lose)) finish(false); return; }
+        var todo = window.PyLab ? TASKS.filter(function (t) { return attempted(t, S.code[t.id]); }) : [];
+        var from = document.activeElement, mine = ++runToken, waiting = todo.length, bad = 0;
+        // a run that was still going belongs to the page behind this box
+        var runBtn = root.querySelector('#mb-lab [data-act="run"]'), runStat = root.querySelector('#mb-lab .pylab-status');
+        if (runBtn) { runBtn.disabled = false; runStat.textContent = ''; }
+        box.className = 'mb-submit';
+        box.setAttribute('aria-labelledby', 'mb-submit-h');
+        box.innerHTML = '<h2 id="mb-submit-h">Submit now?</h2><p>' + (left ? '<strong>' + left.trim() + '</strong> ' : '') + lose + '</p>' +
+            (todo.length ? '<ul class="mb-runs">' + todo.map(function (t) {
+                return '<li data-task="' + t.id + '"><strong>Task ' + t.n + '</strong><span>Checking that your code runs…</span></li>';
+            }).join('') + '</ul>' : '') +
+            '<p class="sr-only" role="status"></p>' +    // the page's own live region is out of reach while this box is open
+            '<div class="mb-submit-btns"><button type="button" class="mk-btn" data-act="keepgoing" autofocus>Go back</button>' +
+            '<button type="button" class="mk-btn primary" data-act="handin"></button></div>';
+        var hand = box.querySelector('[data-act="handin"]');
+        var label = function () { hand.textContent = waiting ? 'Submit without waiting' : bad ? 'Submit anyway' : 'Submit'; };
+        var tell = function (t, res) {
+            var o = outcome(res), li = box.querySelector('[data-task="' + t.id + '"]');
+            waiting--;
+            if (o.state === 'bad') bad++;
+            li.className = o.state;
+            li.querySelector('span').innerHTML = o.html + (o.state === 'bad' ? ' If you submit it like this, <strong>every part of Task ' + t.n + ' gets 0 marks</strong>.' : '');
+            if (o.state === 'bad') li.insertAdjacentHTML('beforeend', '<button type="button" class="mk-btn" data-act="fixtask" data-task-n="' + t.n + '">Go to Task ' + t.n + '</button>');
+            label();
+            if (!waiting) box.querySelector('[role="status"]').textContent = (bad ? 'Check finished. ' + bad + (bad === 1 ? ' task has' : ' tasks have') + ' code that does not run.' : 'Check finished.');
+        };
+        box._close = function (stay) {
+            if (!box.isConnected) return;
+            if (mine === runToken) runToken++;    // drop checks that have not started
+            box.close();
+            box.remove();
+            if (stay && from && root.contains(from)) from.focus({ preventScroll: true });
+        };
+        box.addEventListener('cancel', function (e) { e.preventDefault(); box._close(true); });    // the Esc key
+        box.addEventListener('close', function () { box._close(!!S); });
+        root.appendChild(box);
+        label();
+        box.showModal();
+        todo.forEach(function (t) {
+            var code = S.code[t.id];
+            if (ran[t.id] && ran[t.id].code === code && !infrastructure(ran[t.id].res)) { tell(t, ran[t.id].res); return; }
+            window.PyLab.exec({
+                code: code, check: '', params: { _setup: t.setup }, packages: ['numpy'],
+                stale: function () { return mine !== runToken; }
+            }).then(function (res) {
+                if (!res) return;
+                ran[t.id] = { code: code, res: res };
+                if (mine === runToken) tell(t, res);
+            });
+        });
+    }
+
     function finish(timeUp) {
         if (!S) return;
         stopTimer();
@@ -461,8 +557,8 @@
         var end = S.deadline ? Math.min(Date.now(), S.deadline) : Date.now();
         var R = { v: 1, paper: P.paper, part: PART, at: Date.now(), timed: S.timed, seconds: S.seconds, used: Math.round((end - S.started) / 1000),
                   timeUp: !!timeUp, order: S.order, answers: S.answers, flags: S.flags, code: S.code, marks: {}, logged: false };
-        keep(R);
         write(K_NOW, null);
+        keep(R);
         S = null;
         results(R);
         toTop();
@@ -598,6 +694,7 @@
             '<button type="button" class="mk-btn' + (other ? '' : ' primary') + '" data-act="new"><i class="fas fa-rotate" aria-hidden="true"></i> New attempt</button>' +
             (other ? '' : '<a class="mk-btn" href="' + base + 'mocka.html"><i class="fas fa-stopwatch" aria-hidden="true"></i> Round A timed mock</a>') + '</div></div></div>';
 
+        if (unsaved === R) html = '<p class="mk-nosave"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> <span><strong>This result could not be saved.</strong> Review it' + (TASKS.length ? ', and copy any code you want to keep,' : '') + ' before you leave this page.</span></p>' + html;
         html += '<div class="mb-marking" id="mb-marking" hidden></div>';
 
         if (TASKS.length) html += '<div class="mk-card"><h2>Section 2: programming tasks</h2>' + TASKS.map(function (t) {
@@ -720,8 +817,19 @@
         } else if (act === 'run' && lab && lab._run) { lab._run(); }
         else if (act === 'resetcode' && lab && lab._reset) { lab._reset(); }
         else if (act === 'submit' && S) {
-            var open = ITEMS.length - progress(S);
-            if (window.confirm(open ? 'You have ' + open + (open === 1 ? ' item' : ' items') + ' not done. Submit anyway?' : 'Submit now? You cannot change your ' + (!TASKS.length ? 'answers' : !MCQ.length ? 'code' : 'answers or code') + ' afterwards.')) finish(false);
+            if (!root.querySelector('dialog')) askSubmit();
+        } else if (act === 'keepgoing' || act === 'handin' || act === 'fixtask') {
+            var ask = btn.closest('dialog'), n = Number(btn.getAttribute('data-task-n'));
+            ask._close(act === 'keepgoing');
+            if (!S) return;
+            if (act === 'handin') finish(false);
+            else if (act === 'fixtask') {
+                ITEMS.forEach(function (it, i) { if (it.kind === 't' && it.ref.n === n) show(i); });
+                var lab2 = root.querySelector('#mb-lab');
+                lab2.scrollIntoView({ block: 'start' });
+                window.scrollBy(0, -(barOffset() + root.querySelector('#mk-bar').offsetHeight + 12));
+                lab2.querySelector('textarea').focus({ preventScroll: true });
+            }
         } else if (act === 'new' || act === 'other') {
             if (act === 'other') usePaper(P.paper, btn.getAttribute('data-part'));
             write(K_PICK, P.paper);
@@ -751,14 +859,14 @@
         first.focus({ preventScroll: true });
     }
     // keep the latest keystrokes if the page is closed within the save delay
-    window.addEventListener('pagehide', function () { if (S) write(K_NOW, S); });
+    window.addEventListener('pagehide', function () { if (S) save(); });
 
     // the single saved result from before the parts existed becomes the latest full-paper result
     var before = read(K_LAST);
     if (before && before.v === 1 && paperOf(before.paper)) { before.part = 'full'; keep(before); }
     write(K_LAST, null);
 
-    var saved = current(), pick = read(K_PICK);
-    if (saved) usePaper(saved.paper, saved.part); else usePaper(paperOf(pick) ? pick : PAPERS[0].paper, read(K_PART));
+    var open = current(), pick = read(K_PICK);
+    if (open) usePaper(open.paper, open.part); else usePaper(paperOf(pick) ? pick : PAPERS[0].paper, read(K_PART));
     setup();
 })();

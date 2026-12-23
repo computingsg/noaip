@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="2000" height="1120" role="img" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title>A language model scores every possible next token, picks one, adds it to the text and repeats</title>
+<defs><marker id="a-0b1f4b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0.6 L9.5 5 L0 9.4 z" fill="#0b1f4b"/></marker><marker id="a-0c8f83" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0.6 L9.5 5 L0 9.4 z" fill="#0c8f83"/></marker><marker id="a-d9432b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0.6 L9.5 5 L0 9.4 z" fill="#d9432b"/></marker><marker id="a-51607f" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0.6 L9.5 5 L0 9.4 z" fill="#51607f"/></marker></defs>
+<rect width="1000" height="560" fill="#fff"/>
+<text x="30.0" y="46.0" font-size="26" fill="#51607f" text-anchor="start" font-weight="600" >1. The text so far, as tokens</text>
+<rect x="30.0" y="66.0" width="88.0" height="58.0" rx="29" fill="#e3f6f3" stroke="#0c8f83" stroke-width="2.5" />
+<text x="74.0" y="104.0" font-size="28" fill="#0b1f4b" text-anchor="middle" font-weight="600" >The</text>
+<rect x="130.0" y="66.0" width="86.0" height="58.0" rx="29" fill="#e3f6f3" stroke="#0c8f83" stroke-width="2.5" />
+<text x="173.0" y="104.0" font-size="28" fill="#0b1f4b" text-anchor="middle" font-weight="600" >cat</text>
+<rect x="228.0" y="66.0" width="86.0" height="58.0" rx="29" fill="#e3f6f3" stroke="#0c8f83" stroke-width="2.5" />
+<text x="271.0" y="104.0" font-size="28" fill="#0b1f4b" text-anchor="middle" font-weight="600" >sat</text>
+<rect x="326.0" y="66.0" width="76.0" height="58.0" rx="29" fill="#e3f6f3" stroke="#0c8f83" stroke-width="2.5" />
+<text x="364.0" y="104.0" font-size="28" fill="#0b1f4b" text-anchor="middle" font-weight="600" >on</text>
+<rect x="414.0" y="66.0" width="86.0" height="58.0" rx="29" fill="#e3f6f3" stroke="#0c8f83" stroke-width="2.5" />
+<text x="457.0" y="104.0" font-size="28" fill="#0b1f4b" text-anchor="middle" font-weight="600" >the</text>
+<rect x="512.0" y="66.0" width="104.0" height="58.0" rx="29" fill="#fff" stroke="#d9432b" stroke-width="2.5" stroke-dasharray="7 6"/>
+<text x="564.0" y="104.0" font-size="28" fill="#d9432b" text-anchor="middle" font-weight="700" >mat</text>
+<line x1="248.0" y1="134.0" x2="248.0" y2="226.0" stroke="#0b1f4b" stroke-width="4" marker-end="url(#a-0b1f4b)"/>
+<rect x="60.0" y="238.0" width="376.0" height="150.0" rx="18" fill="#0b1f4b" stroke="#0b1f4b" stroke-width="2.5" />
+<text x="248.0" y="304.0" font-size="32" fill="#fff" text-anchor="middle" font-weight="700" >Transformer model</text>
+<text x="248.0" y="344.0" font-size="23" fill="#d5def2" text-anchor="middle" font-weight="400" >gives every token a probability</text>
+<line x1="444.0" y1="313.0" x2="532.0" y2="313.0" stroke="#0b1f4b" stroke-width="4" marker-end="url(#a-0b1f4b)"/>
+<text x="548.0" y="214.0" font-size="26" fill="#51607f" text-anchor="start" font-weight="600" >2. How likely is each next token?</text>
+<text x="664.0" y="263.0" font-size="26" fill="#d9432b" text-anchor="end" font-weight="700" >mat</text>
+<rect x="678" y="238" width="228.0" height="32" rx="4" fill="#d9432b"/>
+<text x="916.0" y="263.0" font-size="25" fill="#0b1f4b" text-anchor="start" font-weight="400" >60%</text>
+<text x="664.0" y="311.0" font-size="26" fill="#0b1f4b" text-anchor="end" font-weight="400" >rug</text>
+<rect x="678" y="286" width="57.0" height="32" rx="4" fill="#6f93ad"/>
+<text x="745.0" y="311.0" font-size="25" fill="#0b1f4b" text-anchor="start" font-weight="400" >15%</text>
+<text x="664.0" y="359.0" font-size="26" fill="#0b1f4b" text-anchor="end" font-weight="400" >sofa</text>
+<rect x="678" y="334" width="38.0" height="32" rx="4" fill="#6f93ad"/>
+<text x="726.0" y="359.0" font-size="25" fill="#0b1f4b" text-anchor="start" font-weight="400" >10%</text>
+<text x="664.0" y="407.0" font-size="26" fill="#0b1f4b" text-anchor="end" font-weight="400" >floor</text>
+<rect x="678" y="382" width="19.0" height="32" rx="4" fill="#6f93ad"/>
+<text x="707.0" y="407.0" font-size="25" fill="#0b1f4b" text-anchor="start" font-weight="400" >5%</text>
+<text x="664.0" y="455.0" font-size="26" fill="#0b1f4b" text-anchor="end" font-weight="400" >all others</text>
+<rect x="678" y="430" width="38.0" height="32" rx="4" fill="#6f93ad"/>
+<text x="726.0" y="455.0" font-size="25" fill="#0b1f4b" text-anchor="start" font-weight="400" >10%</text>
+<path d="M 944 228 L 944 95 L 630.0 95" fill="none" stroke="#d9432b" stroke-width="4" stroke-dasharray="4 7" stroke-linecap="round" marker-end="url(#a-d9432b)"/>
+<text x="790.0" y="78.0" font-size="26" fill="#d9432b" text-anchor="middle" font-weight="700" >3. Pick one and add it</text>
+<text x="500.0" y="526.0" font-size="27" fill="#0b1f4b" text-anchor="middle" font-weight="600" >4. Repeat with the longer text to get the next token.</text>
+</svg>

@@ -117,10 +117,10 @@ const questions = [
     },
     {
         level: 3,
-        question: "A data pipeline has 8 stages. The input to stage 1 is correct and the output of stage 8 is wrong. Checking the output of any one stage takes 10 minutes. Which strategy finds the faulty stage with the fewest checks in the worst case?",
+        question: "A data pipeline has 8 stages. The input to stage 1 is correct and the output of stage 8 is wrong. One stage is faulty, and every output from that stage onwards is wrong. Checking the output of any one stage takes 10 minutes. Which strategy finds the faulty stage with the fewest checks in the worst case?",
         options: ["Check the middle stage, then halve the range: 3 checks", "Check the stages in a random order: about 4 checks", "Check stages 2, 4, 6 and 8 in turn: up to 4 checks", "Check each stage in order from stage 1: up to 8 checks"],
         correct: 0,
-        explanation: "If the output of stage 4 is right, the fault is in stages 5 to 8; if wrong, in stages 1 to 4. Each check halves the suspects: 8 → 4 → 2 → 1, so 3 checks are enough. This is binary search applied to debugging, and it works the same way on a long list of code changes."
+        explanation: "If the output of stage 4 is right, the fault is in stages 5 to 8; if wrong, in stages 1 to 4. Each check halves the suspects: 8 → 4 → 2 → 1, so 3 checks are enough. It relies on the error showing in every later output. This is binary search applied to debugging, and it works the same way on a long list of code changes."
     },
     {
         level: 3,
