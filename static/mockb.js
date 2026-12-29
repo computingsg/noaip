@@ -242,11 +242,11 @@
             '<label class="mk-timed"><input type="checkbox" id="mb-timed"' + (wantTimed ? ' checked' : '') + '><span>Run the ' + duration(what.minutes, true) + ' clock. Untick to practise without a time limit.</span></label></div>';
 
         var base = root.getAttribute('data-base') || '';
-        if (P.colab && what.tasks) html += '<div class="mk-card"><h2>Two ways to do the programming tasks</h2><div class="mb-sections">' +
+        if (P.colab && what.tasks) html += '<div class="mk-card"><h2>Two ways to practise programming</h2><div class="mb-sections">' +
             '<div class="mb-section mb-way"><span class="mb-sec-tag">In this page</span><strong><i class="fas fa-globe" aria-hidden="true"></i> In your browser, with NumPy</strong>' +
             '<p>Nothing to install or sign in to. The tasks run on the clock you choose here, and your code is marked when you submit. Start below.</p></div>' +
             '<div class="mb-section mb-way"><span class="mb-sec-tag alt">In a notebook</span><strong><i class="fas fa-fire" aria-hidden="true"></i> In Google Colab, with PyTorch</strong>' +
-            '<p>The same three tasks, where you build and train a small CNN and an embedding model. You need a Google account, and the notebook marks each part as you go. It is not timed by this page.</p>' +
+            '<p>A PyTorch extension that uses the same three scenarios. The work is different: you build and train a small CNN and an embedding model, so its score is separate from this page. First know how to use tensors, <code>nn.Module</code> and a training loop. You need a Google account. The notebook marks each part as you go and is not timed.</p>' +
             '<p class="mb-way-links"><a class="mk-btn" href="' + P.colab + '" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square" aria-hidden="true"></i> Open in Colab</a>' +
             '<a class="mk-btn" href="' + base + P.notebook + '" download><i class="fas fa-download" aria-hidden="true"></i> Download the notebook</a></p></div></div></div>';
         if (what.tasks) html += '<div class="mk-card"><h2>Warm up first (optional)</h2>' +
@@ -258,7 +258,7 @@
             }).join('') + '</div>';
         html += '<div class="mk-go"><p id="mb-gotext">' + goText() + '</p>' +
             '<button type="button" class="mk-btn primary big" data-act="start"><i class="fas fa-play" aria-hidden="true"></i> ' + { full: 'Start the full paper', mcq: 'Start the questions', tasks: 'Start the tasks' }[PART] + '</button></div>';
-        if (!P.colab && what.tasks) html += '<p class="mb-fine mb-about">Paper ' + P.paper + ' is done in this page with NumPy. The Google Colab notebook with PyTorch covers the Paper 1 tasks only.</p>';
+        if (!P.colab && what.tasks) html += '<p class="mb-fine mb-about">Paper ' + P.paper + ' is done in this page with NumPy. The PyTorch extension in Google Colab uses the Paper 1 scenarios only.</p>';
         html += '<ul class="mk-rules' + (what.tasks ? '' : ' mb-two') + '"><li><i class="fas fa-eye-slash" aria-hidden="true"></i>No ' + (what.tasks ? (what.mcq ? 'answers, marks' : 'marks') + ' or model solutions' : 'answers or marks') + ' until you submit.</li>' +
             (what.tasks ? '<li><i class="fas fa-terminal" aria-hidden="true"></i>You can run your code as often as you like. It is marked after you submit.</li>' : '') +
             (!canStore() ? '<li class="mk-warn"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i>This browser is not letting the page save. Keep the page open until you finish: a refresh will lose your work.</li></ul>' :
@@ -391,7 +391,7 @@
                     '<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your Python code for Task ' + t.n + '"></textarea></div>' +
                     '<div class="pylab-bar"><button type="button" class="primary" data-act="run"><i class="fas fa-play" aria-hidden="true"></i> Run</button>' +
                     '<button type="button" class="pylab-reset" data-act="resetcode">Reset to the starter code</button><span class="pylab-status" role="status"></span></div>' +
-                    '<p class="mb-fine">Run shows what your code prints. It does not mark your code: that happens after you submit. Fix any error it shows, because an error that stops your code costs every part of the task. Ctrl + Enter also runs it.</p>' +
+                    '<p class="mb-fine">Run shows what your code prints. It does not mark your code: that happens after you submit. Fix any error it shows, because an error that stops your code costs every part of the task. Ctrl + Enter also runs it. The Tab key moves on to the buttons; use Indent to add four spaces.</p>' +
                     '<div class="pylab-out" hidden></div>' +
                 '</div>' + steps;
             paintCode(box);
@@ -429,15 +429,12 @@
         area.addEventListener('scroll', sync);
         area.addEventListener('input', changed);
         area.addEventListener('keydown', function (e) {
-            if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {
-                e.preventDefault();
-                area.setRangeText('    ', area.selectionStart, area.selectionEnd, 'end');
-                changed();
-            } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
                 e.preventDefault();
                 run();
             }
         });
+        if (window.PyLab) window.PyLab.indenting(area, lab.querySelector('.pylab-reset'));
         function run() {
             if (!window.PyLab) { stat.textContent = 'Python could not be loaded on this page.'; return; }
             var mine = ++runToken, btn = lab.querySelector('[data-act="run"]');
@@ -719,7 +716,7 @@
                 '<details class="mb-more"><summary>The task</summary>' + statement(t) + '</details>' +
                 '<details class="mb-more"><summary>Your code</summary><pre class="mb-py mb-code">' + esc(code) + '</pre></details>' +
                 '<details class="mb-more"><summary>Model solution</summary><pre class="mb-py mb-code">' + esc(t.solution) + '</pre></details></div>';
-        }).join('') + (P.solutions ? '<div class="mb-solutions"><h3>Doing these tasks in PyTorch?</h3>' +
+        }).join('') + (P.solutions ? '<div class="mb-solutions"><h3>Trying the PyTorch extension?</h3>' +
             '<p>The solutions notebook has a worked PyTorch answer for every part. Try the tasks notebook first.</p>' +
             '<p class="mb-way-links"><a class="mk-btn" href="' + P.colabSolutions + '" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square" aria-hidden="true"></i> Open the solutions in Colab</a>' +
             '<a class="mk-btn" href="' + base + P.solutions + '" download><i class="fas fa-download" aria-hidden="true"></i> Download the solutions</a></p></div>' : '') + '</div>';

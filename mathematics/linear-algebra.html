@@ -227,7 +227,7 @@ ratings = np.array([
     [5, 4, 1, 1, 2],
     [1, 2, 5, 4, 5],
     [4, 5, 1, 2, 1],
-    [3, 3, 3, 3, 3],
+    [5, 5, 5, 5, 5],
 ])
 you = np.array([5, 5, 1, 2, 1])
 
@@ -243,7 +243,7 @@ ratings = np.array([
     [5, 4, 1, 1, 2],
     [1, 2, 5, 4, 5],
     [4, 5, 1, 2, 1],
-    [3, 3, 3, 3, 3],
+    [5, 5, 5, 5, 5],
 ])
 you = np.array([5, 5, 1, 2, 1])
 
@@ -255,6 +255,7 @@ best = names[int(np.argmax(sims))]
 print(best)</pre></details>
 <script type="text/x-python" class="pylab-check">
 assert best is not None, 'Set best to the name of the most similar person.'
+assert best != 'Devi', 'Devi gives every film 5, so the plain dot product with Devi is the largest. Divide by the lengths to compare directions only.'
 assert best == 'Chen', 'Compute the cosine similarity between you and each row, then take the largest. np.argmax gives its position. You answered %r.' % (best,)
 </script>
 </div>
@@ -283,7 +284,7 @@ assert best == 'Chen', 'Compute the cosine similarity between you and each row, 
     </div>
 <footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../mocka.html"><i class="fas fa-stopwatch" aria-hidden="true"></i> Round A mock</a><a href="../mockb.html"><i class="fas fa-laptop-code" aria-hidden="true"></i> Round B mock</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p><p class="feedback">Spotted a mistake or have feedback? Email <a href="mailto:huatbigbig@computing.sg?subject=SG%20NOAI%20Prep%20feedback">huatbigbig@computing.sg</a>.</p></footer>
 <script src="../static/pyhighlight.js?v=1" defer></script>
-<script src="../static/pylab.js?v=6" defer></script>
+<script src="../static/pylab.js?v=7" defer></script>
 <script src="../static/nav.js?v=1" defer></script>
 <script data-goatcounter="https://noaip27.goatcounter.com/count" async src="../static/count.js"></script>
 </body>

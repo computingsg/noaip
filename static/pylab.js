@@ -402,6 +402,47 @@ def _lab_run(code, check, params):
         running: 'Running…'
     };
 
+    // Tab moves to the next control, as on any page, so nobody using a keyboard gets stuck in the code.
+    // Indenting has its own button, Enter keeps the indentation, and Backspace removes four spaces at a time.
+    function indenting(area, before) {
+        var put = function (from, to, text) {
+            area.focus();
+            area.setSelectionRange(from, to);
+            // execCommand keeps the browser's undo working and fires an input event
+            if (!document.execCommand(text ? 'insertText' : 'delete', false, text)) {
+                area.setRangeText(text, from, to, 'end');
+                area.dispatchEvent(new Event('input'));
+            }
+        };
+        var lineStart = function (at) { return area.value.lastIndexOf('\n', at - 1) + 1; };
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pylab-indent';
+        btn.textContent = 'Indent';
+        btn.title = 'Add four spaces to the start of the line, or of every selected line';
+        btn.addEventListener('click', function () {
+            var s = area.selectionStart, end = area.selectionEnd, from = lineStart(s);
+            if (s === end) { put(from, from, '    '); area.setSelectionRange(s + 4, s + 4); return; }
+            var lines = area.value.slice(from, end).replace(/^/gm, '    ');
+            put(from, end, lines);
+            area.setSelectionRange(s + 4, from + lines.length);
+        });
+        before.parentNode.insertBefore(btn, before);
+        area.addEventListener('keydown', function (e) {
+            if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.isComposing) return;
+            var s = area.selectionStart, end = area.selectionEnd, line = area.value.slice(lineStart(s), s);
+            if (e.key === 'Enter') {
+                var pad = /^ */.exec(line)[0] + (/:\s*$/.test(line.replace(/#.*$/, '')) ? '    ' : '');
+                if (!pad) return;
+                e.preventDefault();
+                put(s, end, '\n' + pad);
+            } else if (e.key === 'Backspace' && s === end && line && line.length % 4 === 0 && !line.trim()) {
+                e.preventDefault();
+                put(s - 4, s, '');
+            }
+        });
+    }
+
     function setup(lab) {
         var area = lab.querySelector('textarea.pylab-code');
         var original = area.value;
@@ -443,16 +484,13 @@ def _lab_run(code, check, params):
         var edited = function () { fit(); outdated(); };
         area.addEventListener('input', edited);
         area.addEventListener('keydown', function (e) {
-            if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {
-                e.preventDefault();
-                var s = area.selectionStart;
-                area.setRangeText('    ', s, area.selectionEnd, 'end');
-                edited();    // setRangeText fires no input event
-            } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
                 e.preventDefault();
                 go(false);
             }
         });
+
+        indenting(area, lab.querySelector('.pylab-reset'));
 
         var params = function () {
             var p = {};
@@ -530,5 +568,5 @@ def _lab_run(code, check, params):
     function init() { document.querySelectorAll('.pylab').forEach(setup); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-    window.PyLab = { exec: exec, charts: renderCharts, repaint: function () { document.querySelectorAll('textarea.pylab-code').forEach(function (a) { a.dispatchEvent(new Event('input')); }); } };
+    window.PyLab = { exec: exec, indenting: indenting, charts: renderCharts, repaint: function () { document.querySelectorAll('textarea.pylab-code').forEach(function (a) { a.dispatchEvent(new Event('input')); }); } };
 })();

@@ -237,6 +237,11 @@ axes(xlabel='step', ylabel='w')
 print('w =', round(w, 4), '  loss =', round(loss, 6))</pre></details>
 <script type="text/x-python" class="pylab-check">
 assert abs(w - 3) < 0.01 and loss < 1e-4, 'w should settle at 3, but it finished at %s. The old gradient is never cleared. Set grad = 0.0 at the start of every step, which is what optimizer.zero_grad() does.' % round(w, 4)
+_want = [0.0]
+for _i in range(100):
+    _want.append(_want[-1] - 0.01 * 15 * (_want[-1] - 3))    # the mean of 2 * x * x is 15
+assert len(history) == 100 and all(abs(a - b) < 1e-9 for a, b in zip(history, _want[1:])), 'w ends near 3, but it did not get there by gradient descent. Keep the loop as it was given, and add only the line that clears the old gradient.'
+assert abs(w - history[-1]) < 1e-9 and abs(loss - 7.5 * (_want[-2] - 3) ** 2) < 1e-9, 'Let the loop work out w and loss. Do not set them yourself.'
 </script>
 </div>
 <div class="pylab lv4" id="lab-ex-3" data-packages="numpy">
@@ -305,7 +310,7 @@ assert batches([], 4) == [], 'An empty list should give no batches.'
     </div>
 <footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../mocka.html"><i class="fas fa-stopwatch" aria-hidden="true"></i> Round A mock</a><a href="../mockb.html"><i class="fas fa-laptop-code" aria-hidden="true"></i> Round B mock</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p><p class="feedback">Spotted a mistake or have feedback? Email <a href="mailto:huatbigbig@computing.sg?subject=SG%20NOAI%20Prep%20feedback">huatbigbig@computing.sg</a>.</p></footer>
 <script src="../static/pyhighlight.js?v=1" defer></script>
-<script src="../static/pylab.js?v=6" defer></script>
+<script src="../static/pylab.js?v=7" defer></script>
 <script src="../static/nav.js?v=1" defer></script>
 <script data-goatcounter="https://noaip27.goatcounter.com/count" async src="../static/count.js"></script>
 </body>

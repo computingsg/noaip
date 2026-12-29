@@ -3,7 +3,7 @@ const questions = [
         question: "What is Probability?",
         options: ["A number from -1 to 1 measuring how two events are related", "A number from 0 to 100 that counts how often an event occurred", "A number that can be any positive value for likely events", "A number from 0 to 1 measuring how likely an event is"],
         correct: 3,
-        explanation: "Probability quantifies uncertainty, measuring how likely an event is to happen between 0 (impossible) and 1 (certain)."
+        explanation: "Probability quantifies uncertainty. It runs from 0 to 1, and a larger number means a more likely event. When you roll a fair die, a 7 has probability 0 and a number below 7 has probability 1."
     },
     {
         question: "What is Conditional Probability?",

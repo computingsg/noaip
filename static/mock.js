@@ -84,13 +84,15 @@
 
     /* ---------- choosing the questions ---------- */
     // Share `total` between the parts in proportion to their sizes (largest remainder), never above a part's size.
-    function share(total, sizes) {
+    function share(total, sizes, steady) {
         var sum = sizes.reduce(function (a, b) { return a + b; }, 0);
         total = Math.min(total, sum);
         var exact = sizes.map(function (s) { return total * s / sum; });
         var out = exact.map(Math.floor);
         var left = total - out.reduce(function (a, b) { return a + b; }, 0);
-        var order = shuffle(exact.map(function (e, i) { return i; })).sort(function (x, y) {
+        var order = exact.map(function (e, i) { return i; });
+        // ties are broken at random, or always the same way if steady
+        order = (steady ? order : shuffle(order)).sort(function (x, y) {
             return (exact[y] - out[y]) - (exact[x] - out[x]);
         });
         for (var k = 0; left > 0 && k < order.length * 4; k++) {
@@ -109,17 +111,47 @@
         }
         return out;
     }
-    // Fresh questions were written for the mock and are not in any topic quiz. Their IDs start with "m-".
-    function usable(q, fresh) { return !fresh || q.id.indexOf('m-') === 0; }
+    // Mock-only questions are not in any topic quiz. Their IDs start with "m-".
+    function usable(q, only) { return !only || q.id.indexOf('m-') === 0; }
+    // How many questions of each level (1 to 4) a paper gets: in proportion to the questions available.
+    function mix(n, areas, only) {
+        return share(n, [1, 2, 3, 4].map(function (l) {
+            return BANK.filter(function (q) { return q.l === l && areas.indexOf(topicOf[q.t].a) >= 0 && usable(q, only); }).length;
+        }), true);
+    }
+    // Swap levels inside topics until the whole paper has the planned mix. Topic totals never change.
+    function balance(table, sizes, target) {
+        var total = function (j) { return table.reduce(function (a, row) { return a + row[j]; }, 0); };
+        for (var guard = 0; guard < 400; guard++) {
+            var over = [], under = [];
+            target.forEach(function (want, j) {
+                var d = total(j) - want;
+                if (d > 0) over.push(j);
+                if (d < 0) under.push(j);
+            });
+            if (!over.length) return;
+            var from = over[0], to = under[0];
+            var rows = shuffle(table.map(function (r, i) { return i; })).filter(function (i) { return table[i][from] > 0 && table[i][to] < sizes[i][to]; });
+            if (!rows.length) return;
+            // take from the topic that has the fewest of the level we need, so the levels stay spread out
+            rows.sort(function (a, b) { return (table[a][to] - table[a][from]) - (table[b][to] - table[b][from]); });
+            table[rows[0]][from]--;
+            table[rows[0]][to]++;
+        }
+    }
     function pick(n, areas, fresh) {
         var topics = TOPICS.filter(function (t) { return areas.indexOf(t.a) >= 0; });
         var pools = topics.map(function (t) { return BANK.filter(function (q) { return q.t === t.t && usable(q, fresh); }); });
         var perTopic = evenly(n, pools.map(function (p) { return p.length; }));
         var chosen = [];
-        pools.forEach(function (pool, i) {
-            var levels = [1, 2, 3, 4].map(function (l) { return shuffle(pool.filter(function (q) { return q.l === l; })); });
-            var perLevel = share(perTopic[i], levels.map(function (l) { return l.length; }));
-            levels.forEach(function (list, j) { chosen = chosen.concat(list.slice(0, perLevel[j])); });
+        var lists = pools.map(function (pool) {
+            return [1, 2, 3, 4].map(function (l) { return shuffle(pool.filter(function (q) { return q.l === l; })); });
+        });
+        var sizes = lists.map(function (levels) { return levels.map(function (l) { return l.length; }); });
+        var table = sizes.map(function (s, i) { return share(perTopic[i], s); });
+        balance(table, sizes, mix(n, areas, fresh));
+        lists.forEach(function (levels, i) {
+            levels.forEach(function (list, j) { chosen = chosen.concat(list.slice(0, table[i][j])); });
         });
         return shuffle(chosen).map(function (q) { return { id: q.id, order: shuffle([0, 1, 2, 3].slice(0, q.o.length)) }; });
     }
@@ -156,7 +188,7 @@
                     '<small data-count="' + a.a + '"></small></span></label>';
             }).join('') + '</div>' +
             '<p class="mk-note">Questions are split evenly between the topics in the areas you choose. NOAI has not published how many questions each topic gets, so the real paper may have a different mix.</p>' +
-            '<label class="mk-timed"><input type="checkbox" id="mk-fresh"><span>Use only fresh questions. These ' + available(AREAS.map(function (a) { return a.a; }), true) + ' are not in the topic quizzes, so your score shows what you can do with questions you have not practised. There are enough for one full paper without repeats.</span></label>' +
+            '<label class="mk-timed"><input type="checkbox" id="mk-fresh"><span>Mock-only questions. These ' + available(AREAS.map(function (a) { return a.a; }), true) + ' are not in the topic quizzes. Mocks without this box ticked can use them too, so some may come up again if you take more than one mock.</span></label>' +
             '<label class="mk-timed"><input type="checkbox" id="mk-timed" checked><span>Run the clock. Untick to practise without a time limit.</span></label></div>';
         html += '<div class="mk-go"><p id="mk-summary" role="status"></p><button type="button" class="mk-btn primary big" data-act="start"><i class="fas fa-play" aria-hidden="true"></i> Start the mock</button></div>';
         html += '<ul class="mk-rules"><li><i class="fas fa-eye-slash" aria-hidden="true"></i>No answers or explanations until you submit.</li>' +
@@ -178,16 +210,17 @@
             var fresh = root.querySelector('#mk-fresh').checked;
             var areas = chosenAreas(), have = available(areas, fresh), msg = '';
             root.querySelectorAll('[data-count]').forEach(function (el) {
-                el.textContent = available([el.getAttribute('data-count')], fresh) + (fresh ? ' fresh' : '') + ' questions';
+                el.textContent = available([el.getAttribute('data-count')], fresh) + (fresh ? ' mock-only' : '') + ' questions';
             });
             var go = root.querySelector('[data-act="start"]');
             go.disabled = !areas.length;
             if (!areas.length) msg = 'Choose at least one area.';
             else {
                 var real = Math.min(n, have);
-                msg = '<strong>' + real + (fresh ? ' fresh' : '') + ' questions</strong> from ' + (areas.length === AREAS.length ? 'all 16 topics' : areas.length + (areas.length === 1 ? ' area' : ' areas')) +
+                msg = '<strong>' + real + (fresh ? ' mock-only' : '') + ' questions</strong> from ' + (areas.length === AREAS.length ? 'all 16 topics' : areas.length + (areas.length === 1 ? ' area' : ' areas')) +
                     (root.querySelector('#mk-timed').checked ? ' in <strong>' + minutesText(real * SECONDS_EACH) + '</strong>.' : ', untimed.') +
-                    (real < n ? ' Only ' + have + (fresh ? ' fresh' : '') + ' questions are available for ' + (areas.length === 1 ? 'this area' : 'these areas') + '.' : '');
+                    (real < n ? ' Only ' + have + (fresh ? ' mock-only' : '') + ' questions are available for ' + (areas.length === 1 ? 'this area' : 'these areas') + '.' : '') +
+                    ' The mix is ' + mix(real, areas, fresh).map(function (c, j) { return c ? c + ' ' + ['Learn', 'Apply', 'Solve', 'Transfer'][j] : ''; }).filter(Boolean).join(', ') + '.';
             }
             root.querySelector('#mk-summary').innerHTML = msg;
         };

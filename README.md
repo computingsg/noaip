@@ -16,7 +16,7 @@ SG NOAI Prep is an independent community project by ComputingSG. It is not affil
 | [Round B mock](https://computing.sg/noaip/mockb.html) | Two papers, each with 20 questions and 3 Python tasks, to sit in full or one section at a time |
 | [Visual glossary](https://computing.sg/noaip/glossary.html) | Over 200 key terms as picture cards |
 
-The Paper 1 programming tasks of the Round B mock also come as PyTorch notebooks:
+A PyTorch extension uses the same three scenarios as Paper 1 of the Round B mock. The work is different, so its score is separate:
 
 - [`round_b_pytorch.ipynb`](notebooks/round_b_pytorch.ipynb): the tasks, with a check after each part.
 - [`round_b_pytorch_solutions.ipynb`](notebooks/round_b_pytorch_solutions.ipynb): the model solutions. Try the tasks first.

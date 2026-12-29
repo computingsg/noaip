@@ -236,8 +236,10 @@ for x in [[0, 0], [0, 1], [1, 0], [1, 1]]:
     print(x, '-&gt;', network(np.array(x, dtype=float)))</pre></details>
 <script type="text/x-python" class="pylab-check">
 import numpy as _np
-_got = [float(network(_np.array(x, dtype=float))) for x in [[0, 0], [0, 1], [1, 0], [1, 1]]]
-assert all(abs(g - w) < 1e-6 for g, w in zip(_got, [0, 1, 1, 0])), 'The outputs should be 0, 1, 1, 0, but they are %s. Try W1 = all ones, b1 = [0, -1] and W2 = [1, -2].' % [round(g, 3) for g in _got]
+_W1, _b1, _W2 = _np.asarray(W1, dtype=float), _np.asarray(b1, dtype=float), _np.asarray(W2, dtype=float)
+assert _W1.shape == (2, 2) and _b1.shape == (2,) and _W2.shape == (2,) and _np.ndim(b2) == 0, 'Keep the shapes: W1 is 2 by 2, b1 and W2 have two numbers each, and b2 is one number.'
+_got = [float(_W2 @ _np.maximum(0, _W1 @ _np.array(x, dtype=float) + _b1) + b2) for x in [[0, 0], [0, 1], [1, 0], [1, 1]]]
+assert all(abs(g - w) < 1e-6 for g, w in zip(_got, [0, 1, 1, 0])), 'With your weights and biases, the outputs should be 0, 1, 1, 0, but they are %s. Try W1 = all ones, b1 = [0, -1] and W2 = [1, -2].' % [round(g, 3) for g in _got]
 </script>
 </div>
 <p class="pylab-hint">Drawing helpers on this page: <code>plot(x, y, label)</code>, <code>scatter(x, y, label)</code>, <code>bars(labels, values, title)</code>, <code>show_grid(rows, title)</code> and <code>axes(xlabel, ylabel, title)</code>. They are provided by this site and are not part of Python.</p>
@@ -265,7 +267,7 @@ assert all(abs(g - w) < 1e-6 for g, w in zip(_got, [0, 1, 1, 0])), 'The outputs 
     </div>
 <footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../mocka.html"><i class="fas fa-stopwatch" aria-hidden="true"></i> Round A mock</a><a href="../mockb.html"><i class="fas fa-laptop-code" aria-hidden="true"></i> Round B mock</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p><p class="feedback">Spotted a mistake or have feedback? Email <a href="mailto:huatbigbig@computing.sg?subject=SG%20NOAI%20Prep%20feedback">huatbigbig@computing.sg</a>.</p></footer>
 <script src="../static/pyhighlight.js?v=1" defer></script>
-<script src="../static/pylab.js?v=6" defer></script>
+<script src="../static/pylab.js?v=7" defer></script>
 <script src="../static/nav.js?v=1" defer></script>
 <script data-goatcounter="https://noaip27.goatcounter.com/count" async src="../static/count.js"></script>
 </body>

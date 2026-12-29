@@ -152,14 +152,14 @@ print(&#x27;Furthest each walker got from the start:&#x27;, np.abs(paths).max(ax
 </div>
 <div class="pylab lv2" id="lab-ex-1" data-packages="numpy">
 <h3><span class="lv-tag">Level 2 &middot; Apply</span>Standardise each column</h3>
-<div class="pylab-task"><p>Models train better when every feature has mean 0 and standard deviation 1. Do it for all three columns in one line, with no loop.</p></div>
+<div class="pylab-task"><p>Many models, such as k-nearest neighbours and neural networks, often work better when features are on a similar scale. One way is to give every feature mean 0 and standard deviation 1. Do it for all three columns in one line, with no loop.</p></div>
 <textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code: Standardise each column" rows="13">import numpy as np
 
 # Rows are students; columns are height (cm), mass (kg) and age (years).
-X = np.array([[150.0, 40.0, 13.0],
-              [160.0, 50.0, 14.0],
-              [170.0, 60.0, 15.0],
-              [180.0, 70.0, 16.0]])
+X = np.array([[150.0, 62.0, 13.0],
+              [160.0, 48.0, 16.0],
+              [170.0, 75.0, 14.0],
+              [180.0, 59.0, 14.0]])
 
 # Subtract each column&#x27;s mean, then divide by each column&#x27;s standard deviation.
 X_std = X
@@ -169,17 +169,17 @@ print(np.round(X_std, 2))</textarea>
 <div class="pylab-out" hidden></div>
 <details><summary>Show a solution</summary><pre class="pylab-solution">import numpy as np
 
-X = np.array([[150.0, 40.0, 13.0],
-              [160.0, 50.0, 14.0],
-              [170.0, 60.0, 15.0],
-              [180.0, 70.0, 16.0]])
+X = np.array([[150.0, 62.0, 13.0],
+              [160.0, 48.0, 16.0],
+              [170.0, 75.0, 14.0],
+              [180.0, 59.0, 14.0]])
 
 X_std = (X - X.mean(axis=0)) / X.std(axis=0)    <span class="c"># broadcasting applies it to every row</span>
 
 print(np.round(X_std, 2))</pre></details>
 <script type="text/x-python" class="pylab-check">
 import numpy as _np
-_X = _np.array([[150.0, 40.0, 13.0], [160.0, 50.0, 14.0], [170.0, 60.0, 15.0], [180.0, 70.0, 16.0]])
+_X = _np.array([[150.0, 62.0, 13.0], [160.0, 48.0, 16.0], [170.0, 75.0, 14.0], [180.0, 59.0, 14.0]])
 _want = (_X - _X.mean(axis=0)) / _X.std(axis=0)
 _got = _np.asarray(X_std, dtype=float)
 assert _got.shape == (4, 3), 'X_std should keep the shape (4, 3).'
@@ -197,7 +197,7 @@ scores = np.array([[62, 71, 55],
                    [48, 39, 51],
                    [90, 85, 93],
                    [50, 49, 77],
-                   [35, 60, 44]])
+                   [99, 20, 95]])
 
 best_student = None    # the row number of the student with the highest average
 passes = None          # for each test, how many students scored 50 or more
@@ -211,7 +211,7 @@ scores = np.array([[62, 71, 55],
                    [48, 39, 51],
                    [90, 85, 93],
                    [50, 49, 77],
-                   [35, 60, 44]])
+                   [99, 20, 95]])
 
 best_student = scores.mean(axis=1).argmax()    <span class="c"># axis=1: one mean per row (student)</span>
 passes = (scores &gt;= 50).sum(axis=0)            <span class="c"># axis=0: one count per column (test)</span>
@@ -220,9 +220,9 @@ print(best_student, passes)</pre></details>
 <script type="text/x-python" class="pylab-check">
 import numpy as _np
 assert best_student is not None and passes is not None, 'Replace each None with a calculation.'
-assert int(best_student) == 2, 'Take the mean along each row with scores.mean(axis=1), then use argmax(). You have %r.' % (best_student,)
+assert best_student == 2, 'The highest mark in one test does not mean the highest average. Take the mean along each row with scores.mean(axis=1), then use argmax(). You have %r.' % (best_student,)
 assert _np.asarray(passes).shape == (3,), 'passes should have one number for each of the 3 tests. Sum along axis 0.'
-assert list(_np.asarray(passes)) == [3, 3, 4], 'passes should be [3, 3, 4]. The mask scores >= 50 is True or False; summing it counts the True values. You have %s.' % list(_np.asarray(passes))
+assert list(_np.asarray(passes)) == [4, 2, 5], 'passes should be [4, 2, 5]. The mask scores >= 50 is True or False; summing it counts the True values. You have %s.' % list(_np.asarray(passes))
 </script>
 </div>
 <div class="pylab lv4" id="lab-ex-3" data-packages="numpy">
@@ -303,7 +303,7 @@ one_hot = (np.arange(3) == labels[:, None]).astype(int)</pre><p><strong>Shapes:<
     </div>
 <footer class="site-footer"><nav class="foot-nav" aria-label="Footer"><a href="../index.html"><i class="fas fa-house" aria-hidden="true"></i> Home</a><a href="../index.html#topics"><i class="fas fa-book-open" aria-hidden="true"></i> All topics</a><a href="../mocka.html"><i class="fas fa-stopwatch" aria-hidden="true"></i> Round A mock</a><a href="../mockb.html"><i class="fas fa-laptop-code" aria-hidden="true"></i> Round B mock</a><a href="../glossary.html"><i class="fas fa-images" aria-hidden="true"></i> Visual glossary</a></nav><p>SG NOAI Prep is an independent community project by ComputingSG, not affiliated with or endorsed by the NOAI organisers.</p><p class="feedback">Spotted a mistake or have feedback? Email <a href="mailto:huatbigbig@computing.sg?subject=SG%20NOAI%20Prep%20feedback">huatbigbig@computing.sg</a>.</p></footer>
 <script src="../static/pyhighlight.js?v=1" defer></script>
-<script src="../static/pylab.js?v=6" defer></script>
+<script src="../static/pylab.js?v=7" defer></script>
 <script src="../static/nav.js?v=1" defer></script>
 <script data-goatcounter="https://noaip27.goatcounter.com/count" async src="../static/count.js"></script>
 </body>
