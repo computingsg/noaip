@@ -9,10 +9,51 @@
     var COLOURS = ['#0f766e', '#ea580c', '#4f46e5', '#be123c', '#0369a1', '#65a30d'];
 
     var PRELUDE = String.raw`
-import sys, io, json, math, traceback
+import ast, sys, io, json, math, traceback
 
 _charts = []
 _axes = {}
+
+# Limits that apply while the code runs, so that a loop which prints or draws without end cannot fill the memory.
+_OUT_KEEP = 50000      # characters of printed text kept for the checks
+_OUT_SHOW = 8000       # characters of it shown on the page
+_CHARTS_MAX = 40       # lines, sets of points, bar charts and grids in one run
+_POINTS_MAX = 5000     # points in one line or set of points
+_BARS_MAX = 100
+_GRID_MAX = 128        # rows or columns of one grid
+_CELLS_MAX = 40000     # squares in all the grids of one run
+_notes = []
+
+class _Out(io.TextIOBase):
+    """Keeps the first part of what is printed and only counts the rest."""
+    def __init__(self):
+        self.parts = []
+        self.size = 0
+
+    def writable(self):
+        return True
+
+    def write(self, s):
+        if not isinstance(s, str):
+            raise TypeError('write() needs a string, not ' + type(s).__name__)
+        room = _OUT_KEEP - self.size
+        if room > 0:
+            self.parts.append(s[:room])
+        self.size += len(s)
+        return len(s)
+
+    def text(self):
+        return ''.join(self.parts)
+
+def _note(text):
+    if text not in _notes:
+        _notes.append(text)
+
+def _full():
+    if len(_charts) < _CHARTS_MAX:
+        return False
+    _note('Only the first %d lines, bar charts and grids are shown.' % _CHARTS_MAX)
+    return True
 
 def _num(v):
     try:
@@ -26,6 +67,8 @@ def _seq(a):
 
 def plot(x, y=None, label=None, kind='line'):
     """Draw a line through the points. plot(y) uses 0, 1, 2, ... for x."""
+    if _full():
+        return
     if y is None:
         y = x
         x = range(len(y))
@@ -33,6 +76,11 @@ def plot(x, y=None, label=None, kind='line'):
     y = _seq(y)
     if len(x) != len(y):
         raise ValueError('plot needs the same number of x and y values, but got %d and %d' % (len(x), len(y)))
+    if len(x) > _POINTS_MAX:
+        gap = math.ceil(len(x) / _POINTS_MAX)
+        _note('A chart with %d points is drawn with one point in every %d, so that the page stays quick.' % (len(x), gap))
+        x = x[::gap]
+        y = y[::gap]
     _charts.append({'type': 'xy', 'kind': kind, 'label': label, 'x': x, 'y': y})
 
 def scatter(x, y, label=None):
@@ -45,12 +93,30 @@ def axes(xlabel='', ylabel='', title='', equal=False):
 
 def bars(labels, values, title=''):
     """Draw a bar chart."""
-    _charts.append({'type': 'bars', 'title': str(title), 'labels': [str(l) for l in labels], 'values': _seq(values)})
+    if _full():
+        return
+    labels = [str(l) for l in labels]
+    values = _seq(values)
+    if len(labels) > _BARS_MAX:
+        _note('Only the first %d of %d bars are shown.' % (_BARS_MAX, len(labels)))
+    _charts.append({'type': 'bars', 'title': str(title), 'labels': labels[:_BARS_MAX], 'values': values[:_BARS_MAX]})
 
 def show_grid(rows, title='', low=None, high=None):
     """Show a 2-D list or array as a grid of grey squares, like a tiny image.
     low and high fix the values shown as black and white."""
-    _charts.append({'type': 'grid', 'title': str(title), 'rows': [_seq(r) for r in rows], 'low': _num(low), 'high': _num(high)})
+    if _full():
+        return
+    rows = [_seq(r) for r in rows]
+    wide = max([len(r) for r in rows], default=0)
+    if len(rows) > _GRID_MAX or wide > _GRID_MAX:
+        raise ValueError('show_grid can draw up to %d rows and %d columns, but got %d and %d' % (_GRID_MAX, _GRID_MAX, len(rows), wide))
+    if sum(len(r) for c in _charts if c['type'] == 'grid' for r in c['rows']) + len(rows) * wide > _CELLS_MAX:
+        _note('Only the first grids are shown, because there are too many squares to draw.')
+        return
+    _charts.append({'type': 'grid', 'title': str(title), 'rows': rows, 'low': _num(low), 'high': _num(high)})
+
+def _short(s):
+    return s if len(s) <= 1000 else s[:1000] + '...'
 
 def _describe(e):
     line = None
@@ -62,42 +128,85 @@ def _describe(e):
         for fr in traceback.extract_tb(e.__traceback__):
             if fr.filename == '<your code>':
                 line = fr.lineno
-        msg = type(e).__name__ + (': ' + str(e) if str(e) else '')
+        msg = type(e).__name__ + (': ' + _short(str(e)) if str(e) else '')
     return ('Line %d: ' % line if line else '') + msg
 
-def _lab_run(code, check, params):
+def _is_definition(node, own):
+    """True for an import, a function, a class, or a value worked out without calling the learner's own functions."""
+    if isinstance(node, (ast.Import, ast.ImportFrom, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+        return True
+    return isinstance(node, (ast.Assign, ast.AnnAssign)) and not any(
+        isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in own for n in ast.walk(node))
+
+def _run_code(code, ns, mode, out):
+    """mode '' runs the code as Python does and stops at the first error.
+    mode 'mark' is for marking a mock. A statement that fails, such as an example line under the functions, is
+    skipped and reported in out['warning'], and the rest still runs.
+    mode 'define' is for code that does not finish. It runs only the imports, functions, classes and plain values."""
+    try:
+        tree = ast.parse(code, '<your code>')
+    except Exception as e:
+        out['error'] = _describe(e)
+        out['syntax'] = isinstance(e, SyntaxError)
+        return
+    if not mode:
+        try:
+            exec(compile(code, '<your code>', 'exec'), ns)
+        except (Exception, SystemExit) as e:
+            out['error'] = _describe(e)
+        return
+    own = {n.name for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))}
+    for node in tree.body:
+        if mode == 'define' and not _is_definition(node, own):
+            continue
+        try:
+            exec(compile(ast.Module([node], []), '<your code>', 'exec'), ns)
+        except (Exception, SystemExit) as e:
+            if out['warning'] is None:
+                out['warning'] = _describe(e)
+
+_stage = None    # the page's worker puts a function here that says how far the run has got
+
+def _lab_run(code, check, params, mode=''):
     _charts.clear()
     _axes.clear()
+    _notes.clear()
     ns = {'__name__': '__main__', 'plot': plot, 'scatter': scatter, 'axes': axes, 'bars': bars, 'show_grid': show_grid}
     ns.update(json.loads(params))
     given = ns.pop('_setup', None)    # code that prepares data for a task, run before the learner's code
-    out = {'error': None, 'check': None, 'hint': None}
-    buf = io.StringIO()
+    out = {'error': None, 'syntax': False, 'warning': None, 'check': None, 'hint': None}
+    buf = _Out()
     old = sys.stdout
     sys.stdout = buf
     try:
         try:
             if given:
                 exec(compile(given, '<given>', 'exec'), ns)
-            exec(compile(code, '<your code>', 'exec'), ns)
         except Exception as e:
             out['error'] = _describe(e)
-        text = buf.getvalue()
+        if out['error'] is None:
+            _run_code(code, ns, mode, out)
+        text = buf.text()
+        size = buf.size
         if check and out['error'] is None:
+            if _stage:
+                _stage('checking')
             ns['_stdout'] = text
             try:
                 exec(compile(check, '<check>', 'exec'), ns)
                 out['check'] = True
             except AssertionError as e:
                 out['check'] = False
-                out['hint'] = str(e) or 'Not quite. Read the task again and compare it with your output.'
-            except Exception as e:
+                out['hint'] = _short(str(e)) or 'Not quite. Read the task again and compare it with your output.'
+            except (Exception, SystemExit) as e:
                 out['check'] = False
                 out['hint'] = 'When your code was tested, it raised an error. ' + _describe(e)
     finally:
         sys.stdout = old
-    if len(text) > 8000:
-        text = text[:8000] + '\n... (output cut short)'
+    if size > _OUT_SHOW:
+        text = text[:_OUT_SHOW] + '\n... (output cut short: your code printed %d characters)' % size
+    for n in _notes:
+        text += ('' if not text or text.endswith('\n') else '\n') + '(' + n + ')'
     out['stdout'] = text
     out['charts'] = list(_charts)
     out['axes'] = dict(_axes)
@@ -106,15 +215,17 @@ def _lab_run(code, check, params):
 
     /* ---------- the worker (this function's source is run inside a Worker) ---------- */
     function workerMain() {
-        var pyodide = null, ready = null, runner = null;
+        var pyodide = null, ready = null, runner = null, job = null;
         self.onmessage = async function (e) {
-            var m = e.data;
+            var m = e.data, running = false;
+            job = m.id;
             try {
                 if (!ready) {
                     ready = (async function () {
                         importScripts(m.base + 'pyodide.js');
                         pyodide = await loadPyodide({ indexURL: m.base });
                         pyodide.runPython(m.prelude);
+                        pyodide.globals.set('_stage', function (s) { self.postMessage({ id: job, stage: s }); });
                         runner = pyodide.globals.get('_lab_run');
                     })();
                 }
@@ -126,11 +237,16 @@ def _lab_run(code, check, params):
                     m.packages.forEach(function (name) { pyodide.runPython('import ' + name); });
                 }
                 self.postMessage({ id: m.id, stage: 'running' });
-                var res = runner(m.code, m.check || '', JSON.stringify(m.params || {}));
+                running = true;
+                var res = runner(m.code, m.check || '', JSON.stringify(m.params || {}), m.mode || '');
                 self.postMessage({ id: m.id, done: true, result: res });
             } catch (err) {
-                self.postMessage({ id: m.id, done: true, fatal: !runner, result: JSON.stringify({
-                    error: String((err && err.message) || err), stdout: '', charts: [], axes: {}, check: null, hint: null
+                // Python reports the learner's own errors itself, so anything caught here means this copy of Python cannot go on.
+                // Before the code has started, it is a download that failed.
+                self.postMessage({ id: m.id, done: true, fatal: true, result: JSON.stringify({
+                    error: running ? 'Python stopped working while it ran your code, perhaps because the code needed too much memory. Python starts again on the next run.'
+                        : 'Python could not start. Check your internet connection and try again.',
+                    stdout: '', charts: [], axes: {}, check: null, hint: null
                 }) });
             }
         };
@@ -176,11 +292,11 @@ def _lab_run(code, check, params):
                     res.seconds = t0 ? (performance.now() - t0) / 1000 : 0;
                     resolve(res);
                 };
-                var arm = function (ms, message) {
+                var arm = function (ms, message, during) {
                     clearTimeout(timer);
                     timer = setTimeout(function () {
                         killWorker();
-                        finish({ error: message, stdout: '', charts: [], axes: {}, check: null, stopped: true });
+                        finish({ error: message, stdout: '', charts: [], axes: {}, check: null, stopped: true, during: during });
                     }, ms);
                 };
                 current = {
@@ -190,7 +306,9 @@ def _lab_run(code, check, params):
                         if (job.onStage) job.onStage(s);
                         if (s === 'running') {
                             t0 = performance.now();
-                            arm(RUN_LIMIT_MS, 'Stopped: your code ran for more than ' + (RUN_LIMIT_MS / 1000) + ' seconds. Look for a loop that never ends.');
+                            arm(RUN_LIMIT_MS, 'Stopped: your code ran for more than ' + (RUN_LIMIT_MS / 1000) + ' seconds. Look for a loop that never ends.', 'code');
+                        } else if (s === 'checking') {
+                            arm(RUN_LIMIT_MS, 'Stopped: your code was still running ' + (RUN_LIMIT_MS / 1000) + ' seconds after the check began. Look for a loop that never ends when your code is given other values.', 'check');
                         }
                     }
                 };
@@ -199,7 +317,7 @@ def _lab_run(code, check, params):
                 try {
                     getWorker().postMessage({
                         id: id, base: PYODIDE_BASE, prelude: PRELUDE,
-                        code: job.code, check: job.check || '', params: job.params || {}, packages: job.packages || []
+                        code: job.code, check: job.check || '', params: job.params || {}, packages: job.packages || [], mode: job.mode || ''
                     });
                 } catch (err) {
                     killWorker();
@@ -399,7 +517,8 @@ def _lab_run(code, check, params):
         starting: 'Starting Python. The first run can take up to 20 seconds…',
         queued: 'Waiting…',
         packages: 'Loading the libraries this lab needs…',
-        running: 'Running…'
+        running: 'Running…',
+        checking: 'Checking…'
     };
 
     // Tab moves to the next control, as on any page, so nobody using a keyboard gets stuck in the code.

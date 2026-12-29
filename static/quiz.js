@@ -32,7 +32,7 @@
   /* ---------- saved state ---------- */
   var KEY = 'noaip:quiz:' + location.pathname.split('/').pop().replace(/-mcq\.html$/, '');
   var state = { v: 1, seed: newSeed(), answers: {}, retries: {} };
-  var canSave = true;
+  var canSave = true, warning = '';
   function newSeed() { return Math.floor(Math.random() * 2147483646) + 1; }
   function load() {
     try {
@@ -42,11 +42,36 @@
         state.answers = raw.answers || {};
         state.retries = raw.retries || {};
       }
+      // some browsers let a page read saved data but not write it
+      localStorage.setItem('noaip:test', '1');
+      localStorage.removeItem('noaip:test');
     } catch (e) { canSave = false; }
   }
+  // Every change tries again, so the notice always says what happened to the latest answer.
   function save() {
-    if (!canSave) return;
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { canSave = false; }
+    var could = canSave;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); canSave = true; } catch (e) { canSave = false; }
+    if (could === canSave) return;
+    showSaved();
+    warning = canSave ? 'Your answers are being saved again.' : 'Your answers are no longer being saved. Keep this page open until you finish.';
+  }
+  function showSaved() {
+    var el = document.getElementById('quiz-saved');
+    if (!el) return;
+    el.classList.toggle('off', !canSave);
+    el.innerHTML = canSave
+      ? '<i class="fas fa-floppy-disk" aria-hidden="true"></i> Your answers are saved on this device. Reset all clears them and shuffles the questions and options.'
+      : '<i class="fas fa-triangle-exclamation" aria-hidden="true"></i> <strong>Your answers are not being saved.</strong> Your browser is blocking it or its storage is full. Keep this page open until you finish.';
+  }
+
+  /* A saved answer is the option's own text, shortened to a code. If the options of a question are moved, the
+     answer still points at the same words. If those words are changed, the question becomes unanswered. */
+  function optionId(q, i) { return 'o' + hash(q.options[i]).toString(36); }
+  function savedOption(i) {
+    var q = questions[i], was = state.answers[ids[i]];
+    if (typeof was === 'number') return was >= 0 && was < q.options.length ? was : -1;    // saved before December 2026
+    for (var k = 0; k < q.options.length; k++) if (optionId(q, k) === was) return k;
+    return -1;
   }
 
   /* ---------- repeatable shuffling ---------- */
@@ -138,10 +163,9 @@
         '</div>' +
       '</div>' +
       '<div class="quiz-meter" aria-hidden="true"><span id="quiz-bar"></span></div>' +
-      '<p class="quiz-saved">' + (canSave
-        ? '<i class="fas fa-floppy-disk" aria-hidden="true"></i> Your answers are saved on this device. Reset all clears them and shuffles the questions and options.'
-        : '<i class="fas fa-circle-info" aria-hidden="true"></i> Your browser is blocking saved progress, so answers will be lost if you leave this page.') + '</p>';
+      '<p class="quiz-saved" id="quiz-saved"></p>';
     container.appendChild(tools);
+    showSaved();
     document.getElementById('next-open').addEventListener('click', function () { goToUnanswered(-1); });
     document.getElementById('retry-wrong').addEventListener('click', retryIncorrect);
     document.getElementById('reset-all').addEventListener('click', resetAll);
@@ -192,8 +216,11 @@
 
     // put back the answers saved earlier
     questions.forEach(function (q, i) {
-      var chosen = state.answers[ids[i]];
-      if (typeof chosen === 'number' && chosen >= 0 && chosen < q.options.length) answer(i, chosen, true);
+      if (!(ids[i] in state.answers)) return;
+      var chosen = savedOption(i);
+      if (chosen < 0) { delete state.answers[ids[i]]; return; }
+      state.answers[ids[i]] = optionId(q, chosen);
+      answer(i, chosen, true);
     });
     updateScores();
     if (window.PyHighlight) window.PyHighlight.all(container);
@@ -207,7 +234,8 @@
   document.body.appendChild(live);
   function announce(html) {
     var tmp = document.createElement('div');
-    tmp.innerHTML = html;
+    tmp.innerHTML = html + (warning ? ' ' + warning : '');
+    warning = '';
     live.textContent = '';
     setTimeout(function () { live.textContent = tmp.textContent; }, 60);
   }
@@ -252,9 +280,9 @@
 
   function checkAnswer(qIndex, optIndex, element) {
     if (element.classList.contains('selected')) return;
+    state.answers[ids[qIndex]] = optionId(questions[qIndex], optIndex);
+    save();    // first, so that a failure is announced with the result
     answer(qIndex, optIndex, false);
-    state.answers[ids[qIndex]] = optIndex;
-    save();
     updateScores();
   }
 

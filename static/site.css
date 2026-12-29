@@ -533,6 +533,7 @@ html { scroll-padding-top: 78px; }
 .quiz-meter span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px; transition: width .25s; }
 .quiz-saved { margin: 0; font-size: 0.84rem; color: var(--muted); }
 .quiz-saved i { margin-right: 4px; }
+.quiz-saved.off { color: #6d1a10; background: #fdecea; border: 1.5px solid #c0392b; border-radius: 10px; padding: 8px 12px; }
 @media (max-width: 600px) {
   .quiz-actions { width: 100%; }
   .quiz-tool { flex: 1 1 0; justify-content: center; padding: 8px 10px; }

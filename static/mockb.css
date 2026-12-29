@@ -52,6 +52,8 @@ a.mk-btn { text-decoration: none; }
 .mb-part-name { font-weight: 600; color: var(--ink); }
 .mb-part-name small { display: block; font-weight: 400; color: var(--muted); font-size: 0.82rem; }
 .mb-part-msg { color: var(--text); font-size: 0.93rem; line-height: 1.5; overflow-wrap: anywhere; }
+.mb-skipped { margin: 10px 0 0; padding: 10px 14px; border-left: 5px solid #c77700; border-radius: 8px; background: #fff8ec; color: #5c3a00; font-size: 0.93rem; line-height: 1.5; }
+.mb-skipped code { display: block; margin-top: 6px; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.86rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .mb-parts li.ok .mb-part-msg { color: #0f6b4b; }
 .mb-more { border-top: 1px solid var(--line); padding: 8px 0 0; margin-top: 8px; }
 .mb-more summary { cursor: pointer; font-weight: 600; color: var(--ink); min-height: 30px; }
@@ -125,8 +127,9 @@ a.mk-btn { text-decoration: none; }
 .mb-submit p { margin: 0 0 14px; line-height: 1.5; }
 .mb-runs { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
 .mb-runs li { border: 1px solid var(--line); border-left: 5px solid #9aa7c2; border-radius: 10px; padding: 10px 14px; font-size: 0.94rem; line-height: 1.5; }
-.mb-runs li > strong { display: block; }
+.mb-runs li > strong, .mb-runs li > span { display: block; }
 .mb-runs li.ok { border-left-color: #0e9e90; }
+.mb-runs li.warn { border-left-color: #c77700; background: #fff8ec; }
 .mb-runs li.bad { border-left-color: #c0392b; background: #fdf3f1; }
 .mb-runs code { display: block; margin: 6px 0; padding: 6px 10px; background: #fff; border: 1px solid var(--line); border-radius: 6px; font-size: 0.86rem; white-space: pre-wrap; overflow-wrap: anywhere; color: #8f2416; }
 .mb-runs .mk-btn { margin-top: 10px; }

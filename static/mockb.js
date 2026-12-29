@@ -57,7 +57,8 @@
         starting: 'Starting Python. The first run can take up to 20 seconds…',
         queued: 'Waiting…',
         packages: 'Loading NumPy…',
-        running: 'Running…'
+        running: 'Running…',
+        checking: 'Checking…'
     };
 
     /* ---------- small helpers ---------- */
@@ -391,7 +392,7 @@
                     '<textarea class="pylab-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your Python code for Task ' + t.n + '"></textarea></div>' +
                     '<div class="pylab-bar"><button type="button" class="primary" data-act="run"><i class="fas fa-play" aria-hidden="true"></i> Run</button>' +
                     '<button type="button" class="pylab-reset" data-act="resetcode">Reset to the starter code</button><span class="pylab-status" role="status"></span></div>' +
-                    '<p class="mb-fine">Run shows what your code prints. It does not mark your code: that happens after you submit. Fix any error it shows, because an error that stops your code costs every part of the task. Ctrl + Enter also runs it. The Tab key moves on to the buttons; use Indent to add four spaces.</p>' +
+                    '<p class="mb-fine">Run shows what your code prints. It does not mark your code: that happens after you submit. Fix any error it shows. If a line outside your functions fails, your functions are still marked, but code that Python cannot read (a SyntaxError) gets no marks. Ctrl + Enter also runs it. The Tab key moves on to the buttons; use Indent to add four spaces.</p>' +
                     '<div class="pylab-out" hidden></div>' +
                 '</div>' + steps;
             paintCode(box);
@@ -488,11 +489,12 @@
     }
 
     /* ---------- handing in: first check that the code of each task runs at all ---------- */
-    // Marking runs the whole of a task's code before each part, so one error that stops it costs every part.
+    // Marking skips a line outside the functions that fails, so only code that Python cannot read costs every part.
     function outcome(res) {
         if (infrastructure(res)) return { state: 'unknown', html: 'Python did not load, so this could not be checked.' };
-        if (res.stopped) return { state: 'bad', html: 'Your code does not finish within 15 seconds.' };
-        if (res.error) return { state: 'bad', html: 'Your code stops with an error. <code>' + esc(res.error) + '</code>' };
+        if (res.syntax) return { state: 'bad', html: 'Python cannot read your code. <code>' + esc(res.error) + '</code>' };
+        if (res.stopped) return { state: 'warn', html: 'Your code does not finish within 15 seconds. If you submit it like this, only your functions are marked.' };
+        if (res.error) return { state: 'warn', html: 'Your code stops with an error. <code>' + esc(res.error) + '</code> If the error is in a line outside your functions, they can still get their marks. If it is inside a function, that part may get 0.' };
         return { state: 'ok', html: 'Your code runs. Whether it is right is marked after you submit.' };
     }
     function askSubmit() {
@@ -502,7 +504,7 @@
         var box = document.createElement('dialog');
         if (!box.showModal) { if (window.confirm(left + 'Submit now? ' + lose)) finish(false); return; }
         var todo = window.PyLab ? TASKS.filter(function (t) { return attempted(t, S.code[t.id]); }) : [];
-        var from = document.activeElement, mine = ++runToken, waiting = todo.length, bad = 0;
+        var from = document.activeElement, mine = ++runToken, waiting = todo.length, bad = 0, warned = 0;
         // a run that was still going belongs to the page behind this box
         var runBtn = root.querySelector('#mb-lab [data-act="run"]'), runStat = root.querySelector('#mb-lab .pylab-status');
         if (runBtn) { runBtn.disabled = false; runStat.textContent = ''; }
@@ -516,16 +518,17 @@
             '<div class="mb-submit-btns"><button type="button" class="mk-btn" data-act="keepgoing" autofocus>Go back</button>' +
             '<button type="button" class="mk-btn primary" data-act="handin"></button></div>';
         var hand = box.querySelector('[data-act="handin"]');
-        var label = function () { hand.textContent = waiting ? 'Submit without waiting' : bad ? 'Submit anyway' : 'Submit'; };
+        var label = function () { hand.textContent = waiting ? 'Submit without waiting' : bad + warned ? 'Submit anyway' : 'Submit'; };
         var tell = function (t, res) {
             var o = outcome(res), li = box.querySelector('[data-task="' + t.id + '"]');
             waiting--;
             if (o.state === 'bad') bad++;
+            if (o.state === 'warn') warned++;
             li.className = o.state;
             li.querySelector('span').innerHTML = o.html + (o.state === 'bad' ? ' If you submit it like this, <strong>every part of Task ' + t.n + ' gets 0 marks</strong>.' : '');
-            if (o.state === 'bad') li.insertAdjacentHTML('beforeend', '<button type="button" class="mk-btn" data-act="fixtask" data-task-n="' + t.n + '">Go to Task ' + t.n + '</button>');
+            if (o.state === 'bad' || o.state === 'warn') li.insertAdjacentHTML('beforeend', '<button type="button" class="mk-btn" data-act="fixtask" data-task-n="' + t.n + '">Go to Task ' + t.n + '</button>');
             label();
-            if (!waiting) box.querySelector('[role="status"]').textContent = (bad ? 'Check finished. ' + bad + (bad === 1 ? ' task has' : ' tasks have') + ' code that does not run.' : 'Check finished.');
+            if (!waiting) box.querySelector('[role="status"]').textContent = 'Check finished.' + (bad + warned ? ' ' + (bad + warned) + (bad + warned === 1 ? ' task has a problem.' : ' tasks have problems.') : '');
         };
         box._close = function (stay) {
             if (!box.isConnected) return;
@@ -560,7 +563,7 @@
         runToken++;
         var end = S.deadline ? Math.min(Date.now(), S.deadline) : Date.now();
         var R = { v: 1, paper: P.paper, part: PART, at: Date.now(), timed: S.timed, seconds: S.seconds, used: Math.round((end - S.started) / 1000),
-                  timeUp: !!timeUp, order: S.order, answers: S.answers, flags: S.flags, code: S.code, marks: {}, logged: false };
+                  timeUp: !!timeUp, order: S.order, answers: S.answers, flags: S.flags, code: S.code, marks: {}, notes: {}, logged: false };
         write(K_NOW, null);
         keep(R);
         S = null;
@@ -593,6 +596,8 @@
             t.parts.forEach(function (p, k) { jobs.push({ t: t, p: p, k: k }); });
         });
         var got = {}, failed = false, i = 0;
+        var define = {};    // tasks whose code does not finish by itself: only their functions are run
+        if (!R.notes) R.notes = {};
         var next = function () {
             if (failed || i >= jobs.length) {
                 marking = false;
@@ -615,13 +620,25 @@
             note('Marking your code: Task ' + job.t.n + ', part (' + job.p.id + ')…', false);
             window.PyLab.exec({
                 code: R.code[job.t.id], check: job.t.check, params: { _setup: job.t.setup, _part: job.p.id }, packages: ['numpy'],
+                mode: define[job.t.id] ? 'define' : 'mark',
                 onStage: function (s) { if (s === 'starting' || s === 'packages') note('Marking your code: ' + STAGES[s], false); }
             }).then(function (res) {
                 if (!res || infrastructure(res)) { failed = true; next(); return; }
+                if (res.stopped && res.during === 'code' && !define[job.t.id]) {
+                    define[job.t.id] = true;
+                    R.notes[job.t.id] = { text: 'Your code did not finish within 15 seconds, so only your functions were run and marked.' };
+                    i--;    // the same part again
+                    next();
+                    return;
+                }
+                if (res.warning && !R.notes[job.t.id]) {
+                    R.notes[job.t.id] = { text: 'Code outside your functions stopped with an error. That line was skipped, and the rest of your code was still marked.', error: res.warning };
+                }
                 var r;
                 if (res.check === true) r = { ok: true, msg: 'Passed every check.' };
                 else if (res.check === false) r = { ok: false, msg: res.hint || 'Did not pass the checks.' };
-                else if (res.stopped) r = { ok: false, msg: 'Your code did not finish within 15 seconds, so this part could not be marked.' };
+                else if (res.syntax) r = { ok: false, msg: 'Python could not read your code, so this part could not be marked. ' + res.error };
+                else if (res.stopped) r = { ok: false, msg: 'Your code did not finish within 15 seconds when this part was tested.' };
                 else r = { ok: false, msg: 'Your code stopped with an error before it could be marked. ' + (res.error || '') };
                 (got[job.t.id] = got[job.t.id] || [])[job.k] = r;
                 next();
@@ -713,6 +730,7 @@
                         '<span class="mb-part-name">Part (' + pt.id + ')<small>' + (r && r.ok ? pt.marks : 0) + ' of ' + pt.marks + '</small></span>' +
                         '<span class="mb-part-msg">' + (r ? esc(r.msg) : 'Waiting to be marked.') + '</span></li>';
                 }).join('') + '</ul>' +
+                (R.notes && R.notes[t.id] ? '<p class="mb-skipped"><i class="fas fa-circle-info" aria-hidden="true"></i> ' + esc(R.notes[t.id].text) + (R.notes[t.id].error ? '<code>' + esc(R.notes[t.id].error) + '</code>' : '') + '</p>' : '') +
                 '<details class="mb-more"><summary>The task</summary>' + statement(t) + '</details>' +
                 '<details class="mb-more"><summary>Your code</summary><pre class="mb-py mb-code">' + esc(code) + '</pre></details>' +
                 '<details class="mb-more"><summary>Model solution</summary><pre class="mb-py mb-code">' + esc(t.solution) + '</pre></details></div>';

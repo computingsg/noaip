@@ -37,4 +37,6 @@ python -m http.server 8000
 
 Then open http://localhost:8000. You need an internet connection, because the fonts, the icons and the in-browser Python are loaded from the web.
 
+`node tools/check_site.mjs` checks the questions, mock papers and links. `python3 tools/check_code.py` runs every Python exercise and Round B task with right and wrong answers, and needs the packages in `tools/requirements.txt`. GitHub runs both on every push.
+
 Six of the lesson diagrams (`static/lessons/*.svg`) are drawn from their formulas by `tools/figures.py`. Change that script and run it again instead of editing the pictures.
